@@ -26,7 +26,7 @@
     <string id="PlayerOpponent">Rival</string>
     <string id="SetupGps">GPS</string>
     <string id="SetupStart">Iniciar</string>
-    <string id="TouchNeededMsg">Activa el toque para puntuar</string>
+    <string id="TouchNeededMsg">Activa la pantalla táctil</string>
 
     <!-- Match screen -->
     <string id="LabelMe">YO</string>
@@ -37,7 +37,7 @@
     <string id="LabelMatchPoint">PUNTO DE PARTIDO</string>
     <string id="NoticeGame">Juego</string>
     <string id="NoticeSet">Set</string>
-    <string id="NoticeChangeEnds">Cambio lado</string>
+    <string id="NoticeChangeEnds">Cambio de lado</string>
     <string id="Paused">En pausa</string>
     <string id="ControlFault">FALTA</string>
     <string id="KeyUndo">DESH.</string>
