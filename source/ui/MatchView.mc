@@ -149,9 +149,12 @@ class MatchView extends WatchUi.View {
     }
 }
 
-// Inputs of the match screen. Keys and taps become match actions; the
-// behaviors that the same inputs also raise are swallowed so nothing runs
-// twice and no stray gesture leaves the match.
+// Inputs of the match screen. Keys and taps become match actions. The
+// watch offers a key to its behavior first (UP is the previous page, DOWN
+// the next one, START the select) and to onKey only when that behavior
+// returns false, so this delegate leaves those three behaviors alone.
+// Only BACK, as a key or a gesture, is taken as a behavior: it undoes and
+// never leaves the match.
 class MatchDelegate extends WatchUi.BehaviorDelegate {
     hidden var _controller as MatchController;
     hidden var _layout as MatchLayout;
@@ -184,17 +187,5 @@ class MatchDelegate extends WatchUi.BehaviorDelegate {
     // A back gesture on a watch without a back key.
     function onBack() as Boolean {
         return run(MatchAction.UNDO);
-    }
-
-    function onSelect() as Boolean {
-        return true;
-    }
-
-    function onNextPage() as Boolean {
-        return true;
-    }
-
-    function onPreviousPage() as Boolean {
-        return true;
     }
 }

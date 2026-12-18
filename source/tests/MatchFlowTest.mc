@@ -7,6 +7,19 @@ import Toybox.WatchUi;
 // live view stack. Showing the views themselves is checked by hand on the
 // simulator.
 module MatchFlowTests {
+    // A watch offers UP, DOWN and START to these behaviors first and to
+    // onKey only when they return false: taking them would eat every key.
+    (:test)
+    function testMatchScreenLetsItsKeysThroughToOnKey(logger as Test.Logger) as Boolean {
+        var bench = new MatchBench(MatchFormat.BEST_OF_3, false);
+        var screen = new MatchDelegate(bench.controller, new MatchLayout(208, 208, false, true));
+        Test.assert(!screen.onSelect());
+        Test.assert(!screen.onNextPage());
+        Test.assert(!screen.onPreviousPage());
+        Test.assertEqual(bench.engine.log().size(), 0);
+        return true;
+    }
+
     (:test)
     function testMatchMenuOffersPauseOrResumeThenFixThenEnd(logger as Test.Logger) as Boolean {
         var running = MatchFlow.matchMenuRows(false);

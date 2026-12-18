@@ -93,13 +93,15 @@ module PracticeTests {
         return true;
     }
 
+    // A watch offers UP, DOWN and START to these behaviors first and to
+    // onKey only when they return false: taking them would eat every key.
     (:test)
-    function testPracticeScreenSwallowsTheBehaviorsOfItsKeys(logger as Test.Logger) as Boolean {
+    function testPracticeScreenLetsItsKeysThroughToOnKey(logger as Test.Logger) as Boolean {
         var controller = new PracticeBench().controller;
         var screen = new PracticeFlow.PracticeDelegate(controller, new MatchLayout(208, 208, false, true));
-        Test.assert(screen.onSelect());
-        Test.assert(screen.onNextPage());
-        Test.assert(screen.onPreviousPage());
+        Test.assert(!screen.onSelect());
+        Test.assert(!screen.onNextPage());
+        Test.assert(!screen.onPreviousPage());
         Test.assertEqual(tallyOf(controller.log()), "1 0-0");
         return true;
     }
