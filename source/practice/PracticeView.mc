@@ -115,9 +115,10 @@ module PracticeFlow {
         }
     }
 
-    // Inputs of the practice screen. Keys and taps become practice actions; the
-    // behaviors that the same inputs also raise are swallowed so nothing runs
-    // twice and no stray gesture leaves the practice.
+    // Inputs of the practice screen. Keys and taps become practice actions.
+    // The watch offers a key to its behavior first and to onKey only when
+    // that behavior returns false, so the page and select behaviors are left
+    // alone (see MatchDelegate). BACK undoes and never leaves the practice.
     class PracticeDelegate extends WatchUi.BehaviorDelegate {
         hidden var _controller as PracticeController;
         hidden var _layout as MatchLayout;
@@ -150,18 +151,6 @@ module PracticeFlow {
         // A back gesture on a watch without a back key.
         function onBack() as Boolean {
             return run(PracticeAction.UNDO);
-        }
-
-        function onSelect() as Boolean {
-            return true;
-        }
-
-        function onNextPage() as Boolean {
-            return true;
-        }
-
-        function onPreviousPage() as Boolean {
-            return true;
         }
     }
 }

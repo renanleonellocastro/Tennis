@@ -54,6 +54,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+* UP, DOWN and START did nothing on the match and practice screens of a
+  real watch. The watch offers a key to the page and select behaviors
+  first and to the key handler only when they decline it; both screens
+  took those behaviors to block stray gestures, so no score key ever
+  reached the match. They now let them through. The simulator tests had
+  called the handlers directly and never sent a real key.
+
 * A game given by "Fix the score" logs four points or more at once, but
   the activity file takes three entries per record: the oldest of them
   never reached the file, and the converter stopped the replay there. The
