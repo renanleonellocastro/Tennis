@@ -65,8 +65,9 @@ differently.
 * [ ] **Name**: the listing proposes "Tennis: Score and Match Stats". The
       watch itself shows "Tennis". Check the length limit on the dashboard.
 * [ ] **Category**: the listing proposes Health & Fitness, as Stretches.
-* [ ] **Support contact**: the email shown in the store, and whether the
-      listing links to the GitHub repository.
+* [ ] **Support contact**: enter the GitHub issues page,
+      https://github.com/renanleonellocastro/Tennis/issues, on the
+      dashboard. No personal email.
 * [ ] **Translations**: the app texts and the store texts in Portuguese,
       Spanish, French, German and Italian were not reviewed by native
       speakers.

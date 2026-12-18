@@ -489,8 +489,10 @@ Other assets, following Stretches:
 
 ## Support and metadata
 
-* Support email: the developer's email, filled in on the dashboard.
-* Source code and issues: the GitHub repository of the app.
+* Support contact: the issues page of the GitHub repository,
+  https://github.com/renanleonellocastro/Tennis/issues. No personal email
+  is shown in the store.
+* Source code: https://github.com/renanleonellocastro/Tennis.
 * License: MIT.
 
 ## To confirm before release
