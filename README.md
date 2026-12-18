@@ -99,7 +99,8 @@ Project layout:
   `recording/`, `ui/`, `i18n/`, generated string table and `tests/`)
 * `resources*/`: launcher icon and the strings of the six languages
 * `keylabels/`: the images of the key names for the watches that cannot
-  turn text, made by `make key-labels` from the strings
+  turn text, one sheet per screen size, screen and language, made by
+  `make key-labels` from the strings
 * `scripts/`: string table and icon generators, resources check and device
   API audit
 * `tools/`: function length checker, key name image generator, the

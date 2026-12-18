@@ -217,6 +217,20 @@ images are the largest: 107.1 kB, 107.7 kB and 107.3 kB, with 107.9 kB right
 after the ending is chosen. The fenix 6S, the Venu Sq and the first Venu 2
 row were not measured again.
 
+The key names then grew to bold capitals of nearly 5 percent of the width
+and got one sheet per screen and language (the per language image folders
+had replaced each other, see the changelog). The same change stopped
+compiling the `strings.xml` files, which the app never reads, and that gave
+back about 2 kB that every screen holds. The release builds were compared
+on the simulator before and after, reading its memory bar on a fresh match
+in detailed mode: Forerunner 55 home 102.5 to 101.4 kB, match screen 112.7
+to 111.4 kB, screen of how the point ended 114.0 to 112.5 kB; fenix 6 home
+102.5 to 101.5 kB, match screen 113.1 to 112.8 kB, ending 114.6 to
+113.5 kB. The bar counts more than `usedMemory`, so only the differences
+carry over: every peak of the table is 0.3 to 1.5 kB lower. The debug build
+of SDK 9.2.0 runs out of memory on the simulator already at the home
+screen, before and after this change, so it was not walked again.
+
 The readings are taken between the steps, so memory that a screen takes
 and gives back while it draws is not in them, and nothing was measured on
 a real watch. Keep the debug build under 108 kB: measure again after a
