@@ -272,7 +272,7 @@ Tennis : score et statistiques du match
 
 ### Short description
 
-> Tenez le score du tennis sur votre montre, notez comment chaque point a fini et consultez les statistiques complètes du match.
+> Tenez le score du tennis sur votre montre, notez comment chaque point s'est terminé et consultez les statistiques complètes du match.
 
 ### Tags
 
@@ -283,11 +283,11 @@ Tennis : score et statistiques du match
 ```
 Votre match de tennis, point par point, au poignet.
 
-Tennis tient le score pendant que vous jouez et retient comment chaque point a fini. Une pression donne le point à vous ou à votre adversaire. La montre suit qui sert, de quel côté et quand changer de côté, et enregistre le match comme une activité Tennis avec fréquence cardiaque, calories, pas et distance. À la fin du match, vous recevez un rapport avec les statistiques de votre jeu.
+Tennis tient le score pendant que vous jouez et retient comment chaque point s'est terminé. Une pression suffit pour marquer le point, pour vous ou pour votre adversaire. La montre suit qui sert, de quel côté et quand changer de côté, et enregistre le match comme une activité Tennis avec fréquence cardiaque, calories, pas et distance. À la fin du match, vous recevez un rapport avec les statistiques de votre jeu.
 
 CE QUE VOUS POUVEZ FAIRE
 * Jouer dans cinq formats : 2 sets gagnants, 2 sets plus un super tie break en 10 points, 1 set, pro set à 8 jeux ou un tie break seul. Le jeu sans avantage est une option à activer.
-* Choisir le niveau de détail. Simple : une pression, qui a gagné le point. Détaillé : une seconde pression indique comment il a fini (coup gagnant, ace, faute dans le filet, faute dehors).
+* Choisir le niveau de détail. Simple : une pression, qui a gagné le point. Détaillé : une seconde pression indique comment il s'est terminé (coup gagnant, ace, faute dans le filet, faute dehors).
 * Noter les fautes de service avec un seul bouton. La première pression signale la seconde balle. La deuxième est une double faute et le point va au relanceur.
 * Lire le score en un coup d'œil : points du jeu en grands chiffres, score des sets en haut, une balle à côté du serveur, un mini court avec le côté du service, fréquence cardiaque et durée du match.
 * Voir les mentions balle de break, balle de set et balle de match, et sentir une vibration au moment de changer de côté.
@@ -307,7 +307,7 @@ COMMANDES
 * Écrans tactiles : touchez la moitié gauche pour votre point et la moitié droite pour le point de l'adversaire. Les montres sans boutons UP et DOWN affichent les boutons MENU et FAUTE à l'écran.
 
 VOS DONNÉES VOUS APPARTIENNENT
-Chaque point est enregistré dans le fichier de l'activité, au format ouvert FIT. Un convertisseur gratuit, publié avec le code de l'application, transforme ce fichier en CSV et JSON sur votre propre ordinateur et dessine une carte de chaleur approximative du court quand le GPS était activé. Le GPS de la montre se trompe de 3 à 5 mètres : la carte montre des tendances, pas des positions exactes.
+Chaque point est enregistré dans le fichier de l'activité, au format ouvert FIT. Un convertisseur gratuit, publié avec le code de l'application, transforme ce fichier en CSV et JSON sur votre propre ordinateur et dessine une carte de chaleur approximative du court quand le GPS était activé. Le GPS de la montre a une marge d'erreur de 3 à 5 mètres : la carte montre des tendances, pas des positions exactes.
 
 MONTRES COMPATIBLES
 80 modèles Garmin : Forerunner, fenix, Epix, Enduro, Venu, vivoactive, Instinct AMOLED, MARQ, Descent et D2 Mach. Cette version est prévue pour le simple.
