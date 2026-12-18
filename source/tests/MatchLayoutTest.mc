@@ -66,10 +66,10 @@ module MatchLayoutTests {
     (:test)
     function testFirstFittingPicksTheLargestFontThatFits(logger as Test.Logger) as Boolean {
         var layout = new MatchLayout(208, 208, false, true);
-        Test.assertEqual(layout.pointsMaxWidth(), 64);
-        Test.assertEqual(layout.pointsMaxHeight(), 73);
-        Test.assertEqual(layout.firstFitting([[64, 73], [10, 10]] as Array< Array<Number> >), 0);
-        Test.assertEqual(layout.firstFitting([[65, 60], [60, 74], [60, 60], [9, 9]] as Array< Array<Number> >), 2);
+        Test.assertEqual(layout.pointsMaxWidth(), 61);
+        Test.assertEqual(layout.pointsMaxHeight(), 70);
+        Test.assertEqual(layout.firstFitting([[61, 70], [10, 10]] as Array< Array<Number> >), 0);
+        Test.assertEqual(layout.firstFitting([[62, 60], [60, 71], [60, 60], [9, 9]] as Array< Array<Number> >), 2);
         Test.assertEqual(layout.firstFitting([[90, 90], [80, 90]] as Array< Array<Number> >), 1);
         return true;
     }
@@ -90,24 +90,25 @@ module MatchLayoutTests {
     (:test)
     function testTheNamesSitLowerNextToTheKeyLabels(logger as Test.Logger) as Boolean {
         Test.assertEqual(new MatchLayout(208, 208, true, true).labelsY(), 135);
-        Test.assertEqual(new MatchLayout(208, 208, false, true).labelsY(), 134);
-        Test.assertEqual(new MatchLayout(208, 208, false, true).labelsY(), 12 + 183 * 67 / 100);
+        Test.assertEqual(new MatchLayout(208, 208, false, true).labelsY(), 133);
+        Test.assertEqual(new MatchLayout(208, 208, false, true).labelsY(), 16 + 176 * 67 / 100);
         return true;
     }
 
-    // Next to the key labels everything but the labels is 12 percent
-    // smaller around the middle of the screen; elsewhere nothing changes.
+    // Next to the key labels drawn from images everything but the labels is
+    // 15 percent smaller around the middle of the screen (12 percent next to
+    // the thinner labels of a vector font); elsewhere nothing changes.
     (:test)
     function testTheContentShrinksAroundTheMiddleNextToTheKeyLabels(logger as Test.Logger) as Boolean {
         var keys = new MatchLayout(208, 208, false, true);
         var touch = new MatchLayout(208, 208, true, true);
         Test.assertEqual(touch.roomOf([100, 100] as Array<Number>).toString(), "[208, 208]");
-        Test.assertEqual(keys.roomOf([100, 100] as Array<Number>).toString(), "[183, 183]");
+        Test.assertEqual(keys.roomOf([100, 100] as Array<Number>).toString(), "[176, 176]");
         Test.assertEqual(touch.playerX(Player.ME), 47);
-        Test.assertEqual(keys.playerX(Player.ME), 54);
+        Test.assertEqual(keys.playerX(Player.ME), 56);
         Test.assertEqual(touch.setsY(), 27);
-        Test.assertEqual(keys.setsY(), 35);
-        Test.assertEqual(keys.courtRect().toString(), "[94, 78, 20, 36]");
+        Test.assertEqual(keys.setsY(), 38);
+        Test.assertEqual(keys.courtRect().toString(), "[95, 79, 19, 35]");
         Test.assertEqual(keys.centerX(), touch.centerX());
         return true;
     }
@@ -182,16 +183,30 @@ module MatchLayoutTests {
         Test.assertEqual(layout.keyDegrees(KeySlot.START), 30);
         Test.assertEqual(layout.keyDegrees(KeySlot.DOWN), 213);
         Test.assertEqual(layout.keyDegrees(KeySlot.BACK), 327);
+        assertKeyPoints(layout);
+        return true;
+    }
+
+    // The same numbers as the tests of tools/key_labels.py.
+    (:keyImages)
+    function assertKeyPoints(layout as MatchLayout) as Void {
+        Test.assertEqual(layout.keyPoint(KeySlot.UP).toString(), "[7, 104]");
+        Test.assertEqual(layout.keyPoint(KeySlot.START).toString(), "[188, 55]");
+        Test.assertEqual(layout.keyPoint(KeySlot.DOWN).toString(), "[23, 157]");
+        Test.assertEqual(layout.keyPoint(KeySlot.BACK).toString(), "[185, 157]");
+    }
+
+    (:keyArc)
+    function assertKeyPoints(layout as MatchLayout) as Void {
         Test.assertEqual(layout.keyPoint(KeySlot.UP).toString(), "[4, 104]");
         Test.assertEqual(layout.keyPoint(KeySlot.START).toString(), "[191, 54]");
         Test.assertEqual(layout.keyPoint(KeySlot.DOWN).toString(), "[20, 158]");
         Test.assertEqual(layout.keyPoint(KeySlot.BACK).toString(), "[188, 158]");
-        return true;
     }
 
     // The two labels of the left keys, which are close, get less room than
     // the two of the right keys.
-    (:test)
+    (:test, :keyArc)
     function testTheLabelsOfOneSideShareItsRoom(logger as Test.Logger) as Boolean {
         var layout = new MatchLayout(208, 208, false, true);
         Test.assertEqual(layout.keyRoom(KeySlot.UP), 89);
@@ -208,19 +223,34 @@ module MatchLayoutTests {
         return layout.keyArc()[0] - layout.keyArc()[1] / 2;
     }
 
-    // The labels are capitals of about 3 percent of the screen in a ring
-    // that ends within 2 percent of the edge.
+    // The labels are capitals of about 3 percent of the screen with a
+    // vector font, and nearly 5 percent from images, in a ring that ends
+    // within 2 percent of the edge (3 percent with the images, whose bold
+    // strokes stand out of the capitals).
     (:test)
     function testTheKeyLabelRingIsThinAndHugsTheEdge(logger as Test.Logger) as Boolean {
+        var bounds = capBounds();
         for (var i = 0; i < ROUND_SIZES.size(); i++) {
             var size = ROUND_SIZES[i];
             var arc = new MatchLayout(size, size, false, true).keyArc();
             var outside = arc[0] + (arc[1] + 1) / 2;
-            Test.assert(arc[1] * 1000 <= size * 35 && arc[1] * 1000 >= size * 25);
+            Test.assert(arc[1] * 1000 <= size * bounds[1] && arc[1] * 1000 >= size * bounds[0]);
             Test.assert(outside < size / 2);
-            Test.assert(outside >= size / 2 - size / 50 - 1);
+            Test.assert(outside >= size / 2 - size * bounds[2] / 100 - 1);
         }
         return true;
+    }
+
+    // The least and the most height of the capitals in per mille of the
+    // screen, and how far from the edge the ring may end, in percent.
+    (:keyImages)
+    function capBounds() as Array<Number> {
+        return [40, 50, 3] as Array<Number>;
+    }
+
+    (:keyArc)
+    function capBounds() as Array<Number> {
+        return [25, 35, 2] as Array<Number>;
     }
 
     // Squared distance from the middle of the screen.
@@ -264,7 +294,7 @@ module MatchLayoutTests {
         Test.assert(!flat.hasKeyHints());
         Test.assertEqual(flat.roomOf(flat.BANNER_ROOM).toString(), "[243, 46]");
         Test.assertEqual(new MatchLayout(260, 260, true, true).roomOf(flat.BANNER_ROOM).toString(), "[197, 33]");
-        Test.assertEqual(keys.roomOf(keys.BANNER_ROOM).toString(), "[173, 29]");
+        Test.assertEqual(keys.roomOf(keys.BANNER_ROOM).toString(), "[167, 28]");
         Test.assertEqual(flat.roomOf([50, 10] as Array<Number>).toString(), "[160, 36]");
         return true;
     }
@@ -274,11 +304,11 @@ module MatchLayoutTests {
     (:test)
     function testTheServeBallSitsBetweenTheEdgeAndTheLabel(logger as Test.Logger) as Boolean {
         var layout = new MatchLayout(208, 208, false, true);
-        Test.assertEqual(layout.labelX(Player.ME), 46);
-        Test.assertEqual(layout.labelX(Player.OPPONENT), 162);
+        Test.assertEqual(layout.labelX(Player.ME), 50);
+        Test.assertEqual(layout.labelX(Player.OPPONENT), 158);
         Test.assertEqual(layout.ballRadius(), 8);
-        Test.assertEqual(layout.ballX(Player.ME), 33);
-        Test.assertEqual(layout.ballX(Player.OPPONENT), 175);
+        Test.assertEqual(layout.ballX(Player.ME), 37);
+        Test.assertEqual(layout.ballX(Player.OPPONENT), 171);
         var touch = new MatchLayout(208, 208, true, true);
         Test.assertEqual(touch.labelX(Player.ME), 39);
         Test.assertEqual(touch.ballRadius(), 9);
@@ -327,7 +357,7 @@ module MatchLayoutTests {
     // 86 percent of the height of its content, where the screen is wider.
     (:test)
     function testClockSitsHigherOnARoundScreenWithoutTouchControls(logger as Test.Logger) as Boolean {
-        Test.assertEqual(new MatchLayout(208, 208, false, true).clockY(), 169);
+        Test.assertEqual(new MatchLayout(208, 208, false, true).clockY(), 167);
         Test.assertEqual(new MatchLayout(208, 208, true, true).clockY(), 185);
         return true;
     }

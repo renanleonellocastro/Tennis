@@ -49,8 +49,11 @@ fixing the developer experience is a contribution too.
 
 1. Edit `resources/strings/strings.xml` and the same id in **every**
    `resources-<code>/strings/strings.xml` (por, spa, fre, deu, ita).
-2. Run `make strings` to regenerate `source/generated/Strings.mc` and the
-   tables in `resources/texts/`.
+2. Run `make strings` to regenerate `source/generated/Strings.mc`, the
+   tables in `resources/texts/` and the `names/strings.xml` of each
+   language. The `strings.xml` files are the sources and are not compiled;
+   only the strings that `manifest.xml` and the FIT contributions name are,
+   from the `names` folders.
 3. After a change to a key name (the short words at the edge of the match,
    ending and practice screens), run `make key-labels` to draw their images
    in `keylabels/` again.
@@ -63,6 +66,10 @@ fixing the developer experience is a contribution too.
 2. Add `<iq:language><code></iq:language>` to `manifest.xml`.
 3. Add the code to `LANGUAGES` in `scripts/generate_strings.py`, then run
    `make strings`.
+4. Add `base.lang.<code> = resources-<code>/names` to `monkey.jungle`.
+5. Add the code to `LANGUAGES` in `tools/key_labels.py` and the sheets of
+   the language to `MatchDraw.keySheets`, in the order of `I18n.CODES`, then
+   run `make key-labels`.
 
 ## Quality bar
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import shutil
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from PIL import Image
 
 import key_labels as labels
 
-ARC = labels.Arc(481, 30, (215, 300), (180, 30, 213, 327))
+ARC = labels.Arc(468, 48, (180, 30, 213, 327))
 DEVICE_FILES = Path.home() / "Library" / "Application Support" / "Garmin" / "ConnectIQ" / "Devices"
 
 
@@ -33,6 +34,10 @@ def replace_in(path: Path, old: str, new: str) -> None:
     path.write_text(text.replace(old, new), encoding="utf-8")
 
 
+def alpha_at(image: Image.Image, x: int, y: int) -> int:
+    return image.getchannel("A").tobytes()[y * image.width + x]
+
+
 def inks(image: Image.Image) -> set[int]:
     """The red levels of the pixels that are not see through."""
     pairs = zip(image.getchannel("R").tobytes(), image.getchannel("A").tobytes(), strict=True)
@@ -42,7 +47,6 @@ def inks(image: Image.Image) -> set[int]:
 def test_the_geometry_comes_from_the_layout_of_the_watch() -> None:
     arc = labels.read_arc(labels.ROOT)
 
-    assert len(arc.rooms) == 2
     assert len(arc.degrees) == 4
     assert arc.radius + arc.cap / 2 < labels.PER_MILLE / 2
 
@@ -51,7 +55,7 @@ def test_a_layout_without_the_geometry_is_an_error(tmp_path: Path) -> None:
     (tmp_path / labels.LAYOUT_SOURCE).parent.mkdir(parents=True)
     (tmp_path / labels.LAYOUT_SOURCE).write_text("class MatchLayout {}", encoding="utf-8")
 
-    with pytest.raises(ValueError, match="KEY_ARC"):
+    with pytest.raises(ValueError, match="KEY_IMAGE_ARC"):
         labels.read_arc(tmp_path)
 
 
@@ -83,10 +87,16 @@ def test_each_label_belongs_to_one_key_on_every_screen() -> None:
 # The same numbers as testEveryKeyLabelSitsAtItsKey of the watch tests.
 @pytest.mark.parametrize(
     ("slot", "point"),
-    [(labels.UP, (4, 104)), (labels.START, (191, 54)), (labels.DOWN, (20, 158)), (labels.BACK, (188, 158))],
+    [(labels.UP, (7, 104)), (labels.START, (188, 55)), (labels.DOWN, (23, 157)), (labels.BACK, (185, 157))],
 )
 def test_the_middle_of_a_label_is_where_the_watch_centers_it(slot: int, point: tuple[int, int]) -> None:
     assert labels.anchor(208, ARC, slot) == point
+
+
+def test_halves_round_up_like_on_the_watch() -> None:
+    assert labels.watch_round(97 * math.sin(math.radians(30))) == 49
+    assert labels.watch_round(-52.83) == -53
+    assert labels.watch_round(2.4) == 2
 
 
 def test_only_the_upper_labels_read_clockwise() -> None:
@@ -114,62 +124,28 @@ def test_a_bend_puts_the_middle_of_a_label_on_its_angle() -> None:
     assert lower.point(0, 0)[0] < 100 < lower.point(20, 0)[0]
 
 
-def test_a_stroke_becomes_its_pixels_in_order() -> None:
-    assert labels.path_of([(0, 6), (2, 6), (2, 4)], 10) == [(10, 0), (11, 0), (12, 0), (12, 1), (12, 2)]
-    assert labels.path_of([(0, 0), (2, 6)], 0)[-1] == (2, 0)
-    assert len(labels.path_of([(0, 0), (2, 6)], 0)) == 7
-
-
-def test_a_label_without_greys_gets_a_quarter_turn_about_its_middle() -> None:
-    assert labels.turned((5, 3), labels.UP, 5) == (0, 0)
-    assert labels.turned((0, 0), labels.UP, 5) == (-3, 5)
-    assert labels.turned((0, 0), labels.BACK, 5) == (-3, 5)
-    assert labels.turned((0, 0), labels.START, 5) == (3, -5)
-    assert labels.turned((0, 6), labels.DOWN, 5) == (-3, -5)
-
-
-def test_the_rows_of_a_label_follow_the_round_edge() -> None:
-    right, left = (191, 54), (20, 158)
-
-    assert labels.edge_shift(208, right, 54) == 0
-    assert labels.edge_shift(208, right, 40) < 0 < labels.edge_shift(208, right, 68)
-    assert labels.edge_shift(208, left, 150) < 0 < labels.edge_shift(208, left, 170)
-    assert labels.edge_shift(208, (4, 104), 90) == 1
-    assert labels.edge_shift(208, right, 0) == labels.edge_shift(208, right, 1)
-
-
-def test_the_pixel_labels_sit_around_their_anchor_inside_the_round_screen() -> None:
-    for slot in (labels.UP, labels.START, labels.DOWN, labels.BACK):
-        screen = labels.draw_pixels(208, "ZURUCK", slot, ARC)
-        left, top, right, bottom = screen.getbbox() or (0, 0, 0, 0)
-        center = labels.anchor(208, ARC, slot)
-
-        assert left <= center[0] < right
-        assert abs((top + bottom - 1) // 2 - center[1]) <= 1
-        assert all(
-            (x - 103.5) ** 2 + (y - 103.5) ** 2 <= 104**2
-            for x in range(left, right)
-            for y in range(top, bottom)
-            if screen.getpixel((x, y))
-        )
-
-
-def test_the_small_screen_gets_thin_pure_white_lines() -> None:
+def test_the_small_screen_gets_bold_pure_white_letters_of_about_ten_pixels() -> None:
     image = labels.label_image(208, "ME", labels.UP, ARC)
+    rows = [y for y in range(image.height) if any(alpha_at(image, x, y) for x in range(image.width))]
 
     assert image.mode == "RGBA"
     assert inks(image) == {255}
-    assert image.width <= 12
+    assert 9 <= image.width <= 14
     assert image.height <= 30
+    assert len(rows) >= 12
 
 
-def test_the_other_screens_get_dim_letters_in_the_greys_they_have() -> None:
+def test_the_other_pixel_screens_get_white_letters_smoothed_with_their_greys() -> None:
     image = labels.label_image(260, "FAULT", labels.START, ARC)
     greys = inks(image)
 
-    assert max(greys) == 0xAA
-    assert greys <= {0x55, 0xAA}
+    assert max(greys) == 0xFF
+    assert greys <= {0x55, 0xAA, 0xFF}
     assert set(image.getchannel("A").tobytes()) == {0, 255}
+
+
+def test_the_amoled_screens_keep_a_light_grey() -> None:
+    assert max(inks(labels.label_image(416, "FAULT", labels.START, ARC))) == 0xCC
 
 
 def test_the_letters_stay_inside_the_ring_at_the_edge() -> None:
@@ -177,9 +153,14 @@ def test_the_letters_stay_inside_the_ring_at_the_edge() -> None:
         screen = labels.draw_label(width, "ZURUCK", labels.BACK, ARC, style)
         small = screen.resize((width, width), Image.Resampling.BOX)
         left, top, right, bottom = small.getbbox() or (0, 0, 0, 0)
+        middle = (width - 1) / 2
 
-        assert right <= width
-        assert bottom <= width
+        assert all(
+            (x - middle) ** 2 + (y - middle) ** 2 < (width / 2) ** 2
+            for x in range(left, right)
+            for y in range(top, bottom)
+            if small.getpixel((x, y))
+        )
         assert left > width // 2
         assert top > width // 2
 
@@ -195,6 +176,18 @@ def test_an_image_is_cropped_with_its_anchor_in_the_middle() -> None:
     assert cropped.getpixel((5, 0)) == 255
 
 
+def test_a_sheet_puts_each_label_in_the_middle_of_its_cell() -> None:
+    tall, wide = Image.new("RGBA", (4, 10), (255, 255, 255, 255)), Image.new("RGBA", (8, 6), (255, 255, 255, 255))
+
+    sheet = labels.sheet_image([tall, wide, tall, wide])
+
+    assert sheet.size == (32, 10)
+    assert alpha_at(sheet, 1, 5) == 0
+    assert alpha_at(sheet, 2, 0) == 255
+    assert alpha_at(sheet, 8, 1) == 0
+    assert alpha_at(sheet, 8, 2) == 255
+
+
 def test_an_empty_label_is_an_error() -> None:
     with pytest.raises(ValueError, match="no ink"):
         labels.crop_around(Image.new("L", (4, 4), 0), (2, 2))
@@ -202,35 +195,48 @@ def test_an_empty_label_is_an_error() -> None:
 
 def test_two_labels_of_one_side_may_not_meet() -> None:
     texts = {"eng": dict.fromkeys(labels.LABELS, "OK")}
-    wide = {"por": {**texts["eng"], "LabelMe": "A" * 20, "KeyUndo": "B" * 30}}
+    wide = {"por": {**texts["eng"], "LabelMe": "A" * 12, "KeyUndo": "B" * 30}}
 
     assert labels.too_wide(texts, ARC) == []
     assert labels.too_wide(wide, ARC) == [
-        f"TOO WIDE por {'A' * 20} + OK",
+        f"TOO WIDE por {'A' * 12} + OK",
         f"TOO WIDE por OK + {'B' * 30}",
     ]
 
 
-def test_the_resource_file_lists_every_label_with_its_palette() -> None:
+def test_the_gap_follows_the_angle_between_the_two_keys() -> None:
+    left = labels.gap_between(0, "OK", "OK", ARC)
+    right = labels.gap_between(1, "OK", "OK", ARC)
+
+    assert left < right
+    assert right - left == pytest.approx(math.radians(63 - 33) * ARC.radius)
+
+
+def test_the_resource_file_lists_every_sheet_with_its_palette() -> None:
     xml = labels.drawables_xml(labels.STYLES[260])
 
-    assert xml.count("<bitmap ") == len(labels.LABELS)
-    assert '<bitmap id="KeyUndo" filename="KeyUndo.png" dithering="none">' in xml
+    assert xml.count("<bitmap ") == len(labels.LANGUAGES) * len(labels.SCREENS)
+    assert '<bitmap id="KeysPor3" filename="KeysPor3.png" dithering="none">' in xml
     assert labels.palette_xml(labels.STYLES[260]) == (
-        '<palette disableTransparency="false"><color>555555</color><color>AAAAAA</color></palette>'
+        '<palette disableTransparency="false"><color>555555</color><color>AAAAAA</color><color>FFFFFF</color></palette>'
     )
     assert labels.palette_xml(labels.STYLES[208]).count("<color>") == 1
+
+
+def test_the_languages_are_in_the_order_the_watch_looks_them_up() -> None:
+    strings = (labels.ROOT / "source" / "generated" / "Strings.mc").read_text(encoding="utf-8")
+    codes = ", ".join(f'"{code}"' for code in labels.LANGUAGES)
+
+    assert f"const CODES = [{codes}];" in strings
 
 
 def test_only_the_listed_watches_get_images_and_lose_the_arc_code() -> None:
     lines = labels.jungle_lines()
 
     assert "fr55.excludeAnnotations = keyArc" in lines
-    assert "fr55.resourcePath = $(fr55.resourcePath);keylabels/208/eng" in lines
-    assert "fr255.lang.por = $(fr255.lang.por);keylabels/260/por" in lines
-    assert not [line for line in lines if line.startswith("fr55.lang.por")]
-    assert not [line for line in lines if ".lang.eng" in line]
-    assert len([line for line in lines if "excludeAnnotations" in line]) == len(labels.DEVICE_SIZES)
+    assert "fr55.resourcePath = $(fr55.resourcePath);keylabels/208" in lines
+    assert not [line for line in lines if ".lang." in line]
+    assert len(lines) == 2 * len(labels.DEVICE_SIZES)
     assert set(labels.DEVICE_SIZES.values()) == set(labels.STYLES)
 
 
@@ -241,8 +247,8 @@ def test_generating_writes_every_image_and_the_check_passes(tmp_path: Path, caps
     assert labels.main(["--check"], root) == 0
 
     images = list((root / labels.FOLDER).rglob("*.png"))
-    assert len(images) == len(labels.STYLES) * len(labels.LANGUAGES) * len(labels.LABELS)
-    assert (root / labels.FOLDER / "208" / "por" / "drawables.xml").is_file()
+    assert len(images) == len(labels.STYLES) * len(labels.LANGUAGES) * len(labels.SCREENS)
+    assert (root / labels.FOLDER / "208" / "drawables.xml").is_file()
     assert (
         json.loads((root / labels.FOLDER / labels.INDEX).read_text(encoding="utf-8"))["texts"]["por"]["LabelMe"] == "EU"
     )
@@ -259,14 +265,17 @@ def test_the_check_fails_on_a_changed_string_a_missing_image_or_a_missing_build_
     root = copy_sources(tmp_path)
     labels.generate(root)
     replace_in(root / "resources-por" / "strings" / "strings.xml", ">EU<", ">MEU<")
-    replace_in(root / labels.JUNGLE, "fr55.excludeAnnotations = keyArc", "")
-    (root / labels.FOLDER / "208" / "eng" / "KeyMore.png").unlink()
+    replace_in(
+        root / labels.JUNGLE, "fr55.excludeAnnotations = keyArc", "fr55.lang.spa = $(fr55.lang.spa);keylabels/208/spa"
+    )
+    (root / labels.FOLDER / "208" / "KeysEng3.png").unlink()
 
     assert labels.main(["--check"], root) == 1
     assert capsys.readouterr().out.splitlines() == [
         "STALE keylabels: run make key-labels",
         "NOT IN monkey.jungle: fr55.excludeAnnotations = keyArc",
-        "MISSING keylabels/208/eng/KeyMore.png",
+        "STALE IN monkey.jungle: fr55.lang.spa = $(fr55.lang.spa);keylabels/208/spa",
+        "MISSING keylabels/208/KeysEng3.png",
         "key labels: FAILED",
     ]
 

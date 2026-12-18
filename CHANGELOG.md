@@ -13,10 +13,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   screen (ME, FAULT, OPP, UNDO), on the practice screen (HIT, NEXT, MISS,
   UNDO) and when the app asks how a point ended. They follow the curve of
   the screen: watches with scalable fonts draw the text along the arc, the
-  18 older watches without them load small images made by
-  `tools/key_labels.py` (`make key-labels`), one set per screen size and
-  language. The inner content of those screens is 12 percent smaller so
-  the names have clear room.
+  18 older watches without them load images made by
+  `tools/key_labels.py` (`make key-labels`), one sheet per screen size,
+  screen and language. The inner content of those screens is 12 percent
+  smaller so the names have clear room, 15 percent on the watches with
+  the images.
 * Detailed mode: one press says how the point ended. UP is the out error,
   DOWN the net error, START the winner, BACK cancels. When the winner of
   the point served, START reads MORE and opens the full list, which also
@@ -54,6 +55,20 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+* The key names of the 18 watches that draw them from images were too
+  small to read on a real Forerunner 55 and came in one language for all:
+  the compiler makes only strings language specific, so the images of the
+  per language folders replaced each other and a watch in English showed
+  the Spanish words. Each language now has its own images, chosen by the
+  language of the texts. The letters are bold capitals of nearly 5 percent
+  of the screen width (10 pixels on the Forerunner 55, 6 before) in white
+  (the 208 pixel screen has no grey and the dim grey was too dark on the
+  64 color screens), close to the edge.
+* The text sources (`strings.xml`) are no longer compiled: the app reads
+  its texts from the tables in `resources/texts`, and the more than 100
+  compiled strings took about 2 kB of memory for as long as the app ran.
+  Only the app name and the labels of the activity fields are compiled,
+  from the `names` folder of each language.
 * UP, DOWN and START did nothing on the match and practice screens of a
   real watch. The watch offers a key to the page and select behaviors
   first and to the key handler only when they decline it; both screens

@@ -60,14 +60,27 @@ class MatchLayout {
     // radius of the middle of their letters and the height of the capitals,
     // then the mean width the two labels of a side may have, on the left,
     // where the keys are close, and on the right. All in per mille of the
-    // width. tools/key_labels.py reads these two lines and the key angles.
+    // width.
+    (:keyArc)
     hidden const KEY_ARC = [481, 30];
+    (:keyArc)
     hidden const KEY_ROOMS = [215, 300];
+    // The watches that draw the labels from images have small memory in
+    // pixel screens, read in daylight at arm's length: their labels are
+    // bold capitals of nearly 5 percent of the width, a little further in.
+    // tools/key_labels.py reads this line and the key angles, and checks
+    // the room between the two labels of a side itself.
+    (:keyImages)
+    hidden const KEY_IMAGE_ARC = [468, 48];
     hidden const PER_MILLE = 1000;
     // A watch with the labels of the keys draws everything else this much
     // smaller, in percent, around the middle of the screen: the labels get
-    // a clear ring of their own at the edge.
+    // a clear ring of their own at the edge. The larger labels from images
+    // take a wider ring.
+    (:keyArc)
     hidden const KEYS_SCALE = 88;
+    (:keyImages)
+    hidden const KEYS_SCALE = 85;
     // The room of the texts whose font follows the screen, as [width,
     // height] in percent of the screen: the set score, the banner, the label
     // of a player and the outline of a touch control.
@@ -284,12 +297,23 @@ class MatchLayout {
 
     // [radius, height of the capitals] of the labels that follow the edge,
     // in pixels.
+    (:keyArc)
     function keyArc() as Array<Number> {
-        return [_width * KEY_ARC[0] / PER_MILLE, _width * KEY_ARC[1] / PER_MILLE] as Array<Number>;
+        return arcOf(KEY_ARC);
+    }
+
+    (:keyImages)
+    function keyArc() as Array<Number> {
+        return arcOf(KEY_IMAGE_ARC);
+    }
+
+    hidden function arcOf(arc as Array<Number>) as Array<Number> {
+        return [_width * arc[0] / PER_MILLE, _width * arc[1] / PER_MILLE] as Array<Number>;
     }
 
     // The room the label of a key and the one of the other key of its side
     // have together, in pixels.
+    (:keyArc)
     function keyRoom(slot as Number) as Number {
         return 2 * _width * (KEY_ROOMS[slot % KeySlot.PER_ROW] as Number) / PER_MILLE;
     }

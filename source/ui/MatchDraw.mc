@@ -105,7 +105,7 @@ module MatchDraw {
     }
 
     // What the screen holds to draw its key labels: the vector font on a
-    // watch that turns text, the four images on one that cannot.
+    // watch that turns text, the sheet of the four labels on one that cannot.
     var keyArt as Object? = null;
 
     // Lets the font or the images go when the screen closes.
@@ -150,42 +150,71 @@ module MatchDraw {
                                   : Graphics.RADIAL_TEXT_DIRECTION_COUNTER_CLOCKWISE);
     }
 
-    // The image of each key label, by the text it shows.
+    // The label of START tells the screens apart: the match, the practice
+    // and the two forms of the ending screen, in the order of the sheets of
+    // tools/key_labels.py.
     (:keyImages)
-    function keyImageOf(key as Number) as ResourceId? {
-        var images = {
-            Str.LabelMe => Rez.Drawables.LabelMe, Str.ControlFault => Rez.Drawables.ControlFault,
-            Str.LabelOpponent => Rez.Drawables.LabelOpponent, Str.KeyUndo => Rez.Drawables.KeyUndo,
-            Str.PracticeHit => Rez.Drawables.PracticeHit, Str.PracticeNext => Rez.Drawables.PracticeNext,
-            Str.PracticeMiss => Rez.Drawables.PracticeMiss, Str.EndingErrorOut => Rez.Drawables.EndingErrorOut,
-            Str.EndingErrorNet => Rez.Drawables.EndingErrorNet, Str.EndingWinner => Rez.Drawables.EndingWinner,
-            Str.KeyMore => Rez.Drawables.KeyMore, Str.KeyBack => Rez.Drawables.KeyBack
-        };
-        return images[key] as ResourceId?;
+    const SHEET_STARTS = [Str.ControlFault, Str.PracticeNext, Str.EndingWinner, Str.KeyMore];
+
+    // The sheet of the four labels of a screen in the language of the
+    // texts, or null for a screen without one.
+    (:keyImages)
+    function keySheetOf(keys as Array<Number>) as ResourceId? {
+        var screen = SHEET_STARTS.indexOf(keys[KeySlot.START]);
+        var language = languageIndex();
+        return screen < 0 ? null : keySheets()[language * SHEET_STARTS.size() + screen] as ResourceId;
     }
 
-    // Loads the images of the four key labels, already bent for their keys.
+    // The place of the language of the texts in I18n.CODES, English when
+    // it is not there.
+    (:keyImages)
+    function languageIndex() as Number {
+        var code = Strings.language();
+        for (var i = 0; i < I18n.CODES.size(); i++) {
+            if (code.equals(I18n.CODES[i])) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    // The compiler makes only strings language specific, so each language
+    // has sheets of its own: four per language, in the order of I18n.CODES.
+    (:keyImages)
+    function keySheets() as Array<ResourceId> {
+        return [
+            Rez.Drawables.KeysEng0, Rez.Drawables.KeysEng1, Rez.Drawables.KeysEng2, Rez.Drawables.KeysEng3,
+            Rez.Drawables.KeysPor0, Rez.Drawables.KeysPor1, Rez.Drawables.KeysPor2, Rez.Drawables.KeysPor3,
+            Rez.Drawables.KeysSpa0, Rez.Drawables.KeysSpa1, Rez.Drawables.KeysSpa2, Rez.Drawables.KeysSpa3,
+            Rez.Drawables.KeysFre0, Rez.Drawables.KeysFre1, Rez.Drawables.KeysFre2, Rez.Drawables.KeysFre3,
+            Rez.Drawables.KeysDeu0, Rez.Drawables.KeysDeu1, Rez.Drawables.KeysDeu2, Rez.Drawables.KeysDeu3,
+            Rez.Drawables.KeysIta0, Rez.Drawables.KeysIta1, Rez.Drawables.KeysIta2, Rez.Drawables.KeysIta3
+        ] as Array<ResourceId>;
+    }
+
+    // Loads the sheet of the four key labels, already bent for their keys.
     (:keyImages)
     function prepare(layout as MatchLayout, keys as Array<Number>) as Void {
         keyArt = null;
-        if (layout.hasKeyHints()) {
-            var art = [] as Array;
-            for (var slot = 0; slot < keys.size(); slot++) {
-                var image = keyImageOf(keys[slot]);
-                art.add(image == null ? null : WatchUi.loadResource(image));
-            }
-            keyArt = art;
+        var sheet = layout.hasKeyHints() ? keySheetOf(keys) : null;
+        if (sheet != null) {
+            keyArt = WatchUi.loadResource(sheet);
         }
     }
 
-    // What a key does, as a small image centered on the place of its label.
+    // What a key does, as the cell of its slot in the sheet, centered on the
+    // place of its label. The cells have one size, a quarter of the sheet.
     (:keyImages)
     function drawKeyLabel(dc as Dc, layout as MatchLayout, slot as Number, keys as Array<Number>) as Void {
-        var art = keyArt as Array?;
-        var image = art == null ? null : art[slot] as WatchUi.BitmapResource?;
-        if (image != null) {
+        var sheet = keyArt as WatchUi.BitmapResource?;
+        if (sheet != null) {
+            var width = sheet.getWidth() / KeySlot.COUNT;
             var at = layout.keyPoint(slot);
-            dc.drawBitmap(at[0] - image.getWidth() / 2, at[1] - image.getHeight() / 2, image);
+            var left = at[0] - width / 2;
+            var top = at[1] - sheet.getHeight() / 2;
+            dc.setClip(left, top, width, sheet.getHeight());
+            dc.drawBitmap(left - slot * width, top, sheet);
+            dc.clearClip();
         }
     }
 }
