@@ -50,7 +50,7 @@
     <string id="MatchMenuFix">Corrigir placar</string>
     <string id="MatchMenuEnd">Encerrar</string>
     <string id="EndMatchQ">Encerrar a partida?</string>
-    <string id="FixUndoGame">Voltar game</string>
+    <string id="FixUndoGame">Anular game</string>
     <string id="FixGameMe">Game p/ mim</string>
     <string id="FixGameOpponent">Game p/ adv.</string>
 
@@ -99,7 +99,7 @@
     <string id="ReportPressure">PRESSÃO</string>
     <string id="ReportBreaks">Quebras</string>
     <string id="ReportSaved">Salvos</string>
-    <string id="ReportHolds">Manteve</string>
+    <string id="ReportHolds">Mantidos</string>
     <string id="ReportBestRun">Sequência</string>
     <string id="ReportTime">TEMPO</string>
     <string id="ReportMatchTime">Partida</string>
