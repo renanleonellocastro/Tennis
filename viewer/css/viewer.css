@@ -143,6 +143,8 @@ button,.button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;bor
 .held-row{display:flex;flex-wrap:wrap;gap:3px}
 .held-row i{width:16px;height:16px;border-radius:4px;border:2px solid var(--mute);opacity:.6}
 .held-row i.held{opacity:1;border:0}.held-row i.held.me{background:var(--me)}.held-row i.held.opp{background:var(--opp)}
+.sample{align-self:center;font:500 11px Inter,sans-serif;color:var(--mute);background:var(--track);border-radius:999px;padding:2px 8px;text-transform:none;letter-spacing:0}
+.stat .lab .sample{margin-left:6px;padding:1px 6px;font-size:10px}
 
 /* Break points */
 .scoreboard{background:var(--board);color:#fff;border-radius:14px;padding:12px}

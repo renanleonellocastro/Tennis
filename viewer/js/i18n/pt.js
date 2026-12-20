@@ -117,6 +117,13 @@ export default {
   keyDoubleFault: 'dupla falta',
   noneYet: 'nenhum',
 
+  secondServeTitle: '2º saque',
+  secondServe: { hit: (count) => (count === 1 ? 'segundo saque' : 'segundos saques'), inside: '2º saque dentro', won: 'Pontos no 2º saque', doubleFaults: 'Duplas faltas' },
+  returnTitle: 'Devolução',
+  returnHint: 'Pontos ganhos devolvendo cada saque.',
+  returnRates: { first: 'Devolvendo o 1º saque', second: 'Devolvendo o 2º saque' },
+  smallSample: 'poucos dados',
+
   pointsTitle: 'Pontos ganhos',
   pointsShare: 'De todos os pontos',
   pointsRoles: { serve: 'No saque', return: 'Na devolução' },

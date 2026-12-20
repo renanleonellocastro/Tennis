@@ -14,15 +14,17 @@ import { practiceSection } from './sections/practice.js';
 import { pressureSection } from './sections/pressure.js';
 import { rhythmSection } from './sections/rhythm.js';
 import { runsSection } from './sections/runs.js';
+import { returnSection, secondServeSection } from './sections/second_serve.js';
 import { serveSection } from './sections/serve.js';
 import { loveSection, turnsSection } from './sections/turns.js';
 
 // From the result and what decided it down to the details of the watch owner: who won more points and where, the
-// serve, the big points, how points ended, the course of the games and runs, the pace, then the watch data.
+// serve, the second serve and the return, the big points, how points ended, the course of the games and runs, the
+// pace, then the watch data.
 const MATCH_SECTIONS = Object.freeze([
-  matchHero, pointsSection, serveSection, pressureSection, clutchSection, endingsSection, errorsRoleSection, gamesSection,
-  turnsSection, loveSection, runsSection, momentumSection, errorsBySetSection, rhythmSection, courtSection, rolesSection,
-  movementSection, heartSection, heartPointsSection,
+  matchHero, pointsSection, serveSection, secondServeSection, returnSection, pressureSection, clutchSection,
+  endingsSection, errorsRoleSection, gamesSection, turnsSection, loveSection, runsSection, momentumSection,
+  errorsBySetSection, rhythmSection, courtSection, rolesSection, movementSection, heartSection, heartPointsSection,
 ]);
 const PRACTICE_SECTIONS = Object.freeze([practiceHero, practiceSection, courtSection, heartSection]);
 // A match saved before its first point has nothing to compare: only the activity is shown.

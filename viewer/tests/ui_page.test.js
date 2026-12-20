@@ -181,7 +181,7 @@ test('a match with only a first fault has no games and no flow to draw', () => {
   const report = { ...fixtureReport('detailed_match') };
   report.points = report.points.filter((point) => point.winner === null).slice(0, 1);
   report.games = [];
-  assert.deepEqual(sectionIds(reportHtml(context(report))), ['score', 'serve', 'pressure', 'endings', 'heart']);
+  assert.deepEqual(sectionIds(reportHtml(context(report))), ['score', 'serve', 'second-serve', 'return', 'pressure', 'endings', 'heart']);
 });
 
 test('errors at the level of the other player are told as even', () => {

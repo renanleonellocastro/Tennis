@@ -117,6 +117,13 @@ export default {
   keyDoubleFault: 'double fault',
   noneYet: 'none',
 
+  secondServeTitle: 'Second serve',
+  secondServe: { hit: (count) => (count === 1 ? 'second serve' : 'second serves'), inside: '2nd serve in', won: '2nd serve points won', doubleFaults: 'Double faults' },
+  returnTitle: 'Return of serve',
+  returnHint: 'Points won returning each serve.',
+  returnRates: { first: 'Returning 1st serve', second: 'Returning 2nd serve' },
+  smallSample: 'small sample',
+
   pointsTitle: 'Points won',
   pointsShare: 'Of all points',
   pointsRoles: { serve: 'On serve', return: 'On return' },
