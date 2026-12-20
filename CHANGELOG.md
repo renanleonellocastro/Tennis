@@ -8,6 +8,17 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+* Web viewer: a free page on GitHub Pages
+  (https://renanleonellocastro.github.io/Tennis/) that shows the report of
+  a match or a practice from the activity file, the `.fit` or the `.zip`
+  of Garmin Connect "Export original". Scoreboard, strengths and
+  weaknesses of each player, mirrored comparison bars, how the points
+  ended, game by game tiles with breaks, the flow of the match, heart rate
+  and a heat map on a drawn court. English and Brazilian Portuguese, light
+  and dark, editable player names and a share link that carries the whole
+  report in the part after `#`. The file never leaves the device. The
+  converter is ported to JavaScript and parity tests compare both on the
+  same files (docs/VIEWER.md).
 * Key names at the edge of the screen. On a round watch that scores with
   the keys, a small word next to each key says what it does on the match
   screen (ME, FAULT, OPP, UNDO), on the practice screen (HIT, NEXT, MISS,

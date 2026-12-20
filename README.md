@@ -67,6 +67,8 @@ yet: no version tag, no GitHub release and no store entry exist.
 
 * [User guide](docs/USER_GUIDE.md): how to record a match, the controls on
   each kind of watch, the report and the export.
+* [Web viewer](docs/VIEWER.md): see the report of a match in the browser,
+  straight from the activity file, and share it with a link.
 * [Store listing](docs/STORE_LISTING.md): the Connect IQ store texts in the
   six languages, ready for the day the app is published.
 * [Release checklist](docs/RELEASE_CHECKLIST.md): what is left for the
@@ -105,10 +107,20 @@ Project layout:
   API audit
 * `tools/`: function length checker, key name image generator, the
   `tennis_export` converter and their tests
+* `viewer/`: the static web viewer and its tests
+  ([docs/VIEWER.md](docs/VIEWER.md))
 * `docs/`: [plan](docs/PLAN.md), [user guide](docs/USER_GUIDE.md),
   [store listing](docs/STORE_LISTING.md), [quality bar](docs/QUALITY.md),
-  [testing strategy](docs/TESTING.md), [recording](docs/RECORDING.md) and
-  [data format](docs/DATA_FORMAT.md)
+  [testing strategy](docs/TESTING.md), [recording](docs/RECORDING.md),
+  [data format](docs/DATA_FORMAT.md) and [web viewer](docs/VIEWER.md)
+
+## 🌐 See the report in the browser
+
+Open the [web viewer](https://renanleonellocastro.github.io/Tennis/) and
+drop the activity file (the `.zip` from **Export original** in Garmin
+Connect, or the `.fit` inside it). The report shows at once, in English or
+Portuguese, and the file never leaves your device. A share link carries
+the whole report to your opponent. See [docs/VIEWER.md](docs/VIEWER.md).
 
 ## 📤 Export your data
 

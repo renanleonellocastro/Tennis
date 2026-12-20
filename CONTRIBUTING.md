@@ -44,6 +44,7 @@ fixing the developer experience is a contribution too.
 | `resources*/` | Launcher icon and the strings of each language |
 | `scripts/` | String table and icon generators, resources check, device API audit, all devices build |
 | `tools/` | Function length checker and its tests |
+| `viewer/` | Static web viewer of the match report (`js/` code, `tests/` Node tests and parity fixtures); see `docs/VIEWER.md` |
 
 ## Changing text
 

@@ -1,0 +1,52 @@
+name: Web viewer
+
+# Publishes viewer/ (the match report page, docs/VIEWER.md) on GitHub Pages. Only the files the page loads are
+# published: tests and fixtures stay out.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'viewer/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish the viewer
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Viewer tests at 100% line coverage
+        run: make test-viewer
+
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          cp -R viewer/index.html viewer/css viewer/js viewer/fonts _site/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

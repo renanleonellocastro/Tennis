@@ -23,9 +23,10 @@ SIMULATOR = "$(SDK_BIN)/connectiq"
 UV ?= uv
 RUN = $(UV) run --frozen
 TOOLS_COVERAGE = --cov=tools --cov-branch --cov-report=term-missing --cov-fail-under=100
+NODE ?= node
 
 .PHONY: help key build build-shapes build-all test-build test sim package strings icon key-labels clean \
-	resources-check audit lint-tools test-tools function-length function-length-gate check
+	resources-check audit lint-tools test-tools test-viewer viewer-fixtures viewer-serve function-length function-length-gate check
 
 help:
 	@echo "Targets:"
@@ -41,6 +42,9 @@ help:
 	@echo "  icon           Regenerate the launcher icon"
 	@echo "  key-labels     Regenerate the images of the key labels"
 	@echo "  check          Run every local quality gate (see docs/QUALITY.md)"
+	@echo "  test-viewer    Run the web viewer tests at 100% line coverage (Node 22 or later)"
+	@echo "  viewer-fixtures  Regenerate the viewer parity fixtures from the Python converter"
+	@echo "  viewer-serve   Serve the web viewer on http://localhost:8000"
 	@echo "  function-length  List functions over 12 lines, longest first"
 	@echo "  clean          Remove build output"
 
@@ -118,6 +122,17 @@ lint-tools:
 test-tools:
 	$(RUN) pytest tools/tests -q -p no:cacheprovider -o pythonpath=tools $(TOOLS_COVERAGE)
 
+# The web viewer (viewer/, docs/VIEWER.md): its tests run on the Node built in test runner, no packages.
+test-viewer:
+	cd viewer && $(NODE) --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-include='js/**' tests/
+
+# The FIT files and converter output the viewer parity tests compare against.
+viewer-fixtures:
+	PYTHONPATH=tools:tools/tests $(RUN) python tools/tests/viewer_fixtures.py
+
+viewer-serve:
+	cd viewer && python3 -m http.server 8000
+
 # Functions whose body passes 12 lines (rule 1 of docs/QUALITY.md), longest first.
 function-length:
 	$(RUN) python tools/check_function_length.py
@@ -127,4 +142,4 @@ function-length-gate:
 	$(RUN) python tools/check_function_length.py --strict
 
 # The simulator suite needs a running simulator, so it stays a separate step: make sim, then make test.
-check: resources-check audit build-shapes lint-tools test-tools function-length-gate
+check: resources-check audit build-shapes lint-tools test-tools test-viewer function-length-gate
