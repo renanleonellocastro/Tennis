@@ -1,5 +1,6 @@
 // The flow of the match: the running point difference, drawn as a step area above (owner) or below (opponent).
 import { gameStarts, momentum, momentumFacts, setStarts } from '../../report/momentum.js';
+import { aheadShare } from '../../report/runs.js';
 import { CLASS_OF } from '../context.js';
 import { escapeHtml, joined } from '../html.js';
 import { element, linearScale, niceTicks, round, stepAreaPath } from '../svg.js';
@@ -102,9 +103,14 @@ function playerFact({ t, names }, key, bestLead) {
   return fact(bestLead > 0 ? `+${bestLead}` : '0', t.bestLeadOf(names[key]), CLASS_OF[key]);
 }
 
+/** The share of the points after which each player was ahead in the difference. */
+function aheadFact({ t, names, format, report }, key) {
+  return fact(format.percent(aheadShare(report.points, key)), t.aheadShareOf(names[key]), CLASS_OF[key]);
+}
+
 function facts(ctx) {
   const leads = momentumFacts(momentum(ctx.report.points));
-  return playerFact(ctx, 'me', leads.myBestLead) + playerFact(ctx, 'opponent', leads.theirBestLead);
+  return playerFact(ctx, 'me', leads.myBestLead) + playerFact(ctx, 'opponent', leads.theirBestLead) + aheadFact(ctx, 'me') + aheadFact(ctx, 'opponent');
 }
 
 export function momentumSection(ctx) {

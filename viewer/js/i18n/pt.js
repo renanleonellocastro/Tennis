@@ -117,10 +117,26 @@ export default {
   keyDoubleFault: 'dupla falta',
   noneYet: 'nenhum',
 
+  pointsTitle: 'Pontos ganhos',
+  pointsShare: 'De todos os pontos',
+  pointsRoles: { serve: 'No saque', return: 'Na devolução' },
+  keyServeWon: 'ganho no saque',
+  keyReturnWon: 'ganho na devolução',
+  pointsCourtLabel: ({ me, myServe, myReturn, opponent, theirServe, theirReturn }) =>
+    `Quadra vista de cima, uma bola por ponto ganho. ${me}: ${myServe} no saque e ${myReturn} na devolução. ${opponent}: ${theirServe} no saque e ${theirReturn} na devolução.`,
+  roleNames: { serve: 'Sacando', return: 'Devolvendo' },
+
   pressureTitle: 'Break points',
   pressure: { converted: 'Convertidos', saved: 'Salvos' },
   pressureLabel: ({ label, part, whole }) => `${label}: ${part} de ${whole}`,
   noChance: 'nenhum',
+
+  clutchTitle: 'Pontos importantes',
+  clutch: { thirtyAll: 'Em 30-30', deuce: 'Em iguais', decidingPoint: 'Ponto decisivo', gamePoints: 'Game points', setPoints: 'Set points', tieBreaks: 'Tie breaks' },
+  turnsTitle: 'Viradas no game',
+  turns: { comebacks: 'Venceu saindo de 0-30 ou pior', leadsLost: 'Perdeu com 40-15 ou mais' },
+  loveTitle: 'Games a zero',
+  love: { holds: 'Saque a zero', breaks: 'Quebra a zero' },
 
   endingsTitle: 'Como os pontos acabaram',
   endingsHint: 'Cada bola é um ponto decidido pela raquete do jogador.',
@@ -129,6 +145,12 @@ export default {
     `Bolas de ${name}: ${winners} winners nos cantos, ${aces} aces, ${errorsNet} erros na rede e ${errorsOut} bolas fora.`,
   pointsWon: (total) => `${total} pontos ganhos`,
   simpleLevel: 'Gravada no nível simples: sem detalhes de como os pontos acabaram.',
+
+  errorsRoleTitle: 'Erros no saque e na devolução',
+  errorsRoleHint: 'Pontos perdidos por erro próprio: rede, fora ou dupla falta.',
+  errorsBySetTitle: 'Erros por set',
+  errorsSetLabel: ({ number, points }) => `Set ${number}, ${points} pontos`,
+  errorsSetAria: ({ number, net, out, doubleFault }) => `Set ${number}: ${net} na rede, ${out} fora, ${doubleFault} duplas faltas`,
 
   gamesTitle: 'Game a game',
   keyServer: 'sacou',
@@ -153,6 +175,18 @@ export default {
   endingWords: { winner: 'winner', ace: 'ace', error_net: 'erro na rede', error_out: 'bola fora', double_fault: 'dupla falta' },
   setMark: (number) => `Set ${number}`,
 
+  aheadShareOf: (name) => `dos pontos na frente, ${name}`,
+  runsTitle: 'Sequências',
+  runsHint: 'Maior reação: pontos de saldo recuperados quando estava atrás.',
+  runs: { points: 'Pontos seguidos', games: 'Games seguidos', recovery: 'Maior reação' },
+  runsRecoveryUnit: 'pontos',
+  rhythmTitle: 'Ritmo',
+  rhythmHint: 'Os games não contam o descanso entre sets.',
+  rhythmSet: (number) => `min no set ${number}`,
+  rhythmAverageGame: 'game médio',
+  rhythmLongestGame: ({ set, game }) => `game mais longo, set ${set} game ${game}`,
+  rhythmBetweenPoints: 's entre pontos',
+
   heartTitle: 'Batimentos',
   heartAverage: 'média, bpm',
   heartMax: 'máximo, bpm',
@@ -174,6 +208,24 @@ export default {
     otherHalf: 'do outro lado',
   },
   courtLabel: (name) => `Quadra inteira vista de cima, com o mapa de calor de onde ${name} ficou nos dois lados`,
+
+  rolesTitle: 'Posição sacando e devolvendo',
+  rolesHint: 'O GPS erra de 3 a 5 metros.',
+  rolesLabel: ({ role, behindBaseline, backCourt, nearNet }) => `${role}: ${behindBaseline} atrás da linha de fundo, ${backCourt} no fundo da quadra, ${nearNet} perto da rede`,
+  zoneShort: { nearNet: 'perto da rede', backCourt: 'fundo', behindBaseline: 'atrás' },
+  otherHalfShare: (value) => `${value} do outro lado`,
+  movementTitle: 'Movimento por set',
+  movementSteps: 'passos',
+  movementMeters: 'metros',
+  movementPerGame: 'passos por game',
+  heartPointsTitle: 'Batimento nos pontos',
+  heartPointsHint: 'Pressão: break points e set points.',
+  heartPeak: (where) => (where ? `pico em bpm, set ${where.set} game ${where.game}` : 'pico em bpm'),
+  heartSplits: {
+    result: { title: 'Ganhou ou perdeu', sides: ['pontos ganhos', 'pontos perdidos'] },
+    role: { title: 'Sacando ou devolvendo', sides: ['sacando', 'devolvendo'] },
+    pressure: { title: 'Pressão', sides: ['pontos de pressão', 'outros pontos'] },
+  },
 
   practiceLead: ({ blocks, shots }) => `de acerto em ${shots} golpes, ${blocks} ${blocks === 1 ? 'bloco' : 'blocos'}`,
   practiceBlocksTitle: 'Bloco a bloco',

@@ -3,11 +3,11 @@
 import { HALF_COURT_LENGTH, HALF_SINGLES_WIDTH, SERVICE_LINE } from '../../report/court.js';
 import { betterPlayer, measure, METRICS } from '../../report/metrics.js';
 import { CLASS_OF, PLAYER_KEYS } from '../context.js';
-import { escapeHtml, joined } from '../html.js';
+import { joined } from '../html.js';
 import { ball, courtSketch, playerToken, spread, stacked } from '../drawings/sketch.js';
 import { card } from './card.js';
+import { ballMeter } from './parts.js';
 
-const BALLS_IN_METER = 10;
 const SIDE = Object.freeze({ me: -1, opponent: 1 });
 const TOKEN_ALONG = HALF_COURT_LENGTH + 1.9;
 const BOX_MARGIN = 0.5;
@@ -41,13 +41,6 @@ function courtPicture(ctx) {
   return courtSketch(joined(PLAYER_KEYS, (key) => playerBalls(ctx, key)), label);
 }
 
-/** The first serves in as ten balls, the filled ones in the color of the player. */
-function ballMeter(value, key, label) {
-  const filled = Math.round((value ?? 0) * BALLS_IN_METER);
-  const balls = Array.from({ length: BALLS_IN_METER }, (_, index) => `<i class="${index < filled ? CLASS_OF[key] : ''}"></i>`).join('');
-  return `<span class="pips" role="img" aria-label="${escapeHtml(label)}">${balls}</span>`;
-}
-
 function measured(ctx, metricKey, key) {
   const metric = METRIC_OF[metricKey];
   const read = (player) => measure(metric, ctx.report.statistics, player);
@@ -71,7 +64,7 @@ function heldTiles(ctx, key) {
 
 function column(ctx, key) {
   const firstIn = measure(METRIC_OF.firstServeIn, ctx.report.statistics, key);
-  const meter = ballMeter(firstIn.value, key, ctx.t.serveStats.firstServeIn);
+  const meter = ballMeter(firstIn.value, CLASS_OF[key], ctx.t.serveStats.firstServeIn);
   const counts = ctx.t.serveCounts({ aces: ctx.report.statistics[key].aces, faults: ctx.report.statistics[key].double_faults, isDetailed: ctx.report.setup.isDetailed });
   const stats = stat(ctx, 'firstServeIn', key, meter) + stat(ctx, 'firstServeWon', key) + stat(ctx, 'serviceGamesWon', key, heldTiles(ctx, key));
   return `<div class="col"><h3 class="pname ${CLASS_OF[key]}">${ctx.names[key]}</h3><p class="counts">${counts}</p>${stats}</div>`;

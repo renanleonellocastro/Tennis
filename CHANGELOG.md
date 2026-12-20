@@ -8,6 +8,18 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+* Web viewer: every statistic the recorded points support, on the same
+  page and ordered from what decided the match to the details. New cards:
+  points won on serve and on return drawn on a court, big points (30-30,
+  deuce or the deciding point, game points, set points, tie breaks), errors
+  serving and returning, turnarounds (games won from 0-30 or worse, lost
+  from 40-15 or better), love games, runs (points and games in a row,
+  biggest recovery), errors by set, the pace of the match and, from the
+  watch, the position serving and returning on a half court, steps and
+  meters by set and the heart rate on won, lost, served, returned and
+  pressure points with its peak. The flow of the match also tells the
+  share of points each player was ahead. Links made before keep working and
+  show the new cards too.
 * Web viewer: a free page on GitHub Pages
   (https://renanleonellocastro.github.io/Tennis/) that shows the report of
   a match or a practice from the activity file, the `.fit` or the `.zip`

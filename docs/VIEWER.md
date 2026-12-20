@@ -2,12 +2,50 @@
 
 The web viewer is a free page that shows the report of a match, or of a
 practice, straight from the activity file. Open it, drop the file and the
-report appears as a column of cards, made for a phone first: the score with
-a few chips per player (what went well in green, what to improve in amber),
-the serve, the break points and how the points ended drawn on small courts,
-every game, the flow of the match, where the watch owner stood and the heart
-rate. Heart rate, times, calories, steps and the court map come only from
-the watch, so those cards carry the badge "Watch of" and the owner's name.
+report appears as a column of cards, made for a phone first, ordered from
+what decided the match down to the details. Heart rate, times, calories,
+steps and the court map come only from the watch, so those cards carry the
+badge "Watch of" and the owner's name.
+
+1. The score, with a few chips per player (what went well in green, what to
+   improve in amber) and the totals of the watch.
+2. Points won: a ball on the other end for each point, and the share of all
+   points, of the points on serve and of the points on return.
+3. The serve: aces, double faults, first serves in and won, service games.
+4. Break points converted and saved.
+5. Big points: the points won at 30-30, at deuce (or the deciding point of a
+   match without advantage), with a game point, with a set point, and the
+   tie breaks. Only the situations of the match are shown.
+6. How the points ended, drawn on a court for each player.
+7. Errors serving and returning: the share of the points served or
+   returned that the player lost to an own error (net, out, double fault).
+8. Every game, with its server and breaks.
+9. Turnarounds: games won from 0-30 or worse, and games lost from 40-15 or
+   better.
+10. Love games: service games held and return games broken without losing
+    a point, shown only when there was one.
+11. Runs: the most points and games in a row, and the biggest recovery,
+    the most points of difference won back while behind.
+12. The flow of the match, with the best lead and the share of points each
+    player was ahead.
+13. Errors by set, one ball per error, to see whether a player tired.
+14. Pace: the minutes of each set, the average and the longest game (the
+    first game of a later set holds the rest between sets and is left out)
+    and the seconds between points.
+15. Where the watch owner stood, as a heat map.
+16. Position serving and returning: the share of time near the net, in the
+    back court and behind the baseline, on a half court for each.
+17. Movement by set: steps, meters and steps per game.
+18. Heart rate over the match.
+19. Heart rate on the points: the peak and the game it came in, points won
+    against lost, serving against returning, and break and set points
+    against the others.
+
+A card with nothing to tell stays out: the error cards need the detailed
+level and errors marked, errors by set need two sets, the watch cards need
+its GPS, steps or heart rate, and a heart rate comparison needs three rated
+points on each side. Heart rate zones are not shown: the file does not
+carry the zones of the owner.
 
 Address: <https://renanleonellocastro.github.io/Tennis/>
 
@@ -82,6 +120,12 @@ The page is static: `viewer/index.html`, `viewer/css`, `viewer/js` and
 * `js/report/`: the snapshot (the small set of numbers a report needs), the
   share link (the snapshot, names and language, compressed with `deflate`
   and written in base64url after `#r=`), and the facts of each section.
+  `stakes.js` replays the log once more to give each point the score of its
+  game and who held a game or set point; the statistics of the cards
+  (`serve_return.js`, `clutch.js`, `game_story.js`, `runs.js`, `errors.js`,
+  `rhythm.js`, `movement.js`, `heart.js`) are computed from the points,
+  games and series of the report, so a share link made before them shows
+  them too.
 * `js/ui/`: the cards and charts, written as HTML and SVG text, the court
   drawing the serve and point cards share (`js/ui/drawings/sketch.js`), and
   `app.js`, which answers the events of the page.

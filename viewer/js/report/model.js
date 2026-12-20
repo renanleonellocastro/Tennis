@@ -7,6 +7,7 @@ import { scoreText, statisticsDocument } from '../export/match_document.js';
 import { successPercent } from '../export/practice.js';
 import { replay } from '../export/replay.js';
 import { PLAYER_NAMES } from '../export/rules.js';
+import { stakesOf } from './stakes.js';
 
 const DECIMETERS = 10;
 const FIRST_SEQUENCE = 1;
@@ -24,17 +25,27 @@ function series(snapshot) {
   return { heart, track: track ?? [] };
 }
 
-function pointOf(row, time) {
+function pointOf(row, time, stakes) {
   const { situation, slot } = row;
   return {
     sequence: slot.sequence,
     time,
     heartRate: slot.entry.heartRate,
+    ...placeOf(situation),
+    ...stakes,
+    ...resultOf(row),
+  };
+}
+
+/** Where in the match a point was played and what it could decide. */
+function placeOf(situation) {
+  return {
     set: situation.setNumber,
     game: situation.gameNumber,
     server: PLAYER_NAMES[situation.server],
     isBreakPoint: situation.isBreakPoint,
-    ...resultOf(row),
+    isSetPoint: situation.isSetPoint,
+    isTieBreak: situation.isTieBreak,
   };
 }
 
@@ -100,7 +111,8 @@ function matchReport(snapshot) {
   const config = configOf(setup);
   const slots = snapshot.entries.map((word, index) => ({ sequence: FIRST_SEQUENCE + index, entry: decodeEntry(word) }));
   const replayed = replay(config, slots);
-  const points = replayed.rows.map((row, index) => pointOf(row, snapshot.times[index]));
+  const stakes = stakesOf(config, replayed.rows);
+  const points = replayed.rows.map((row, index) => pointOf(row, snapshot.times[index], stakes[index]));
   const [expected, recovered, missing] = snapshot.log;
   return {
     kind: 'match', setup: setupOf(setup, config), score: scoreOf(replayed.state), points,

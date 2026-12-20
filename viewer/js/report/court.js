@@ -22,7 +22,7 @@ function median(values) {
 }
 
 /** The index of the game a moment belongs to: the first game that ends at or after it, or the last game. */
-function gameAt(games, time) {
+export function gameAt(games, time) {
   const index = games.findIndex((game) => time <= game.endTime);
   return index < 0 ? games.length - 1 : index;
 }

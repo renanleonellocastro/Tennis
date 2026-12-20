@@ -28,11 +28,14 @@ function drawn(ctx) {
 
 test('a full match shows every card in reading order, the watch data under the name of its owner', () => {
   const html = reportHtml(context(fixtureReport('full_match')));
-  assert.deepEqual(sectionIds(html), ['score', 'serve', 'pressure', 'endings', 'games', 'momentum', 'court', 'heart']);
+  assert.deepEqual(sectionIds(html), [
+    'score', 'points', 'serve', 'pressure', 'clutch', 'endings', 'games', 'turns', 'love', 'runs', 'momentum', 'rhythm', 'court',
+    'roles', 'movement', 'heart',
+  ]);
   assert.match(html, /<b>Ana<\/b> won 7-6\(7-0\) 6-0/);
   assert.match(html, /won<\/span>/);
   assert.match(html, /from the watch of Ana only/);
-  assert.equal([...html.matchAll(/class="badge me"/g)].length, 3);
+  assert.equal([...html.matchAll(/class="badge me"/g)].length, 5);
 });
 
 test('names typed by the person are escaped everywhere', () => {
