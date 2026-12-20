@@ -64,25 +64,71 @@ differently.
 
 * [ ] **Name**: the listing proposes "Tennis: Score and Match Stats". The
       watch itself shows "Tennis". Check the length limit on the dashboard.
-* [ ] **Category**: the listing proposes Health & Fitness, as Stretches.
-* [ ] **Support contact**: enter the GitHub issues page,
-      https://github.com/renanleonellocastro/Tennis/issues, on the
-      dashboard. No personal email.
-* [ ] **Translations**: the app texts and the store texts in Portuguese,
-      Spanish, French, German and Italian were not reviewed by native
-      speakers.
-* [ ] **Hero image**: optional. None was made; the screenshots are in
-      `docs/images/screenshots/`.
+* [ ] **Category**: Health & Fitness, as Stretches.
+* [ ] **Support contact**: the GitHub issues page,
+      https://github.com/renanleonellocastro/Tennis/issues. No personal
+      email in the listing or in the repository.
+* [ ] **Translations**: the app texts in Portuguese, Spanish, French,
+      German and Italian and the Portuguese store text were not reviewed by
+      native speakers.
 
-## 4. Tag and publish
+The store images are ready: `docs/images/store-hero.png` (1440 x 720),
+`store-cover.png` (500 x 500), `store-icon-24bit.png` and
+`store-icon-64color.png` (128 x 128) and the screenshots in
+`docs/images/screenshots/`. See [STORE_LISTING.md](STORE_LISTING.md).
 
-* [ ] Set the date of the 1.0.0 entry in `CHANGELOG.md`.
-* [ ] Run `make check`, `make test`, `make build-all` and `make package`.
-* [ ] `git tag v1.0.0 && git push --tags`. With the secrets in place the
-      release workflow builds every device and attaches `Tennis.iq` to the
-      GitHub release. Without them, attach `dist/Tennis.iq` from
-      `make package` by hand.
-* [ ] Upload `Tennis.iq` on the
-      [Connect IQ developer dashboard](https://apps.garmin.com/developer/dashboard)
-      with the texts of [STORE_LISTING.md](STORE_LISTING.md) and the
-      screenshots.
+## 4. Tag and build
+
+`CHANGELOG.md` already dates 1.0.0 on 2026-12-20 and `manifest.xml`
+carries `version="1.0.0"`. If the tag goes out on another day, change the
+date first; for a later version raise both.
+
+* [ ] Merge the release branch into `main`.
+* [ ] On `main`: make sure the simulator app is open, then run
+      `make check`, `make test`, `make build-all` and `make package`.
+* [ ] `git tag v1.0.0 && git push origin v1.0.0`. With the secrets of
+      step 1 the release workflow compiles every device and attaches
+      `Tennis.iq` to the GitHub release `v1.0.0`. Without them it stays
+      green and attaches nothing: create the release on GitHub and attach
+      `dist/Tennis.iq` from `make package` by hand.
+* [ ] Paste the 1.0.0 section of `CHANGELOG.md` as the release notes.
+
+## 5. Connect IQ developer dashboard
+
+The names below are the ones the dashboard used for Stretches; small
+differences on the page are possible.
+
+1. [ ] Sign in at
+       [apps.garmin.com/developer/dashboard](https://apps.garmin.com/developer/dashboard)
+       with the Garmin account that owns Stretches.
+2. [ ] Choose **Upload an App** and select `Tennis.iq` (from the GitHub
+       release, or `dist/Tennis.iq`). The dashboard reads the app type,
+       the 80 devices, the permissions and the languages from the package.
+3. [ ] **Version**: `1.0.0`.
+4. [ ] **Title**, **Description** and **What's new**: paste the English
+       blocks of [STORE_LISTING.md](STORE_LISTING.md) as they are (plain
+       text, no emojis).
+5. [ ] **Category**: Health & Fitness.
+6. [ ] **Images**: the hero, the cover and the store icon from
+       `docs/images/` (the 64 color icon where the dashboard asks for one
+       for MIP watches), then the screenshots in the order of
+       [STORE_LISTING.md](STORE_LISTING.md#screenshots).
+7. [ ] **Support**: the issues page URL. If the form insists on an email,
+       that is your choice; it is not stored anywhere in this repository.
+8. [ ] **Privacy**: no policy needed; paste the privacy statement of
+       [STORE_LISTING.md](STORE_LISTING.md#privacy) where the form offers a
+       field for it.
+9. [ ] **Portuguese**: add Portuguese as a listing language and paste the
+       Portuguese name, description and what's new.
+10. [ ] Check the preview: the hero and the screenshots in order, no text
+        cut, "Garmin" never used alone in the images or texts.
+11. [ ] **Submit** for review. Garmin reviews new apps by hand, usually in a
+        few days, and writes by email if anything must change (Stretches was
+        sent back once for the trademark wording, already avoided here).
+12. [ ] When it is approved, open the store page, add its link to the top
+        of `README.md` and to the GitHub release, and install it on your
+        own watch from Connect IQ to check that the store build runs.
+
+Every later version: raise the version on upload, sign with the same key
+(`CIQ_SIGNING_KEY_B64`), tag `vX.Y.Z` and upload the new `Tennis.iq` to the
+same app on the dashboard, never as a new app.

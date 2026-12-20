@@ -6,6 +6,22 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-20
+
+The first public release: a tennis scorekeeper and match statistics app
+for 80 Garmin watch models in six languages, with a free web report.
+
+Highlights:
+
+* Live score in five match formats, with one press point endings and the
+  side of every ball out (long, wide left, wide right, own side).
+* Statistics on the watch, a Tennis activity in Garmin Connect with one lap
+  per set, practice mode and resume after the app closes.
+* A visual, phone first web report with more statistics (second serve and
+  return cards, big points, runs, errors by set, heart rate on the points,
+  court heat map) and share links.
+* Test code is left out of the app builds, which frees 24 kB of memory.
+
 ### Added
 
 * Watch: after **Out**, a second screen asks where the ball went: long
@@ -67,97 +83,6 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   the point log are unchanged.
 * A distinct short vibration for a point, a fault, an undo, a game, and a
   set, change of ends or end of match.
-
-### Changed
-
-* Web viewer: a visual report made for phones first. One card per idea with
-  big numbers and almost no prose: the score with up to three chips per
-  player (what went well in green, what to improve in amber), the serve on
-  a drawn court (aces in the service boxes, double faults in the net, the
-  first serve as a row of balls, held service games as tiles), break
-  points as small scoreboards, and how the points ended on one court per
-  player (winners in the corners, errors in the net and balls out beyond
-  the lines). The heat map shows the whole court on both ends with a
-  stronger palette, and the cards with data from the watch carry the name
-  of its owner. A share link now opens in the language it was made in;
-  older links still open.
-
-* A press on a score key or on the fault key during a pause ends the
-  pause, with a vibration, and logs nothing. The score turns amber while
-  the match is paused.
-* The change of ends notice stays until the next entry.
-* Discard on the offer to resume a stored match asks for confirmation.
-* The Settings entry of the menu, which opened nothing, is gone.
-* The bottom row of the match screen sits three percent of the height
-  higher on a round screen with no touch controls, and its parts stand
-  closer together on every watch. On the
-  Forerunner 55 a clock over one hour next to a heart rate of three digits
-  came within a pixel or two of the frame ring.
-* Shorter texts for menu rows that touched the edge of the Forerunner 55
-  screen on the row under the chosen one: Portuguese ("Quem saca",
-  "Voltar game", "Game p/ mim", "Game p/ adv."), Spanish ("Anular juego"),
-  French ("Lancer match", "1er service"), German ("Beenden", "Netzfehler",
-  "Ausfehler") and Italian ("No vantaggi", "Dettaglio", "Fine partita").
-* The longest game label of the report reads "Longest" in English and
-  "Maior" in Portuguese: on the Venu Sq 2 the longer labels touched a
-  game time of ten minutes or more on the same line.
-* The format rules, the empty point log field and the report tables take
-  about 0.4 kB less memory, so the debug build stays under 108 kB on the
-  Forerunner 55 with the paced point log (`docs/TESTING.md`, Memory).
-* Spanish: the change of ends notice reads "Cambio lado", so "Juego.
-  Cambio lado" fits the banner row of the Forerunner 55.
-
-### Fixed
-
-* The app took 24 kB more memory than it needed on every watch: the app
-  builds compiled the helpers of the unit tests (match driver, benches,
-  recording fakes), which carry no `(:test)` mark. The tests moved from
-  `source/tests` to `tests`, which only the unit test build reads
-  (`tests.jungle`). On the Forerunner 55 release build a match of 300
-  entries now peaks at 92.0 kB instead of 116.4 kB, of 123.8 kB.
-* Six layout tests failed on the Venu 2 and the Venu Sq 2: they held the
-  numbers of the watches that draw the key names from images. Each kind of
-  build now checks its own numbers.
-* The key names of the 18 watches that draw them from images were too
-  small to read on a real Forerunner 55 and came in one language for all:
-  the compiler makes only strings language specific, so the images of the
-  per language folders replaced each other and a watch in English showed
-  the Spanish words. Each language now has its own images, chosen by the
-  language of the texts. The letters are bold capitals of nearly 5 percent
-  of the screen width (10 pixels on the Forerunner 55, 6 before) in white
-  (the 208 pixel screen has no grey and the dim grey was too dark on the
-  64 color screens), close to the edge.
-* The text sources (`strings.xml`) are no longer compiled: the app reads
-  its texts from the tables in `resources/texts`, and the more than 100
-  compiled strings took about 2 kB of memory for as long as the app ran.
-  Only the app name and the labels of the activity fields are compiled,
-  from the `names` folder of each language.
-* UP, DOWN and START did nothing on the match and practice screens of a
-  real watch. The watch offers a key to the page and select behaviors
-  first and to the key handler only when they decline it; both screens
-  took those behaviors to block stray gestures, so no score key ever
-  reached the match. They now let them through. The simulator tests had
-  called the handlers directly and never sent a real key.
-
-* A game given by "Fix the score" logs four points or more at once, but
-  the activity file takes three entries per record: the oldest of them
-  never reached the file, and the converter stopped the replay there. The
-  point log field is now paced, so those entries reach the file three at
-  a time.
-* Converter: when the app closed within the second a set ended, the short
-  lap that followed was taken for the lap that closed the set and
-  `set_scores_match` came out false for a file that was right. A lap with
-  no game is no longer compared.
-
-## [1.0.0] - not released yet
-
-The first version. It is built and checked on the simulator, but it has no
-tag, no GitHub release and no store entry yet: the date goes here on the day
-it is tagged. What is left is in
-[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).
-
-### Added
-
 * **Project foundation** (M0): Connect IQ watch app for 80 Garmin watch
   models, the shared theme with colors that survive the 64 color displays,
   texts in six languages (English, Portuguese, Spanish, French, German and
@@ -200,9 +125,51 @@ it is tagged. What is left is in
 * `make build BUILD_OPTIONS=-r`: the release build for a watch plugged in
   by cable. On the simulator it takes about 15 kB less memory than the
   default debug build (`docs/TESTING.md`, Memory).
+* **Release material**: a new README landing page, fresh simulator
+  screenshots of the Forerunner 55, Venu 2 and Venu Sq 2 and of the web
+  report, the store images (1440 by 720 hero, 500 by 500 cover, 128 by 128
+  icons) made by `scripts/generate_store_assets.py`, the store listing in
+  English and Portuguese and the dashboard steps of the release checklist.
 
 ### Changed
 
+* `manifest.xml` carries the version of the app, 1.0.0.
+* Web viewer: a visual report made for phones first. One card per idea with
+  big numbers and almost no prose: the score with up to three chips per
+  player (what went well in green, what to improve in amber), the serve on
+  a drawn court (aces in the service boxes, double faults in the net, the
+  first serve as a row of balls, held service games as tiles), break
+  points as small scoreboards, and how the points ended on one court per
+  player (winners in the corners, errors in the net and balls out beyond
+  the lines). The heat map shows the whole court on both ends with a
+  stronger palette, and the cards with data from the watch carry the name
+  of its owner. A share link now opens in the language it was made in;
+  older links still open.
+
+* A press on a score key or on the fault key during a pause ends the
+  pause, with a vibration, and logs nothing. The score turns amber while
+  the match is paused.
+* The change of ends notice stays until the next entry.
+* Discard on the offer to resume a stored match asks for confirmation.
+* The Settings entry of the menu, which opened nothing, is gone.
+* The bottom row of the match screen sits three percent of the height
+  higher on a round screen with no touch controls, and its parts stand
+  closer together on every watch. On the
+  Forerunner 55 a clock over one hour next to a heart rate of three digits
+  came within a pixel or two of the frame ring.
+* Shorter texts for menu rows that touched the edge of the Forerunner 55
+  screen on the row under the chosen one: Portuguese ("Quem saca",
+  "Voltar game", "Game p/ mim", "Game p/ adv."), Spanish ("Anular juego"),
+  French ("Lancer match", "1er service"), German ("Beenden", "Netzfehler",
+  "Ausfehler") and Italian ("No vantaggi", "Dettaglio", "Fine partita").
+* The longest game label of the report reads "Longest" in English and
+  "Maior" in Portuguese: on the Venu Sq 2 the longer labels touched a
+  game time of ten minutes or more on the same line.
+* The format rules, the empty point log field and the report tables take
+  about 0.4 kB less memory, so the debug build stays under 108 kB on the
+  Forerunner 55 with the paced point log (`docs/TESTING.md`, Memory).
+* Spanish: the change of ends notice reads "Cambio lado", so "Juego.
+  Cambio lado" fits the banner row of the Forerunner 55.
 * The string tables are JSON resources, one for each language, and only the
   table of the watch language is loaded (about 14 kB less memory on the
   Forerunner 55).
@@ -227,6 +194,48 @@ it is tagged. What is left is in
 
 ### Fixed
 
+* The app took 24 kB more memory than it needed on every watch: the app
+  builds compiled the helpers of the unit tests (match driver, benches,
+  recording fakes), which carry no `(:test)` mark. The tests moved from
+  `source/tests` to `tests`, which only the unit test build reads
+  (`tests.jungle`). On the Forerunner 55 release build a match of 300
+  entries now peaks at 92.0 kB instead of 116.4 kB, of 123.8 kB.
+* Six layout tests failed on the Venu 2 and the Venu Sq 2: they held the
+  numbers of the watches that draw the key names from images. Each kind of
+  build now checks its own numbers.
+* The key names of the 18 watches that draw them from images were too
+  small to read on a real Forerunner 55 and came in one language for all:
+  the compiler makes only strings language specific, so the images of the
+  per language folders replaced each other and a watch in English showed
+  the Spanish words. Each language now has its own images, chosen by the
+  language of the texts. The letters are bold capitals of nearly 5 percent
+  of the screen width (10 pixels on the Forerunner 55, 6 before) in white
+  (the 208 pixel screen has no grey and the dim grey was too dark on the
+  64 color screens), close to the edge.
+* The text sources (`strings.xml`) are no longer compiled: the app reads
+  its texts from the tables in `resources/texts`, and the more than 100
+  compiled strings took about 2 kB of memory for as long as the app ran.
+  Only the app name and the labels of the activity fields are compiled,
+  from the `names` folder of each language.
+* UP, DOWN and START did nothing on the match and practice screens of a
+  real watch. The watch offers a key to the page and select behaviors
+  first and to the key handler only when they decline it; both screens
+  took those behaviors to block stray gestures, so no score key ever
+  reached the match. They now let them through. The simulator tests had
+  called the handlers directly and never sent a real key.
+
+* A game given by "Fix the score" logs four points or more at once, but
+  the activity file takes three entries per record: the oldest of them
+  never reached the file, and the converter stopped the replay there. The
+  point log field is now paced, so those entries reach the file three at
+  a time.
+* Converter: when the app closed within the second a set ended, the short
+  lap that followed was taken for the lap that closed the set and
+  `set_scores_match` came out false for a file that was right. A lap with
+  no game is no longer compared.
 * A finished match that was reopened with BACK and finished again within
   about a second lost its last entry in the activity file. The watch now
   waits for the last record before it stops and saves.
+
+[Unreleased]: https://github.com/renanleonellocastro/Tennis/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/renanleonellocastro/Tennis/releases/tag/v1.0.0
