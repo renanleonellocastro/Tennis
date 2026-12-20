@@ -1,5 +1,7 @@
 // The share link: the snapshot and the two names, compressed into the fragment of the address (the part after #).
-// A browser never sends the fragment to the server, so the match travels only inside the link itself.
+// A browser never sends the fragment to the server, so the match travels only inside the link itself. The link also
+// carries the language it was made in, so it opens in that language; links made before it have none.
+import { LANGUAGES } from '../i18n/languages.js';
 import { SNAPSHOT_VERSION } from './snapshot.js';
 
 export const FRAGMENT_PREFIX = '#r=';
@@ -25,15 +27,20 @@ function rowsOf(packed) {
   return (restored[0] ?? []).map((_, index) => restored.map((column) => column[index]));
 }
 
-function packed(snapshot, names) {
+function packed(snapshot, names, language) {
   const track = snapshot.track === null ? null : columns(snapshot.track, 3);
-  return { ...snapshot, names, hr: columns(snapshot.hr, 2), track };
+  return { ...snapshot, names, lang: language, hr: columns(snapshot.hr, 2), track };
+}
+
+/** The language of a link, or null for a link without one or with one this page does not have. */
+function languageOf(payload) {
+  return Object.hasOwn(LANGUAGES, payload.lang ?? '') ? payload.lang : null;
 }
 
 function unpacked(payload) {
-  const { names, ...snapshot } = payload;
+  const { names, lang, ...snapshot } = payload;
   const track = payload.track === null ? null : rowsOf(payload.track);
-  return { snapshot: { ...snapshot, hr: rowsOf(payload.hr), track }, names };
+  return { snapshot: { ...snapshot, hr: rowsOf(payload.hr), track }, names, language: languageOf(payload) };
 }
 
 async function transformed(bytes, stream) {
@@ -52,8 +59,8 @@ function fromBase64Url(text) {
 }
 
 /** The fragment that carries a report, for example #r=7VhNb9w2EP0r. */
-export async function encodeShare(snapshot, names) {
-  const json = new TextEncoder().encode(JSON.stringify(packed(snapshot, names)));
+export async function encodeShare(snapshot, names, language) {
+  const json = new TextEncoder().encode(JSON.stringify(packed(snapshot, names, language)));
   return FRAGMENT_PREFIX + toBase64Url(await transformed(json, new CompressionStream(FORMAT)));
 }
 
@@ -62,7 +69,7 @@ function isValid(payload) {
   return hasNames && payload.v === SNAPSHOT_VERSION && KINDS.has(payload.kind) && Array.isArray(payload.hr);
 }
 
-/** The snapshot and names of a fragment; null when the address holds no report. Throws on a damaged link. */
+/** The snapshot, names and language of a fragment; null when the address holds no report. Throws on a damaged link. */
 export async function decodeShare(fragment) {
   if (!fragment.startsWith(FRAGMENT_PREFIX)) {
     return null;

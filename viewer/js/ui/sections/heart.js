@@ -5,8 +5,9 @@ import { CLASS_OF } from '../context.js';
 import { minutesAndSeconds } from '../format.js';
 import { escapeHtml, joined } from '../html.js';
 import { element, linePath, linearScale, niceTicks, round } from '../svg.js';
+import { card, watchBadge } from './card.js';
 
-const HEIGHT = 250;
+const HEIGHT = 220;
 const MARGIN = Object.freeze({ top: 14, right: 12, bottom: 30, left: 38 });
 const PIXELS_PER_X_TICK = 90;
 const Y_TICKS = 5;
@@ -77,25 +78,24 @@ export function heartChart(ctx, width) {
 }
 
 function fact(value, label) {
-  return value === null ? '' : `<div class="fact"><div class="num">${value}</div><div>${label}</div></div>`;
+  return value === null ? '' : `<div class="fact"><b class="num">${value}</b><span>${label}</span></div>`;
 }
 
 function facts(ctx) {
-  const { report, t, names } = ctx;
+  const { report, t } = ctx;
   const heart = report.activity.heartRate;
   const base = fact(heart.average, t.heartAverage) + fact(heart.max, t.heartMax);
   if (report.kind !== 'match') {
     return base;
   }
-  const found = heartFacts(report);
-  const points = fact(found.onMyPoints, t.heartOnPoints(names.me)) + fact(found.onTheirPoints, t.heartOnPoints(names.opponent));
-  return base + points + joined(found.bySet, (set) => fact(set.average, t.heartInSet(set.number)));
+  return base + joined(heartFacts(report).bySet, (set) => fact(set.average, t.heartInSet(set.number)));
 }
 
 export function heartSection(ctx) {
-  const { report, t, names } = ctx;
+  const { report, t } = ctx;
   if (report.heart.length < 2 || report.activity.heartRate === null) {
     return '';
   }
-  return `<section class="band alt" id="heart"><div class="in"><h2>${t.heartTitle(names.me)}</h2><p class="sub">${report.kind === 'match' ? t.heartLead(names.me) : t.heartLeadPractice(names.me)}</p><div class="facts">${facts(ctx)}</div><div class="chart" id="chart-heart" data-tips></div></div></section>`;
+  const body = `<div class="facts">${facts(ctx)}</div><div class="chart" id="chart-heart" data-tips></div>`;
+  return card({ id: 'heart', title: t.heartTitle, badge: watchBadge(ctx), body, isWide: true });
 }

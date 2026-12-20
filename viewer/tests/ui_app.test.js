@@ -1,7 +1,7 @@
 // The page glue on a fake browser: opening files and links, names, language, theme, sharing and tips.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { encodeShare } from '../js/report/share.js';
+import { decodeShare, encodeShare } from '../js/report/share.js';
 import { STORAGE_KEYS, ViewerApp, safeStorage } from '../js/ui/app.js';
 import { FakeClipboard, FakeDocument, FakeElement, FakeStorage, FakeWindow } from './helpers/fake_dom.js';
 import { browserFile, fixtureFiles, fixtureSnapshot } from './helpers/reports.js';
@@ -54,7 +54,7 @@ test('without a link the page opens on the landing, in the language of the brows
 test('a dropped match file opens its report with charts and clears the address', async () => {
   const { document, window, html } = await started();
   await document.dispatch('change', { target: fixtureInput('full_match') });
-  assert.match(html('report'), /won in straight sets/);
+  assert.match(html('report'), /Me<\/b> won 7-6/);
   assert.match(html('names'), /id="name-1"/);
   assert.match(html('chart-momentum'), /<svg/);
   assert.match(html('chart-court'), /<svg/);
@@ -146,12 +146,28 @@ test('when copying is refused the link is selected for copying by hand', async (
   assert.match(document.getElementById('copy-status').textContent, /select the link/);
 });
 
-test('the court can be shown as the GPS recorded it', async () => {
-  const { app, document, html } = await started();
+test('a shared link opens in the language it was made in, whatever the browser prefers', async () => {
+  const hash = await encodeShare(fixtureSnapshot('full_match'), ['Renan', 'Luiz'], 'pt');
+  const { document, storage, html } = await started({ hash, languages: ['en-US'] });
+  assert.match(html('report'), /Relógio de Renan/);
+  assert.equal(document.documentElement.lang, 'pt-BR');
+  assert.equal(storage.getItem(STORAGE_KEYS.language), null);
+});
+
+test('a link made before links carried a language opens in the language of the browser', async () => {
+  const hash = await encodeShare(fixtureSnapshot('full_match'), ['Ana', 'Bia'], undefined);
+  const { html } = await started({ hash, languages: ['en-US'] });
+  assert.match(html('report'), /Watch of Ana/);
+});
+
+test('a link carries the language of the page, and switching the language drops the old link', async () => {
+  const { app, document } = await started({ languages: ['pt-BR'] });
   await document.dispatch('change', { target: fixtureInput('full_match') });
-  await document.dispatch('click', { target: actionButton('court-mode', { 'data-mode': 'raw' }) });
-  assert.equal(app.state.courtMode, 'raw');
-  assert.match(html('chart-court'), /One end/);
+  await document.dispatch('click', { target: actionButton('share') });
+  const shared = await decodeShare(app.state.link.slice(app.state.link.indexOf('#')));
+  assert.equal(shared.language, 'pt');
+  await document.dispatch('click', { target: actionButton('language') });
+  assert.equal(app.state.link, null);
 });
 
 test('the language switch changes every text and is remembered', async () => {

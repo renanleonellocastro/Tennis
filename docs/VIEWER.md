@@ -2,9 +2,12 @@
 
 The web viewer is a free page that shows the report of a match, or of a
 practice, straight from the activity file. Open it, drop the file and the
-report appears: the score, strengths and weaknesses of each player, a side
-by side comparison, how the points ended, every game, the flow of the
-match, the heart rate and where you stood on the court.
+report appears as a column of cards, made for a phone first: the score with
+a few chips per player (what went well in green, what to improve in amber),
+the serve, the break points and how the points ended drawn on small courts,
+every game, the flow of the match, where the watch owner stood and the heart
+rate. Heart rate, times, calories, steps and the court map come only from
+the watch, so those cards carry the badge "Watch of" and the owner's name.
 
 Address: <https://renanleonellocastro.github.io/Tennis/>
 
@@ -39,18 +42,21 @@ activities. Export each one and drop all the files together, in any order.
   ("Eu" and "Adversário" in Portuguese) until you type the names in the
   fields above the report.
 * **Share**: **Create the link** at the end of the report makes the link,
-  with the names, and **Copy the link** copies it. The opponent opens it in
-  any browser, with no file and no app.
+  with the names and the language of the page, and **Copy** copies it. The
+  opponent opens it in any browser, with no file and no app, in the language
+  it was made in. Links made before the language was added open in the
+  language of the browser.
 * **Language**: English or Brazilian Portuguese, picked from the language
   of the browser; the button at the top switches it.
 * **Colors**: light or dark, following the system until you choose with
   the button at the top.
 * **Details**: point at, tap or focus a game, a point of a chart or a zone
   of the court to see its details.
-* **Court**: "Always on my side" turns each game to the end where you
-  stood most of it, so the whole match shows on the bottom half; "As the
-  GPS recorded it" shows both ends as they were. A watch GPS is off by 3 to
-  5 meters, so read the patches as regions, not exact spots.
+* **Court**: the whole court with the positions of the watch owner on both
+  ends, as the GPS recorded them, from red (little time) to a white hot core
+  (most time). The shares of time in each zone count both ends alike. A
+  watch GPS is off by 3 to 5 meters, so read the patches as regions, not
+  exact spots.
 * **Practice**: a practice file shows its blocks with hits, misses and the
   success rate, the heart rate and, with GPS, the court.
 
@@ -74,9 +80,10 @@ The page is static: `viewer/index.html`, `viewer/css`, `viewer/js` and
 * `js/files/`: opens `.fit` files and the `.zip` of Garmin Connect (the
   browser unzips with `DecompressionStream`).
 * `js/report/`: the snapshot (the small set of numbers a report needs), the
-  share link (the snapshot and names, compressed with `deflate` and written
-  in base64url after `#r=`), and the facts of each section.
-* `js/ui/`: the sections and charts, written as HTML and SVG text, and
+  share link (the snapshot, names and language, compressed with `deflate`
+  and written in base64url after `#r=`), and the facts of each section.
+* `js/ui/`: the cards and charts, written as HTML and SVG text, the court
+  drawing the serve and point cards share (`js/ui/drawings/sketch.js`), and
   `app.js`, which answers the events of the page.
 * `js/i18n/`: the texts of each language. A test checks that both
   languages have the same texts.

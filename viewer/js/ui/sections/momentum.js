@@ -3,8 +3,9 @@ import { gameStarts, momentum, momentumFacts, setStarts } from '../../report/mom
 import { CLASS_OF } from '../context.js';
 import { escapeHtml, joined } from '../html.js';
 import { element, linearScale, niceTicks, round, stepAreaPath } from '../svg.js';
+import { card } from './card.js';
 
-const HEIGHT = 260;
+const HEIGHT = 220;
 const MARGIN = Object.freeze({ top: 16, right: 12, bottom: 30, left: 34 });
 const PIXELS_PER_X_TICK = 90;
 const Y_TICKS = 5;
@@ -94,22 +95,22 @@ export function momentumChart(ctx, width) {
 }
 
 function fact(value, label, className) {
-  return `<div class="fact"><div class="num ${className}">${value}</div><div>${label}</div></div>`;
+  return `<div class="fact"><b class="num ${className}">${value}</b><span>${label}</span></div>`;
+}
+
+function playerFact({ t, names }, key, bestLead) {
+  return fact(bestLead > 0 ? `+${bestLead}` : '0', t.bestLeadOf(names[key]), CLASS_OF[key]);
 }
 
 function facts(ctx) {
-  const { t, names, report } = ctx;
-  const leads = momentumFacts(momentum(report.points));
-  const myLead = leads.myBestLead > 0 ? fact(`+${leads.myBestLead}`, t.myBestLead(names.me), CLASS_OF.me) : fact('0', t.neverAhead(names.me), CLASS_OF.me);
-  const theirLead = leads.theirBestLead > 0 ? fact(`+${leads.theirBestLead}`, t.theirBestLead(names.opponent), CLASS_OF.opponent) : fact('0', t.neverAhead(names.opponent), CLASS_OF.opponent);
-  const runs = fact(report.statistics.me.longest_run, t.longestRunOf(names.me), CLASS_OF.me) + fact(report.statistics.opponent.longest_run, t.longestRunOf(names.opponent), CLASS_OF.opponent);
-  return myLead + theirLead + runs;
+  const leads = momentumFacts(momentum(ctx.report.points));
+  return playerFact(ctx, 'me', leads.myBestLead) + playerFact(ctx, 'opponent', leads.theirBestLead);
 }
 
 export function momentumSection(ctx) {
-  const { t, names, report } = ctx;
+  const { t, report } = ctx;
   if (!report.points.some((point) => point.winner !== null)) {
     return '';
   }
-  return `<section class="band" id="momentum"><div class="in"><h2>${t.momentumTitle}</h2><p class="sub">${t.momentumLead({ me: names.me, opponent: names.opponent })}</p><div class="facts">${facts(ctx)}</div><div class="chart" id="chart-momentum" data-tips></div></div></section>`;
+  return card({ id: 'momentum', title: t.momentumTitle, body: `<div class="facts">${facts(ctx)}</div><div class="chart" id="chart-momentum" data-tips></div>` });
 }
