@@ -96,6 +96,15 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+* The app took 24 kB more memory than it needed on every watch: the app
+  builds compiled the helpers of the unit tests (match driver, benches,
+  recording fakes), which carry no `(:test)` mark. The tests moved from
+  `source/tests` to `tests`, which only the unit test build reads
+  (`tests.jungle`). On the Forerunner 55 release build a match of 300
+  entries now peaks at 92.0 kB instead of 116.4 kB, of 123.8 kB.
+* Six layout tests failed on the Venu 2 and the Venu Sq 2: they held the
+  numbers of the watches that draw the key names from images. Each kind of
+  build now checks its own numbers.
 * The key names of the 18 watches that draw them from images were too
   small to read on a real Forerunner 55 and came in one language for all:
   the compiler makes only strings language specific, so the images of the

@@ -6,7 +6,7 @@ API audit, and a manual pass on a real watch for hardware behavior.
 
 | Layer | What | Runs where | Gate |
 |---|---|---|---|
-| Unit tests | Run No Evil suite (`source/tests/`) on the simulator | `make test` | Local before every commit; best effort on CI |
+| Unit tests | Run No Evil suite (`tests/`) on the simulator | `make test` | Local before every commit; best effort on CI |
 | Resources check | XML validity, string catalogs in sync, generated string tables up to date | `make resources-check` | `make check` and CI |
 | Device API audit | Every Toybox symbol used against the API database of every target device | `make audit` | `make check` and CI |
 | Compile matrix | Type check level 2 for one device per screen shape; all 80 devices when packaging | `make build-shapes`, `make package` | `make check` and CI |
@@ -135,7 +135,7 @@ tests and passes with no failure on the Forerunner 55
 (`fr55`), the Venu 2 (`venu2`) and the Venu Sq 2 (`venusq2`).
 
 The recording tests use fakes for the session, sensors, GPS and storage
-(`source/tests/RecordingFakes.mc`), so they need no sensor data.
+(`tests/RecordingFakes.mc`), so they need no sensor data.
 
 The engine tests reach every function and both outcomes of every condition
 in `source/model/` and `source/engine/`. This was measured once with a
@@ -230,6 +230,20 @@ to 111.4 kB, screen of how the point ended 114.0 to 112.5 kB; fenix 6 home
 carry over: every peak of the table is 0.3 to 1.5 kB lower. The debug build
 of SDK 9.2.0 runs out of memory on the simulator already at the home
 screen, before and after this change, so it was not walked again.
+
+Until then the app builds compiled the test helpers too (the match
+driver, the benches, the recording fakes): they carry no `(:test)`, so the
+compiler kept them in the app, where they took memory on every screen. The
+tests now live in `tests/`, which only the unit test build reads (through
+`tests.jungle`). The Forerunner 55 release build was measured again with
+SDK 9.2.0 at the paced rhythm (a serve fault and a point every 3.2
+seconds, every point an error out, 300 entries in the best of 3 format,
+then the final score, the final menu, the report and the save menu), the
+script itself included (about 1.7 kB). Before and after: home screen 103.5
+to 79.1 kB, start of the match 111.9 to 87.4 kB, after 300 entries 116.3 to
+91.9 kB, report 115.3 to 90.9 kB, save menu 115.8 to 91.5 kB, highest 116.4
+to 92.0 kB, of the 123.8 kB the simulator gives the app. Every screen gives
+back 24.4 kB.
 
 The readings are taken between the steps, so memory that a screen takes
 and gives back while it draws is not in them, and nothing was measured on
