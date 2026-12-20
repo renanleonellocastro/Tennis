@@ -1,12 +1,13 @@
 # Quality bar
 
-These rules apply to all production code: the app in `source/` and the Python scripts and tools in `scripts/` and `tools/`. Tests (`source/tests`, `tools/tests`) and generated code (`source/generated`) are out of scope.
+These rules apply to all production code: the app in `source/`, the Python scripts and tools in `scripts/` and `tools/` and the web viewer in `viewer/js`. Tests (`source/tests`, `tools/tests`, `viewer/tests`) and generated code (`source/generated`) are out of scope.
 
 ## Rules
 
 1. **Short functions.** Every function and method body has at most 12 lines. Blank lines and comment only lines do not count, and neither does a signature split over several lines.
    * Monkey C: the count runs between the line of the opening brace and the line of the closing brace; the closing line counts only when code precedes the brace on it.
    * Python: the count runs from the first statement of the body to the last line of the function.
+   * JavaScript: the same rule as Monkey C, for `function` declarations, class and object methods and arrow functions with a block body.
    * To fit, extract well named helpers. Never chain statements with semicolons, never write an unreadable one liner or a giant ternary to cheat the count.
 2. **Single responsibility** for every function, class and module. A function does one thing at one level of abstraction, and its name says exactly what it does.
 3. **All of SOLID**, not only the S:
@@ -41,4 +42,4 @@ The simulator suite needs a running simulator, so it stays a separate step: `mak
 
 `make function-length` prints the full function length report, longest first, without failing.
 
-The checker lives in `tools/check_function_length.py`, with one measurer per language (`tools/function_length_python.py` through the `ast` module and `tools/function_length_monkeyc.py`, a string and comment aware brace scanner that qualifies names by module and class). The settings (limit, measured folders, languages and exclusions) live in `tools/function_length.json`. The tools run through `uv`, which installs Python 3.12 and the development dependencies from `pyproject.toml` on first use.
+The checker lives in `tools/check_function_length.py`, with one measurer per language (`tools/function_length_python.py` through the `ast` module, `tools/function_length_monkeyc.py`, a string and comment aware brace scanner that qualifies names by module and class, and `tools/function_length_javascript.py`, the same kind of scanner that also understands template literals and regex literals and names arrow functions after what they are assigned to). The settings (limit, measured folders, languages and exclusions) live in `tools/function_length.json`. The tools run through `uv`, which installs Python 3.12 and the development dependencies from `pyproject.toml` on first use.

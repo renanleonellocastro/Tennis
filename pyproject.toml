@@ -33,6 +33,7 @@ max-complexity = 10
 [tool.ruff.lint.isort]
 known-first-party = [
   "check_function_length",
+  "function_length_javascript",
   "function_length_model",
   "function_length_monkeyc",
   "function_length_python",
@@ -40,4 +41,5 @@ known-first-party = [
   "tennis_export",
   "fit_builder",
   "match_script",
+  "viewer_fixtures",
 ]

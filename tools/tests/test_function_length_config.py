@@ -16,12 +16,15 @@ CONFIG = checker.load_config()
         ("source/TennisApp.mc", True),
         ("scripts/generate_strings.py", True),
         ("tools/check_function_length.py", True),
+        ("viewer/js/fit/crc.js", True),
         ("source/tests/ThemeTest.mc", False),
         ("source/generated/Strings.mc", False),
         ("tools/tests/test_check_function_length.py", False),
+        ("viewer/tests/parity.test.js", False),
+        ("viewer/package.json", False),
         ("monkey.jungle", False),
         ("resources/strings/strings.xml", False),
     ],
 )
-def test_app_scripts_and_tools_are_the_production_code(path: str, *, is_measured: bool) -> None:
+def test_app_scripts_tools_and_viewer_are_the_production_code(path: str, *, is_measured: bool) -> None:
     assert checker.is_production_file(path, CONFIG) is is_measured

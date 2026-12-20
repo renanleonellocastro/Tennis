@@ -1,7 +1,7 @@
 {
   "limit": 12,
-  "roots": ["source/", "scripts/", "tools/"],
-  "languages": {".py": "function_length_python", ".mc": "function_length_monkeyc"},
+  "roots": ["source/", "scripts/", "tools/", "viewer/"],
+  "languages": {".py": "function_length_python", ".mc": "function_length_monkeyc", ".js": "function_length_javascript"},
   "excludedDirectories": ["__pycache__", "generated", "tests"],
   "excludedFilePatterns": ["(^|/)(conftest|test_[^/]*)\\.py$"],
   "areaPrefixes": ["source/"]
