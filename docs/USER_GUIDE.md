@@ -159,6 +159,22 @@ edge) shows the full list at once. It opens on **Out**.
 An error belongs to the player who lost the point: if you won the point,
 **OUT** is the opponent's ball that landed out.
 
+After **OUT** the screen asks where the ball went, with **Out** and the
+name of the player who hit it. Left and right are seen by that player.
+
+| Key | Where the ball went |
+|---|---|
+| UP | **LONG**: past the baseline |
+| DOWN | **LEFT**: past the left side line (wide left) |
+| START | **RIGHT**: past the right side line (wide right) |
+| Hold UP | **Own side**: the ball never crossed and did not reach the net |
+| BACK | Back to the question of how the point ended |
+
+The screen shows "Hold UP" and "Own side" in its middle as a reminder.
+On a watch that scores by touch the four places are four areas to tap,
+and BACK goes back. A watch without key names shows them as a list.
+A ball into the net stays **NET**, with no second question.
+
 You can choose the detail level only when the match starts.
 
 ## Serve faults

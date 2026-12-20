@@ -364,4 +364,61 @@ module TextFitTests {
         Test.assert(widest(names, Graphics.FONT_XTINY) <= settings.screenWidth * EndingScreen.NAME_ROOM[0] / 100);
         return true;
     }
+
+    // The step of a ball out with tap areas: every side fits its area in the
+    // smallest font, in every language, on two lines when one is too narrow.
+    (:test, :keyArc)
+    function testTheSideTapAreasHoldTheirTexts(logger as Test.Logger) as Boolean {
+        var settings = System.getDeviceSettings();
+        var box = EndingChoices.tapRect(0, 4, [settings.screenWidth, settings.screenHeight] as Array<Number>,
+                                        settings.screenShape == System.SCREEN_SHAPE_ROUND);
+        var room = EndingChoices.textRoom(box)[0];
+        var sides = textsOf([Str.OutLong, Str.OutWideLeft, Str.OutWideRight, Str.OutOwnSide]);
+        for (var i = 0; i < sides.size(); i++) {
+            var lines = EndingScreen.areaText(canvas(), sides[i], Graphics.FONT_XTINY, room);
+            Test.assert(widthOf(lines, Graphics.FONT_XTINY) <= room);
+        }
+        Test.assert(2 * canvas().getFontHeight(Graphics.FONT_XTINY) <= box[3]);
+        Test.assert(isLineInside(textsOf([Str.EndingErrorOut]), Graphics.FONT_XTINY, EndingScreen.TAP_ROWS[0]));
+        return true;
+    }
+
+    // A side too wide for its area breaks at its first space; one that fits,
+    // or has no space, stays on one line.
+    (:test, :keyArc)
+    function testAWideSideBreaksAtItsSpace(logger as Test.Logger) as Boolean {
+        Test.assertEqual(EndingScreen.areaText(canvas(), "Mesmo lado", Graphics.FONT_XTINY, 1), "Mesmo\nlado");
+        Test.assertEqual(EndingScreen.areaText(canvas(), "Mesmo lado", Graphics.FONT_XTINY, 1000), "Mesmo lado");
+        Test.assertEqual(EndingScreen.areaText(canvas(), "Fundo", Graphics.FONT_XTINY, 1), "Fundo");
+        return true;
+    }
+
+    // The step of a ball out with key labels: its title fits the row of the
+    // title, and each line of the hint of the hold fits its row below the
+    // name, clear of the ring of the key labels.
+    (:test)
+    function testTheSideHintFitsBelowTheName(logger as Test.Logger) as Boolean {
+        Test.assert(isLineInside(textsOf([Str.EndingErrorOut]), Graphics.FONT_XTINY, EndingScreen.KEY_ROWS[0]));
+        var lines = [Str.OutHold, Str.OutOwnSide];
+        for (var i = 0; i < lines.size(); i++) {
+            Test.assert(isLineInside(textsOf([lines[i]]), Graphics.FONT_XTINY, EndingScreen.HINT_ROWS[i]));
+            Test.assert(isInsideTheKeyRing(textsOf([lines[i]]), EndingScreen.HINT_ROWS[i]));
+        }
+        return true;
+    }
+
+    // True on a watch without key labels, or when the widest text, in the
+    // smallest font at the row percentY, keeps its corners inside the ring
+    // of the labels.
+    function isInsideTheKeyRing(texts as Array<String>, percentY as Number) as Boolean {
+        var at = layout();
+        if (!at.hasKeyHints()) {
+            return true;
+        }
+        var half = (widest(texts, Graphics.FONT_XTINY) + 1) / 2;
+        var dy = (System.getDeviceSettings().screenHeight * percentY / 100 - at.centerY()).abs()
+            + inkHalf(Graphics.FONT_XTINY);
+        var ring = at.keyArc()[0] - at.keyArc()[1] / 2;
+        return half * half + dy * dy <= ring * ring;
+    }
 }

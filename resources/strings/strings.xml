@@ -61,6 +61,16 @@
     <string id="EndingErrorNet">Net</string>
     <string id="EndingErrorOut">Out</string>
 
+    <!-- Where a ball out went, seen by the player who hit it (detailed mode) -->
+    <string id="OutLong">Long</string>
+    <string id="OutWideLeft">Wide left</string>
+    <string id="OutWideRight">Wide right</string>
+    <string id="OutOwnSide">Own side</string>
+    <string id="OutHold">Hold UP</string>
+    <!-- The same sides, short enough for the labels next to the keys -->
+    <string id="OutKeyLeft">Left</string>
+    <string id="OutKeyRight">Right</string>
+
     <!-- Final score -->
     <string id="FinalYouWon">You won</string>
     <string id="FinalYouLost">You lost</string>

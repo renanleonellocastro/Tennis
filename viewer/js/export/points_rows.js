@@ -2,6 +2,7 @@
 // (mirrors tools/tennis_export/points_csv.py). Every cell is text, and a value that does not apply is empty.
 import { ENDING_NAMES, nameAt } from './layout.js';
 import { Outcome, hasOutcome } from './match_state.js';
+import { outSideName } from './out_sides.js';
 import { ME, OPPONENT, PLAYER_NAMES } from './rules.js';
 
 const CLOSES = [
@@ -36,6 +37,7 @@ export const POINT_COLUMNS = Object.freeze([
   ['kind', kindOf],
   ['winner', (row) => (row.isPoint ? PLAYER_NAMES[row.situation.winner] : '')],
   ['ending', (row) => nameAt(ENDING_NAMES, row.slot.entry.ending)],
+  ['out_side', outSideName],
   ['tie_break', (row) => flag(row.situation.isTieBreak)],
   ['break_point', (row) => flag(row.situation.isBreakPoint)],
   ['set_point', (row) => flag(row.situation.isSetPoint)],

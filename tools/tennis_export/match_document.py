@@ -11,6 +11,7 @@ from tennis_export.layout import (
     SURFACE_NAMES,
     name_at,
 )
+from tennis_export.out_sides import out_sides_document
 from tennis_export.rules import ME, OPPONENT, PLAYER_NAMES, PLAYERS
 from tennis_export.set_laps import lap_total
 from tennis_export.statistics import Stat
@@ -41,6 +42,7 @@ def match_document(match: Match, set_laps: Sequence[SetLaps] | None) -> Document
         "sets": set_documents(match.replay, set_laps),
         "games": [game_document(game) for game in match.replay.statistics.games],
         "statistics": statistics_document(match.replay.statistics),
+        "out_sides": out_sides_document(match.replay.rows),
     }
 
 

@@ -63,8 +63,8 @@ module EndingChoicesTests {
 
     (:test)
     function testEveryKeyOfTheEndingScreenHasItsText(logger as Test.Logger) as Boolean {
-        var returned = EndingChoices.keyTexts(Player.ME, Player.OPPONENT);
-        var served = EndingChoices.keyTexts(Player.ME, Player.ME);
+        var returned = EndingChoices.keyTexts(EndingChoices.keyChoices(Player.ME, Player.OPPONENT));
+        var served = EndingChoices.keyTexts(EndingChoices.keyChoices(Player.ME, Player.ME));
         Test.assertEqual(returned.toString(),
                          [Str.EndingErrorOut, Str.EndingWinner, Str.EndingErrorNet, Str.KeyBack].toString());
         Test.assertEqual(served[KeySlot.START], Str.KeyMore);
@@ -77,27 +77,27 @@ module EndingChoicesTests {
 
     (:test)
     function testAKeyPicksItsEndingWhereTheLabelsShow(logger as Test.Logger) as Boolean {
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.POINT_ME, true, Player.ME, Player.OPPONENT), Ending.ERROR_OUT);
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.POINT_OPPONENT, true, Player.ME, Player.ME), Ending.ERROR_NET);
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.FAULT, true, Player.ME, Player.OPPONENT), Ending.WINNER);
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.FAULT, true, Player.ME, Player.ME), EndingChoices.MORE);
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.UNDO, true, Player.ME, Player.ME), EndingChoices.CANCEL);
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.NONE, true, Player.ME, Player.ME), EndingChoices.NOTHING);
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.MENU, true, Player.ME, Player.ME), EndingChoices.NOTHING);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.POINT_ME, true, EndingChoices.keyChoices(Player.ME, Player.OPPONENT)), Ending.ERROR_OUT);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.POINT_OPPONENT, true, EndingChoices.keyChoices(Player.ME, Player.ME)), Ending.ERROR_NET);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.FAULT, true, EndingChoices.keyChoices(Player.ME, Player.OPPONENT)), Ending.WINNER);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.FAULT, true, EndingChoices.keyChoices(Player.ME, Player.ME)), EndingChoices.MORE);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.UNDO, true, EndingChoices.keyChoices(Player.ME, Player.ME)), EndingChoices.CANCEL);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.NONE, true, EndingChoices.keyChoices(Player.ME, Player.ME)), EndingChoices.NOTHING);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.MENU, true, EndingChoices.keyChoices(Player.ME, Player.ME)), EndingChoices.NOTHING);
         return true;
     }
 
     // A touch watch shows no key labels: only the key that leaves works.
     (:test)
     function testOnlyTheKeyThatLeavesWorksWithoutLabels(logger as Test.Logger) as Boolean {
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.UNDO, false, Player.ME, Player.ME), EndingChoices.CANCEL);
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.POINT_ME, false, Player.ME, Player.ME), EndingChoices.NOTHING);
-        Test.assertEqual(EndingChoices.keyChoice(MatchAction.FAULT, false, Player.ME, Player.ME), EndingChoices.NOTHING);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.UNDO, false, EndingChoices.keyChoices(Player.ME, Player.ME)), EndingChoices.CANCEL);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.POINT_ME, false, EndingChoices.keyChoices(Player.ME, Player.ME)), EndingChoices.NOTHING);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.FAULT, false, EndingChoices.keyChoices(Player.ME, Player.ME)), EndingChoices.NOTHING);
         return true;
     }
 
     // A touch screen has an area for every ending, most common first.
-    (:test, :keyArc)
+    (:test)
     function testATouchScreenOffersEveryEnding(logger as Test.Logger) as Boolean {
         Test.assertEqual(EndingChoices.tapChoices(Player.ME, Player.OPPONENT).toString(),
                          [Ending.ERROR_OUT, Ending.ERROR_NET, Ending.WINNER].toString());
@@ -125,9 +125,9 @@ module EndingChoicesTests {
         Test.assertEqual(EndingChoices.tapRect(0, 4, screen, false).toString(), "[19, 111, 134, 97]");
         Test.assertEqual(EndingChoices.tapRect(3, 4, screen, false).toString(), "[166, 223, 134, 97]");
         Test.assertEqual(EndingChoices.tapRect(2, 3, screen, false).toString(), "[19, 223, 281, 97]");
-        Test.assertEqual(EndingChoices.tapChoice([30, 300] as Array<Number>, screen, false, Player.ME, Player.ME),
+        Test.assertEqual(EndingChoices.tapChoice([30, 300] as Array<Number>, screen, false, EndingChoices.tapChoices(Player.ME, Player.ME)),
                          Ending.WINNER);
-        Test.assertEqual(EndingChoices.tapChoice([30, 300] as Array<Number>, screen, true, Player.ME, Player.ME),
+        Test.assertEqual(EndingChoices.tapChoice([30, 300] as Array<Number>, screen, true, EndingChoices.tapChoices(Player.ME, Player.ME)),
                          EndingChoices.NOTHING);
         return true;
     }
@@ -155,13 +155,13 @@ module EndingChoicesTests {
     (:test, :keyArc)
     function testATapPicksTheEndingOfItsArea(logger as Test.Logger) as Boolean {
         var screen = [360, 360] as Array<Number>;
-        Test.assertEqual(EndingChoices.tapChoice([50, 120] as Array<Number>, screen, true, Player.ME, Player.ME), Ending.ERROR_OUT);
-        Test.assertEqual(EndingChoices.tapChoice([300, 120] as Array<Number>, screen, true, Player.ME, Player.ME), Ending.ERROR_NET);
-        Test.assertEqual(EndingChoices.tapChoice([50, 260] as Array<Number>, screen, true, Player.ME, Player.ME), Ending.WINNER);
-        Test.assertEqual(EndingChoices.tapChoice([300, 260] as Array<Number>, screen, true, Player.ME, Player.ME), Ending.ACE);
-        Test.assertEqual(EndingChoices.tapChoice([300, 260] as Array<Number>, screen, true, Player.ME, Player.OPPONENT), Ending.WINNER);
-        Test.assertEqual(EndingChoices.tapChoice([180, 120] as Array<Number>, screen, true, Player.ME, Player.ME), EndingChoices.NOTHING);
-        Test.assertEqual(EndingChoices.tapChoice([180, 40] as Array<Number>, screen, true, Player.ME, Player.ME), EndingChoices.NOTHING);
+        Test.assertEqual(EndingChoices.tapChoice([50, 120] as Array<Number>, screen, true, EndingChoices.tapChoices(Player.ME, Player.ME)), Ending.ERROR_OUT);
+        Test.assertEqual(EndingChoices.tapChoice([300, 120] as Array<Number>, screen, true, EndingChoices.tapChoices(Player.ME, Player.ME)), Ending.ERROR_NET);
+        Test.assertEqual(EndingChoices.tapChoice([50, 260] as Array<Number>, screen, true, EndingChoices.tapChoices(Player.ME, Player.ME)), Ending.WINNER);
+        Test.assertEqual(EndingChoices.tapChoice([300, 260] as Array<Number>, screen, true, EndingChoices.tapChoices(Player.ME, Player.ME)), Ending.ACE);
+        Test.assertEqual(EndingChoices.tapChoice([300, 260] as Array<Number>, screen, true, EndingChoices.tapChoices(Player.ME, Player.OPPONENT)), Ending.WINNER);
+        Test.assertEqual(EndingChoices.tapChoice([180, 120] as Array<Number>, screen, true, EndingChoices.tapChoices(Player.ME, Player.ME)), EndingChoices.NOTHING);
+        Test.assertEqual(EndingChoices.tapChoice([180, 40] as Array<Number>, screen, true, EndingChoices.tapChoices(Player.ME, Player.ME)), EndingChoices.NOTHING);
         return true;
     }
 
@@ -172,6 +172,8 @@ module EndingChoicesTests {
         var bench = new MatchBench(MatchFormat.BEST_OF_3, true);
         bench.play("M");
         Test.assert(EndingChoices.settle(bench.controller, EndingChoices.MORE) == null);
+        Test.assert(EndingChoices.settle(bench.controller, Ending.ERROR_OUT) == null);
+        Test.assert(EndingChoices.settle(bench.controller, EndingChoices.RETURN) == null);
         Test.assertEqual(EndingChoices.settle(bench.controller, EndingChoices.NOTHING), Reaction.NONE);
         Test.assertEqual(bench.controller.pendingWinner(), Player.ME);
         Test.assertEqual(EndingChoices.settle(bench.controller, EndingChoices.CANCEL), Reaction.NONE);
@@ -180,15 +182,104 @@ module EndingChoicesTests {
         return true;
     }
 
-    // The point log gets the same ending code as from the list.
+    // The point log gets the same ending code as from the list. A net from
+    // a key logs the point at once.
     (:test)
     function testAnEndingFromAKeyLogsThePoint(logger as Test.Logger) as Boolean {
         var bench = new MatchBench(MatchFormat.BEST_OF_3, true);
         bench.play("O");
-        var choice = EndingChoices.keyChoice(MatchAction.POINT_ME, true, Player.OPPONENT, bench.controller.state().server());
+        var choice = EndingChoices.keyChoice(MatchAction.POINT_OPPONENT, true,
+                                             EndingChoices.keyChoices(Player.OPPONENT, bench.controller.state().server()));
         Test.assertEqual(EndingChoices.settle(bench.controller, choice), Reaction.withCue(Cue.POINT));
-        Test.assertEqual(PointEntry.ending(bench.engine.log().at(0)), Ending.ERROR_OUT);
+        Test.assertEqual(PointEntry.ending(bench.engine.log().at(0)), Ending.ERROR_NET);
         Test.assertEqual(bench.score(), "0-0 0-0 0-15");
+        return true;
+    }
+
+    // OUT opens the second step on the point that still waits; a side from
+    // its keys logs the point with the side.
+    (:test)
+    function testASideOfTheSecondStepLogsTheBallOut(logger as Test.Logger) as Boolean {
+        var bench = new MatchBench(MatchFormat.BEST_OF_3, true);
+        bench.play("O");
+        var first = EndingChoices.firstStep(Player.OPPONENT, Player.ME);
+        Test.assert(EndingChoices.settle(bench.controller, EndingChoices.keyChoice(MatchAction.POINT_ME, true, first.keys)) == null);
+        Test.assertEqual(bench.controller.pendingWinner(), Player.OPPONENT);
+        var sides = EndingChoices.Out.step(Player.OPPONENT);
+        var choice = EndingChoices.keyChoice(MatchAction.POINT_OPPONENT, true, sides.keys);
+        Test.assertEqual(EndingChoices.settle(bench.controller, choice), Reaction.withCue(Cue.POINT));
+        var entry = bench.engine.log().at(0);
+        Test.assertEqual(PointEntry.ending(entry), Ending.ERROR_OUT);
+        Test.assertEqual(PointEntry.outSide(entry), Ending.Side.WIDE_LEFT);
+        Test.assertEqual(bench.score(), "0-0 0-0 0-15");
+        return true;
+    }
+
+    // The first step: the endings of the point winner, the list on the ball
+    // out, the header on the winner and no hold.
+    (:test)
+    function testTheFirstStepIsAboutThePointWinner(logger as Test.Logger) as Boolean {
+        var step = EndingChoices.firstStep(Player.ME, Player.OPPONENT);
+        Test.assertEqual(step.keys.toString(), EndingChoices.keyChoices(Player.ME, Player.OPPONENT).toString());
+        Test.assertEqual(step.taps.toString(), EndingChoices.tapChoices(Player.ME, Player.OPPONENT).toString());
+        Test.assertEqual(step.list.toString(), EndingChoices.endings(Player.ME, Player.OPPONENT).toString());
+        Test.assertEqual(step.list[step.focus], Ending.ERROR_OUT);
+        Test.assertEqual(step.hold, EndingChoices.NOTHING);
+        Test.assertEqual(step.title, Str.EndingTitle);
+        Test.assertEqual(step.named, Player.ME);
+        Test.assert(step.hint == null);
+        return true;
+    }
+
+    // The second step names the player who hit the ball out, whose left and
+    // right the sides are. Its keys follow the sides of the watch, a hold of
+    // UP takes the ball that stayed on its side, and BACK returns.
+    (:test)
+    function testTheSecondStepAsksWhereTheBallWent(logger as Test.Logger) as Boolean {
+        var step = EndingChoices.Out.step(Player.ME);
+        Test.assertEqual(step.keys.toString(),
+                         [Ending.OUT_LONG, Ending.OUT_WIDE_RIGHT, Ending.OUT_WIDE_LEFT, EndingChoices.RETURN].toString());
+        Test.assertEqual(step.taps.toString(),
+                         [Ending.OUT_WIDE_LEFT, Ending.OUT_WIDE_RIGHT, Ending.OUT_LONG, Ending.OUT_OWN_SIDE].toString());
+        Test.assertEqual(step.list[step.focus], Ending.OUT_LONG);
+        Test.assertEqual(step.list.size(), 4);
+        Test.assertEqual(step.hold, Ending.OUT_OWN_SIDE);
+        Test.assertEqual(step.title, Str.EndingErrorOut);
+        Test.assertEqual(step.named, Player.OPPONENT);
+        Test.assertEqual(step.winner, Player.ME);
+        Test.assertEqual((step.hint as Array<Number>).toString(), [Str.OutHold, Str.OutOwnSide].toString());
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.UNDO, false, step.keys), EndingChoices.RETURN);
+        Test.assertEqual(EndingChoices.keyChoice(MatchAction.FAULT, true, step.keys), Ending.OUT_WIDE_RIGHT);
+        return true;
+    }
+
+    // Every side has its text in every language, a short one next to the
+    // keys, and belongs to the player who hit the ball.
+    (:test)
+    function testEverySideHasItsTexts(logger as Test.Logger) as Boolean {
+        var step = EndingChoices.Out.step(Player.OPPONENT);
+        var labels = [Str.OutLong, Str.OutWideLeft, Str.OutWideRight, Str.OutOwnSide];
+        for (var i = 0; i < step.list.size(); i++) {
+            Test.assertEqual(EndingChoices.labelKey(step.list[i]), labels[i]);
+            Test.assertEqual(EndingChoices.author(step.list[i], Player.OPPONENT), Player.ME);
+            assertKeyInEveryLanguage(labels[i]);
+        }
+        Test.assertEqual(EndingChoices.keyTexts(step.keys).toString(),
+                         [Str.OutLong, Str.OutKeyRight, Str.OutKeyLeft, Str.KeyBack].toString());
+        assertKeyInEveryLanguage(Str.OutKeyLeft);
+        assertKeyInEveryLanguage(Str.OutKeyRight);
+        assertKeyInEveryLanguage(Str.OutHold);
+        return true;
+    }
+
+    (:test, :keyArc)
+    function testATapPicksTheSideOfItsArea(logger as Test.Logger) as Boolean {
+        var screen = [360, 360] as Array<Number>;
+        var taps = EndingChoices.Out.step(Player.ME).taps;
+        Test.assertEqual(EndingChoices.tapChoice([50, 120] as Array<Number>, screen, true, taps), Ending.OUT_WIDE_LEFT);
+        Test.assertEqual(EndingChoices.tapChoice([300, 120] as Array<Number>, screen, true, taps), Ending.OUT_WIDE_RIGHT);
+        Test.assertEqual(EndingChoices.tapChoice([50, 260] as Array<Number>, screen, true, taps), Ending.OUT_LONG);
+        Test.assertEqual(EndingChoices.tapChoice([300, 260] as Array<Number>, screen, true, taps), Ending.OUT_OWN_SIDE);
         return true;
     }
 }

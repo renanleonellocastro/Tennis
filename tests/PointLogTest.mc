@@ -59,8 +59,37 @@ module PointLogTests {
     }
 
     (:test)
+    function testPointEntryKeepsWhereABallOutWent(logger as Test.Logger) as Boolean {
+        var sides = [Ending.OUT_LONG, Ending.OUT_WIDE_LEFT, Ending.OUT_WIDE_RIGHT, Ending.OUT_OWN_SIDE];
+        for (var i = 0; i < sides.size(); i++) {
+            var entry = PointEntry.point(Player.ME, sides[i], PointEntry.TIME_MASK, 255);
+            Test.assertEqual(PointEntry.ending(entry), Ending.ERROR_OUT);
+            Test.assertEqual(PointEntry.outSide(entry), Ending.Side.LONG + i);
+            Test.assertEqual(PointEntry.time(entry), PointEntry.TIME_MASK);
+            Test.assertEqual(PointEntry.heartRate(entry) as Number, 255);
+            Test.assertEqual(PointEntry.winner(entry), Player.ME);
+        }
+        Test.assertEqual(PointEntry.outSide(PointEntry.point(Player.ME, Ending.ERROR_OUT, 10, null)), Ending.Side.UNKNOWN);
+        Test.assertEqual(PointEntry.outSide(PointEntry.point(Player.ME, Ending.ERROR_NET, 10, null)), Ending.Side.UNKNOWN);
+        Test.assertEqual(PointEntry.outSide(PointEntry.fault(10, 150)), Ending.Side.UNKNOWN);
+        return true;
+    }
+
+    // An entry stored by a version without the side reads the same: no
+    // match clock reached the bits the side took.
+    (:test)
+    function testAnEntryOfAnOlderVersionReadsTheSame(logger as Test.Logger) as Boolean {
+        var entry = 0x00078F41;
+        Test.assertEqual(PointEntry.time(entry), 60);
+        Test.assertEqual(PointEntry.heartRate(entry) as Number, 122);
+        Test.assertEqual(PointEntry.outSide(entry), Ending.Side.UNKNOWN);
+        Test.assertEqual(PointEntry.point(Player.ME, Ending.NONE, 60, 122), entry);
+        return true;
+    }
+
+    (:test)
     function testEntryIsAPlainNonNegativeNumber(logger as Test.Logger) as Boolean {
-        var entry = PointEntry.point(Player.OPPONENT, Ending.ERROR_OUT, PointEntry.TIME_MASK, 255);
+        var entry = PointEntry.point(Player.OPPONENT, Ending.OUT_OWN_SIDE, PointEntry.TIME_MASK, 255);
         Test.assert((entry as Object) instanceof Lang.Number);
         Test.assert(entry > 0);
         Test.assertEqual(PointEntry.fault(0, null), 0);

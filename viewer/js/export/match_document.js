@@ -1,6 +1,7 @@
 // The match part of match.json: configuration, score, sets, games and statistics
 // (mirrors tools/tennis_export/match_document.py).
 import { FIELD, KIND_NAMES, SURFACE_NAMES, nameAt } from './layout.js';
+import { outSidesDocument } from './out_sides.js';
 import { roundToTenth } from './python_math.js';
 import { ME, OPPONENT, PLAYERS, PLAYER_NAMES } from './rules.js';
 import { lapTotal } from './set_laps.js';
@@ -129,5 +130,6 @@ export function matchDocument(match, setLaps) {
     sets: setDocuments(match.replay, setLaps),
     games: statistics.games.map(gameDocument),
     statistics: statisticsDocument(statistics),
+    out_sides: outSidesDocument(match.replay.rows),
   };
 }

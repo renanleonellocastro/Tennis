@@ -4,6 +4,7 @@ import { ENDING_NAMES, decodeEntry, decodeSetup, nameAt, KIND_NAMES, SURFACE_NAM
 import { configOf } from '../export/match_reader.js';
 import { hasOutcome, Outcome } from '../export/match_state.js';
 import { scoreText, statisticsDocument } from '../export/match_document.js';
+import { outSidesDocument } from '../export/out_sides.js';
 import { successPercent } from '../export/practice.js';
 import { replay } from '../export/replay.js';
 import { PLAYER_NAMES } from '../export/rules.js';
@@ -106,17 +107,22 @@ function setupOf(setup, config) {
   };
 }
 
+/** One entry of the snapshot as the replay reads it; a link without `outs` has no side for any ball out. */
+function slotOf(snapshot, word, index) {
+  return { sequence: FIRST_SEQUENCE + index, entry: decodeEntry(word), outSide: snapshot.outs?.[index] ?? 0 };
+}
+
 function matchReport(snapshot) {
   const setup = decodeSetup(snapshot.setup);
   const config = configOf(setup);
-  const slots = snapshot.entries.map((word, index) => ({ sequence: FIRST_SEQUENCE + index, entry: decodeEntry(word) }));
+  const slots = snapshot.entries.map((word, index) => slotOf(snapshot, word, index));
   const replayed = replay(config, slots);
   const stakes = stakesOf(config, replayed.rows);
   const points = replayed.rows.map((row, index) => pointOf(row, snapshot.times[index], stakes[index]));
   const [expected, recovered, missing] = snapshot.log;
   return {
     kind: 'match', setup: setupOf(setup, config), score: scoreOf(replayed.state), points,
-    sets: setsOf(replayed, snapshot.sets), games: gamesOf(replayed, points),
+    sets: setsOf(replayed, snapshot.sets), games: gamesOf(replayed, points), outSides: outSidesDocument(replayed.rows),
     statistics: statisticsDocument(replayed.statistics), log: { expected, recovered, missing },
   };
 }

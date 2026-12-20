@@ -108,6 +108,8 @@ def test_letters_are_strokes_on_the_grid() -> None:
     assert labels.advance("T") == 4
     assert labels.advance("I") == 0
     assert labels.length("IT") == 4 + labels.TRACKING
+    assert (labels.strokes(" "), labels.advance(" ")) == ([], 0)
+    assert labels.length("I T") == 4 + 2 * labels.TRACKING
     for letter in labels.GLYPHS:
         points = [point for stroke in labels.strokes(letter) for point in stroke]
         assert all(0 <= x <= 4 and 0 <= y <= labels.GRID for x, y in points)

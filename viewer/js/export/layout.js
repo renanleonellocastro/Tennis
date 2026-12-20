@@ -20,6 +20,10 @@ export const FIELD = Object.freeze({
 
 export const RESULT_FAULT = 0;
 export const ENDING_NAMES = Object.freeze(['none', 'winner', 'ace', 'error_net', 'error_out']);
+export const ENDING_ERROR_OUT = 4;
+// Where a ball out went, seen by the player who hit it. Code zero is an ending that is not a ball
+// out, or a ball out from a version that did not ask where it went.
+export const OUT_SIDE_NAMES = Object.freeze(['unknown', 'long', 'wide_left', 'wide_right', 'own_side']);
 // Code zero of a tag means the player did not set it.
 export const SURFACE_NAMES = Object.freeze([null, 'clay', 'hard', 'grass']);
 export const KIND_NAMES = Object.freeze([null, 'match', 'friendly']);
@@ -49,6 +53,7 @@ export const SLOT_SEQUENCE = bits(0, 16);
 export const SLOT_SERVER = bits(16, 1);
 export const SLOT_SECOND_SERVE = bits(17, 1);
 export const SLOT_TIE_BREAK = bits(18, 1);
+export const SLOT_OUT_SIDE = bits(19, 3);
 
 export const SCORE_POINTS = [bits(0, 7), bits(7, 7)];
 export const SCORE_GAMES = [bits(14, 4), bits(18, 4)];
@@ -95,6 +100,7 @@ export function decodeSlot(header, entry, score) {
     server: readBits(SLOT_SERVER, header),
     isSecondServe: Boolean(readBits(SLOT_SECOND_SERVE, header)),
     isTieBreak: Boolean(readBits(SLOT_TIE_BREAK, header)),
+    outSide: readBits(SLOT_OUT_SIDE, header),
     entry: decodeEntry(entry),
     score: decodeScore(score),
     word: entry,
@@ -108,7 +114,7 @@ export function sameSlot(first, second) {
 
 function slotKey(slot) {
   const { entry, score } = slot;
-  const decoded = [slot.sequence, slot.server, slot.isSecondServe, slot.isTieBreak];
+  const decoded = [slot.sequence, slot.server, slot.isSecondServe, slot.isTieBreak, slot.outSide];
   return JSON.stringify([decoded, entry.result, entry.ending, entry.heartRate, entry.time, score]);
 }
 

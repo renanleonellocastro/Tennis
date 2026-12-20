@@ -61,6 +61,16 @@
     <string id="EndingErrorNet">Rete</string>
     <string id="EndingErrorOut">Fuori</string>
 
+    <!-- Where a ball out went, seen by the player who hit it (detailed mode) -->
+    <string id="OutLong">Lunga</string>
+    <string id="OutWideLeft">Lato sx</string>
+    <string id="OutWideRight">Lato dx</string>
+    <string id="OutOwnSide">Stesso lato</string>
+    <string id="OutHold">Tieni UP</string>
+    <!-- The same sides, short enough for the labels next to the keys -->
+    <string id="OutKeyLeft">Lato sx</string>
+    <string id="OutKeyRight">Lato dx</string>
+
     <!-- Final score -->
     <string id="FinalYouWon">Hai vinto</string>
     <string id="FinalYouLost">Hai perso</string>

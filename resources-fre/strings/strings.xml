@@ -61,6 +61,16 @@
     <string id="EndingErrorNet">Filet</string>
     <string id="EndingErrorOut">Dehors</string>
 
+    <!-- Where a ball out went, seen by the player who hit it (detailed mode) -->
+    <string id="OutLong">Long</string>
+    <string id="OutWideLeft">Côté g.</string>
+    <string id="OutWideRight">Côté d.</string>
+    <string id="OutOwnSide">Même côté</string>
+    <string id="OutHold">Maintenir UP</string>
+    <!-- The same sides, short enough for the labels next to the keys -->
+    <string id="OutKeyLeft">Côté g.</string>
+    <string id="OutKeyRight">Côté d.</string>
+
     <!-- Final score -->
     <string id="FinalYouWon">Victoire</string>
     <string id="FinalYouLost">Défaite</string>

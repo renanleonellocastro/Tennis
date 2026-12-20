@@ -12,7 +12,7 @@ module TextFitTests {
         Str.SetupGps, Str.SetupStart, Str.MatchMenuPause, Str.MatchMenuResume, Str.MatchMenuFix,
         Str.MatchMenuEnd, Str.FixUndoGame, Str.FixGameMe, Str.FixGameOpponent, Str.EndingWinner, Str.EndingAce,
         Str.EndingErrorNet, Str.EndingErrorOut, Str.FinalSave, Str.FinalReport, Str.FinalDiscard, Str.TagSurface, Str.TagKind,
-        Str.PracticeMenuEnd
+        Str.PracticeMenuEnd, Str.OutLong, Str.OutWideLeft, Str.OutWideRight, Str.OutOwnSide
     ];
     const MENU_ROW_MAX_CHARS = 15;
 
@@ -25,7 +25,7 @@ module TextFitTests {
     const SUB_LABEL_MAX_CHARS = 20;
 
     // A menu title: a longer one wraps and loses its second line.
-    const TITLE_KEYS = [Str.AppName, Str.EndingTitle];
+    const TITLE_KEYS = [Str.AppName, Str.EndingTitle, Str.EndingErrorOut];
     const TITLE_MAX_CHARS = 8;
 
     // Report rows with a ratio such as 46/57 on both sides.

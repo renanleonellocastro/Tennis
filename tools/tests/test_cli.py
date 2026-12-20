@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from fit_builder import FitBuilder, track_from_meters
-from match_script import WatchLog, config, pack_setup
+from match_script import ERROR_NET, ERROR_OUT, OWN_SIDE, WIDE_LEFT, WatchLog, config, pack_setup
 from tennis_export.cli import main
 from tennis_export.replay import replay
 
@@ -202,6 +202,7 @@ def test_the_csv_has_one_row_for_each_entry(tmp_path: Path) -> None:
         "kind": "point",
         "winner": "me",
         "ending": "none",
+        "out_side": "",
         "tie_break": "0",
         "break_point": "0",
         "set_point": "0",
@@ -229,6 +230,28 @@ def test_faults_and_double_faults_have_their_own_kind_of_row(tmp_path: Path) -> 
     assert [row["winner"] for row in rows] == ["", "me", "", "opponent"]
     assert [row["serve"] for row in rows] == ["1", "2", "1", "2"]
     assert (rows[1]["ending"], rows[1]["heart_rate"]) == ("ace", "141")
+
+
+def test_a_ball_out_says_where_it_went_and_an_older_one_reads_unknown(tmp_path: Path) -> None:
+    log = WatchLog().add(1, ending=ERROR_OUT, out_side=WIDE_LEFT).add(2, ending=ERROR_OUT, out_side=OWN_SIDE)
+    log.add(1, ending=ERROR_OUT).add(1, ending=ERROR_NET).add(0)
+    builder = FitBuilder().records(log.record_values()).session(100, match_setup=pack_setup())
+
+    document, rows = exported(tmp_path, builder.write(tmp_path / "outs.fit"))
+
+    assert [row["out_side"] for row in rows] == ["wide_left", "own_side", "unknown", "", ""]
+    sides = document["match"]["out_sides"]
+    assert sides["opponent"] == {"long": 0, "wide_left": 1, "wide_right": 0, "own_side": 0, "unknown": 1}
+    assert sides["me"] == {"long": 0, "wide_left": 0, "wide_right": 0, "own_side": 1, "unknown": 0}
+
+
+def test_a_side_code_this_version_does_not_know_reads_unknown(tmp_path: Path) -> None:
+    log = WatchLog().add(1, ending=ERROR_OUT, out_side=7)
+    builder = FitBuilder().records(log.record_values()).session(100, match_setup=pack_setup())
+
+    _, rows = exported(tmp_path, builder.write(tmp_path / "future.fit"))
+
+    assert rows[0]["out_side"] == "unknown"
 
 
 def test_ratios_with_nothing_to_divide_are_null_and_not_zero(tmp_path: Path) -> None:
@@ -354,7 +377,7 @@ def test_an_activity_from_another_app_exports_its_activity_data_only(
     assert (document["watch_summary"], document["heat_map"]) == (None, None)
     assert document["activity"]["heart_rate"] == {"average": 100, "max": 100, "min": 100, "samples": 1}
     assert (out / "points.csv").read_text().splitlines() == [
-        "sequence,time_s,heart_rate,set,game,point,server,serve,kind,winner,ending,tie_break,break_point,"
+        "sequence,time_s,heart_rate,set,game,point,server,serve,kind,winner,ending,out_side,tie_break,break_point,"
         "set_point,match_point,score_me,score_opponent,games_me,games_opponent,sets_me,sets_opponent,closes"
     ]
 

@@ -104,6 +104,22 @@
     },
     "average_seconds_between_points": null,
     "average_deciding_heart_rate": null
+   },
+   "out_sides": {
+    "me": {
+     "long": 0,
+     "wide_left": 0,
+     "wide_right": 0,
+     "own_side": 0,
+     "unknown": 0
+    },
+    "opponent": {
+     "long": 0,
+     "wide_left": 0,
+     "wide_right": 0,
+     "own_side": 0,
+     "unknown": 0
+    }
    }
   },
   "point_log": {

@@ -17,13 +17,31 @@ module PointSlotTests {
     (:test)
     function testHeaderSaysWhoServedAndHow(logger as Test.Logger) as Boolean {
         var match = newMatch(MatchFormat.BEST_OF_3);
-        Test.assertEqual(PointSlot.header(1, match.state()), 1);
+        Test.assertEqual(PointSlot.header(1, match.state(), 0), 1);
         match.play("F");
-        Test.assertEqual(PointSlot.header(2, match.state()), 2 + 0x20000);
+        Test.assertEqual(PointSlot.header(2, match.state(), 0), 2 + 0x20000);
         match.play("MMMM");
-        Test.assertEqual(PointSlot.header(6, match.state()), 6 + 0x10000);
-        Test.assertEqual(PointSlot.header(0x10005, match.state()), 5 + 0x10000);
-        Test.assertEqual(PointSlot.header(9, matchAtSixAll(MatchFormat.BEST_OF_3).state()), 9 + 0x40000);
+        Test.assertEqual(PointSlot.header(6, match.state(), 0), 6 + 0x10000);
+        Test.assertEqual(PointSlot.header(0x10005, match.state(), 0), 5 + 0x10000);
+        Test.assertEqual(PointSlot.header(9, matchAtSixAll(MatchFormat.BEST_OF_3).state(), 0), 9 + 0x40000);
+        return true;
+    }
+
+    // The side of a ball out rides in bits 19 to 21 of the header, and the
+    // entry word keeps the layout of the versions before it.
+    (:test)
+    function testTheSideOfABallOutGoesInTheHeader(logger as Test.Logger) as Boolean {
+        var match = newMatch(MatchFormat.BEST_OF_3);
+        var owned = PointEntry.point(Player.ME, Ending.OUT_OWN_SIDE, 60, 122);
+        Test.assertEqual(PointSlot.header(1, match.state(), owned), 1 + (Ending.Side.OWN_SIDE << 19));
+        Test.assertEqual(PointSlot.entryWord(owned), PointEntry.point(Player.ME, Ending.ERROR_OUT, 60, 122));
+        match.detailed(Player.OPPONENT, Ending.OUT_WIDE_LEFT, 130);
+        var slots = match.engine.slots();
+        Test.assertEqual(slots[0], 1 + (Ending.Side.WIDE_LEFT << 19));
+        Test.assertEqual(slots[1], PointSlot.entryWord(match.engine.log().at(0)));
+        Test.assertEqual(PointEntry.outSide(slots[1]), Ending.Side.UNKNOWN);
+        Test.assertEqual(PointEntry.ending(slots[1]), Ending.ERROR_OUT);
+        Test.assertEqual(PointEntry.outSide(match.engine.log().at(0)), Ending.Side.WIDE_LEFT);
         return true;
     }
 
