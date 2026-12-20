@@ -40,7 +40,7 @@ fixing the developer experience is a contribution too.
 | `source/i18n/` | Text lookup by language |
 | `source/generated/` | Generated index of the string tables (do not edit) |
 | `resources/texts/` | Generated string tables, one JSON resource for each language (do not edit) |
-| `source/tests/` | Unit tests (`(:test)` functions, Run No Evil). New test files go inside a module, because the global scope holds at most 253 members |
+| `tests/` | Unit tests (`(:test)` functions, Run No Evil) and their helpers. Only the unit test build compiles them (`tests.jungle`, added by `make test-build`), so no test code takes memory on the watch. New test files go inside a module, because the global scope holds at most 253 members |
 | `resources*/` | Launcher icon and the strings of each language |
 | `scripts/` | String table and icon generators, resources check, device API audit, all devices build |
 | `tools/` | Function length checker and its tests |

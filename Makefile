@@ -73,9 +73,11 @@ build-all: key
 	python3 scripts/build_all_devices.py --monkeyc $(MONKEYC) --key $(KEY) \
 		--type-check $(TYPE_CHECK) $(BUILD_ALL_OPTIONS)
 
+# The unit test build adds the tests folder through tests.jungle; the app
+# builds read monkey.jungle alone, so no test code reaches the watch.
 test-build: key
 	@mkdir -p bin
-	$(MONKEYC) -f monkey.jungle -d $(DEVICE) -o bin/Tennis-tests.prg \
+	$(MONKEYC) -f "monkey.jungle;tests.jungle" -d $(DEVICE) -o bin/Tennis-tests.prg \
 		-y $(KEY) -w -l $(TYPE_CHECK) --unit-test
 
 sim:

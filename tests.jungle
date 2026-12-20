@@ -1,0 +1,4 @@
+# Read only by the unit test build (make test-build), after monkey.jungle:
+# it adds the tests and their helpers, which the app builds leave out so
+# they take no memory on the watch.
+base.sourcePath = $(base.sourcePath);tests

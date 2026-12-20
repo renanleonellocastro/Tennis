@@ -1,6 +1,6 @@
 # Quality bar
 
-These rules apply to all production code: the app in `source/`, the Python scripts and tools in `scripts/` and `tools/` and the web viewer in `viewer/js`. Tests (`source/tests`, `tools/tests`, `viewer/tests`) and generated code (`source/generated`) are out of scope.
+These rules apply to all production code: the app in `source/`, the Python scripts and tools in `scripts/` and `tools/` and the web viewer in `viewer/js`. Tests (`tests`, `tools/tests`, `viewer/tests`) and generated code (`source/generated`) are out of scope.
 
 ## Rules
 

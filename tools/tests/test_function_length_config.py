@@ -17,7 +17,7 @@ CONFIG = checker.load_config()
         ("scripts/generate_strings.py", True),
         ("tools/check_function_length.py", True),
         ("viewer/js/fit/crc.js", True),
-        ("source/tests/ThemeTest.mc", False),
+        ("tests/ThemeTest.mc", False),
         ("source/generated/Strings.mc", False),
         ("tools/tests/test_check_function_length.py", False),
         ("viewer/tests/parity.test.js", False),
