@@ -8,6 +8,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+* Web viewer: the second serve and the return, right after the serve. For
+  each player, the second serves hit, the share that went in, the points
+  won on them and the double faults as a share of them, then the points
+  won returning the first and the second serve. The cards show whenever
+  anyone hit a second serve; a rate over fewer than five carries a small
+  sample tag. Links made before show them too.
 * Web viewer: every statistic the recorded points support, on the same
   page and ordered from what decided the match to the details. New cards:
   points won on serve and on return drawn on a court, big points (30-30,

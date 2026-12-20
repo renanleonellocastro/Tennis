@@ -12,37 +12,43 @@ badge "Watch of" and the owner's name.
 2. Points won: a ball on the other end for each point, and the share of all
    points, of the points on serve and of the points on return.
 3. The serve: aces, double faults, first serves in and won, service games.
-4. Break points converted and saved.
-5. Big points: the points won at 30-30, at deuce (or the deciding point of a
+4. The second serve: how many each player hit, the share that went in,
+   the points won on them and the double faults as a share of them.
+5. The return: the points won returning the first serve and returning the
+   second serve.
+6. Break points converted and saved.
+7. Big points: the points won at 30-30, at deuce (or the deciding point of a
    match without advantage), with a game point, with a set point, and the
    tie breaks. Only the situations of the match are shown.
-6. How the points ended, drawn on a court for each player.
-7. Errors serving and returning: the share of the points served or
+8. How the points ended, drawn on a court for each player.
+9. Errors serving and returning: the share of the points served or
    returned that the player lost to an own error (net, out, double fault).
-8. Every game, with its server and breaks.
-9. Turnarounds: games won from 0-30 or worse, and games lost from 40-15 or
-   better.
-10. Love games: service games held and return games broken without losing
+10. Every game, with its server and breaks.
+11. Turnarounds: games won from 0-30 or worse, and games lost from 40-15 or
+    better.
+12. Love games: service games held and return games broken without losing
     a point, shown only when there was one.
-11. Runs: the most points and games in a row, and the biggest recovery,
+13. Runs: the most points and games in a row, and the biggest recovery,
     the most points of difference won back while behind.
-12. The flow of the match, with the best lead and the share of points each
+14. The flow of the match, with the best lead and the share of points each
     player was ahead.
-13. Errors by set, one ball per error, to see whether a player tired.
-14. Pace: the minutes of each set, the average and the longest game (the
+15. Errors by set, one ball per error, to see whether a player tired.
+16. Pace: the minutes of each set, the average and the longest game (the
     first game of a later set holds the rest between sets and is left out)
     and the seconds between points.
-15. Where the watch owner stood, as a heat map.
-16. Position serving and returning: the share of time near the net, in the
+17. Where the watch owner stood, as a heat map.
+18. Position serving and returning: the share of time near the net, in the
     back court and behind the baseline, on a half court for each.
-17. Movement by set: steps, meters and steps per game.
-18. Heart rate over the match.
-19. Heart rate on the points: the peak and the game it came in, points won
+19. Movement by set: steps, meters and steps per game.
+20. Heart rate over the match.
+21. Heart rate on the points: the peak and the game it came in, points won
     against lost, serving against returning, and break and set points
     against the others.
 
-A card with nothing to tell stays out: the error cards need the detailed
-level and errors marked, errors by set need two sets, the watch cards need
+A card with nothing to tell stays out: the second serve and return cards
+need a second serve by either player (a rate over fewer than five second
+serves carries a small sample tag instead), the error cards need the
+detailed level and errors marked, errors by set need two sets, the watch cards need
 its GPS, steps or heart rate, and a heart rate comparison needs three rated
 points on each side. Heart rate zones are not shown: the file does not
 carry the zones of the owner.
@@ -122,7 +128,7 @@ The page is static: `viewer/index.html`, `viewer/css`, `viewer/js` and
   and written in base64url after `#r=`), and the facts of each section.
   `stakes.js` replays the log once more to give each point the score of its
   game and who held a game or set point; the statistics of the cards
-  (`serve_return.js`, `clutch.js`, `game_story.js`, `runs.js`, `errors.js`,
+  (`serve_return.js`, `second_serve.js`, `clutch.js`, `game_story.js`, `runs.js`, `errors.js`,
   `rhythm.js`, `movement.js`, `heart.js`) are computed from the points,
   games and series of the report, so a share link made before them shows
   them too.
