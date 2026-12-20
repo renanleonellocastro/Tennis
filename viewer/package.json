@@ -1,0 +1,9 @@
+{
+  "name": "tennis-viewer",
+  "private": true,
+  "description": "Static match report viewer for the Tennis watch app; no dependencies, no build step",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-include='js/**' tests/"
+  }
+}
