@@ -10,7 +10,6 @@ import { makeSnapshot } from '../report/snapshot.js';
 import { CHARTS, chartId } from './charts.js';
 import { makeContext } from './context.js';
 import { reportHtml } from './page.js';
-import { COURT_MODES } from './sections/court.js';
 import { landingSection } from './sections/landing.js';
 import { namesSection } from './sections/names.js';
 import { shareSection } from './sections/share.js';
@@ -61,7 +60,7 @@ export class ViewerApp {
     this.storage = safeStorage(storage);
     this.clipboard = clipboard;
     this.tips = new TipView(document.getElementById('tip'), window);
-    this.state = { language: pickLanguage(this.storage.get(STORAGE_KEYS.language), window.navigator.languages ?? []), names: ['', ''], snapshot: null, report: null, courtMode: COURT_MODES.folded, error: null, isBusy: false, link: null };
+    this.state = { language: pickLanguage(this.storage.get(STORAGE_KEYS.language), window.navigator.languages ?? []), names: ['', ''], snapshot: null, report: null, error: null, isBusy: false, link: null };
   }
 
   get texts() {
@@ -99,6 +98,7 @@ export class ViewerApp {
       const shared = await decodeShare(fragment);
       if (shared !== null) {
         this.show(shared.snapshot, shared.names);
+        this.state.language = shared.language ?? this.state.language;
       }
     } catch {
       this.state.error = new ExportError('badLink');
@@ -113,7 +113,7 @@ export class ViewerApp {
   }
 
   show(snapshot, names) {
-    this.state = { ...this.state, snapshot, report: buildReport(snapshot), names: [...names], error: null, link: null, courtMode: COURT_MODES.folded };
+    this.state = { ...this.state, snapshot, report: buildReport(snapshot), names: [...names], error: null, link: null };
   }
 
   async openFiles(files) {
@@ -130,7 +130,7 @@ export class ViewerApp {
   }
 
   context() {
-    return makeContext({ report: this.state.report, language: this.state.language, names: this.state.names, courtMode: this.state.courtMode });
+    return makeContext({ report: this.state.report, language: this.state.language, names: this.state.names });
   }
 
   render() {
@@ -220,8 +220,10 @@ export class ViewerApp {
     return ACTIONS;
   }
 
+  /** A link carries the language it was made in, so a new language makes the old link stale. */
   toggleLanguage() {
     this.state.language = otherLanguage(this.state.language);
+    this.state.link = null;
     this.storage.set(STORAGE_KEYS.language, this.state.language);
     this.render();
   }
@@ -235,7 +237,7 @@ export class ViewerApp {
   }
 
   async createLink() {
-    const fragment = await encodeShare(this.state.snapshot, this.state.names);
+    const fragment = await encodeShare(this.state.snapshot, this.state.names, this.state.language);
     const { origin, pathname } = this.window.location;
     this.state.link = `${origin}${pathname}${fragment}`;
     this.window.history.replaceState(null, '', `${pathname}${fragment}`);
@@ -251,11 +253,6 @@ export class ViewerApp {
       this.element('share-link').select();
       status.textContent = this.texts.copyFailed;
     }
-  }
-
-  setCourtMode(button) {
-    this.state.courtMode = button.dataset.mode;
-    this.renderReport();
   }
 
   openAnother() {
@@ -327,6 +324,5 @@ const ACTIONS = Object.freeze({
   theme: ViewerApp.prototype.toggleTheme,
   share: ViewerApp.prototype.createLink,
   'copy-link': ViewerApp.prototype.copyLink,
-  'court-mode': ViewerApp.prototype.setCourtMode,
   'open-another': ViewerApp.prototype.openAnother,
 });

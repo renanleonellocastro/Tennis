@@ -11,11 +11,11 @@ function namesOf(names, defaults) {
   return Object.fromEntries(PLAYER_KEYS.map((key, index) => [key, names[index]?.trim() || defaults[index]]));
 }
 
-export function makeContext({ report, language, names, courtMode }) {
+export function makeContext({ report, language, names }) {
   const t = LANGUAGES[language];
   const raw = namesOf(names, t.defaultNames);
   const escaped = Object.fromEntries(PLAYER_KEYS.map((key) => [key, escapeHtml(raw[key])]));
-  return Object.freeze({ t, format: createFormat(t.locale), report, raw, names: escaped, courtMode });
+  return Object.freeze({ t, format: createFormat(t.locale), report, raw, names: escaped });
 }
 
 export function otherKey(key) {

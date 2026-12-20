@@ -39,6 +39,18 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+* Web viewer: a visual report made for phones first. One card per idea with
+  big numbers and almost no prose: the score with up to three chips per
+  player (what went well in green, what to improve in amber), the serve on
+  a drawn court (aces in the service boxes, double faults in the net, the
+  first serve as a row of balls, held service games as tiles), break
+  points as small scoreboards, and how the points ended on one court per
+  player (winners in the corners, errors in the net and balls out beyond
+  the lines). The heat map shows the whole court on both ends with a
+  stronger palette, and the cards with data from the watch carry the name
+  of its owner. A share link now opens in the language it was made in;
+  older links still open.
+
 * A press on a score key or on the fault key during a pause ends the
   pause, with a vibration, and logs nothing. The score turns amber while
   the match is paused.

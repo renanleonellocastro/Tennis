@@ -2,6 +2,7 @@
 import { minutesAndSeconds } from '../format.js';
 import { CLASS_OF } from '../context.js';
 import { escapeHtml, joined } from '../html.js';
+import { card } from './card.js';
 
 function pointsOf(report, game) {
   const played = report.points.filter((point) => point.set === game.set && point.game === game.game && point.winner !== null);
@@ -40,10 +41,14 @@ function setRow(ctx, number) {
   return `<div class="setrow"><div class="lab">${label}</div><div class="tiles">${joined(games, (game) => tile(ctx, game))}</div></div>`;
 }
 
+/** A key drawn with the same marks as the tiles, instead of a sentence. */
+function legend({ t }) {
+  return `<div class="keys" aria-hidden="true"><span><b class="srv-key"></b>${t.keyServer}</span><span><b class="brk-key"></b>${t.keyBreak}</span></div>`;
+}
+
 export function gamesSection(ctx) {
-  const { t, names, report } = ctx;
-  if (report.games.length === 0) {
+  if (ctx.report.games.length === 0) {
     return '';
   }
-  return `<section class="band alt" id="games"><div class="in"><h2>${t.gamesTitle}</h2><p class="sub">${t.gamesLead({ me: names.me, opponent: names.opponent })}</p><div class="games chart" data-tips>${setRows(ctx)}</div></div></section>`;
+  return card({ id: 'games', title: ctx.t.gamesTitle, body: `<div class="games chart" data-tips>${setRows(ctx)}</div>${legend(ctx)}` });
 }

@@ -79,7 +79,7 @@ test('the names section has one field for a practice and two for a match', () =>
 
 test('the share panel warns what the link shows and offers the link once it exists', () => {
   const ctx = { t: en, names: { me: 'Ana' } };
-  assert.match(shareSection(ctx, null), /heart rate of Ana and the positions on court/);
+  assert.match(shareSection(ctx, null), /with the heart rate of Ana and the court map/);
   assert.ok(!shareSection(ctx, null).includes('share-link'));
   assert.match(shareSection(ctx, 'https://x.test/#r=a&b'), /value="https:\/\/x.test\/#r=a&amp;b"/);
 });

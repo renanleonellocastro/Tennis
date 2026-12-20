@@ -34,12 +34,18 @@ test('a practice snapshot keeps one row for each block', () => {
 for (const name of ['full_match', 'detailed_match', 'practice', 'empty_match']) {
   test(`the share link of ${name} gives back the same snapshot and names`, async () => {
     const snapshot = fixtureSnapshot(name);
-    const fragment = await encodeShare(snapshot, NAMES);
+    const fragment = await encodeShare(snapshot, NAMES, 'pt');
     assert.ok(fragment.startsWith(FRAGMENT_PREFIX));
     assert.match(fragment.slice(FRAGMENT_PREFIX.length), /^[\w-]+$/);
-    assert.deepEqual(await decodeShare(fragment), { snapshot, names: NAMES });
+    assert.deepEqual(await decodeShare(fragment), { snapshot, names: NAMES, language: 'pt' });
   });
 }
+
+test('a link without a language, or with one this page lacks, has no language', async () => {
+  const snapshot = fixtureSnapshot('practice');
+  assert.equal((await decodeShare(await encodeShare(snapshot, NAMES))).language, null);
+  assert.equal((await decodeShare(await encodeShare(snapshot, NAMES, 'xx'))).language, null);
+});
 
 test('an address without a report fragment holds no report', async () => {
   assert.equal(await decodeShare('#top'), null);

@@ -1,6 +1,7 @@
 // The blocks of a practice: one bar for each block with its hits and misses, then the totals.
 import { minutesAndSeconds } from '../format.js';
 import { joined } from '../html.js';
+import { card } from './card.js';
 
 const PERCENT = 100;
 
@@ -19,7 +20,7 @@ function blockBar(block, largest, t) {
 function totalsTable({ t, report }) {
   const { totals } = report;
   const cells = [[t.hits, totals.hits], [t.misses, totals.misses], [t.shots, totals.shots], [t.successRate, percentText(totals.successPercent)]];
-  return `<div class="facts">${joined(cells, ([label, value]) => `<div class="fact"><div class="num">${value}</div><div>${label}</div></div>`)}</div>`;
+  return `<div class="facts">${joined(cells, ([label, value]) => `<div class="fact"><b class="num">${value}</b><span>${label}</span></div>`)}</div>`;
 }
 
 export function practiceSection(ctx) {
@@ -27,5 +28,5 @@ export function practiceSection(ctx) {
   const largest = Math.max(1, ...report.blocks.map((block) => block.shots));
   const keys = `<div class="keys"><span><b class="e-winner"></b>${t.hits}</span><span><b class="e-net"></b>${t.misses}</span></div>`;
   const blocks = joined(report.blocks, (block) => blockBar(block, largest, t));
-  return `<section class="band" id="blocks"><div class="in"><h2>${t.practiceBlocksTitle}</h2><p class="sub">${t.practiceBlocksLead}</p>${totalsTable(ctx)}<div class="blocks">${blocks}</div>${keys}</div></section>`;
+  return card({ id: 'blocks', title: t.practiceBlocksTitle, body: `${totalsTable(ctx)}<div class="blocks">${blocks}</div>${keys}`, isWide: true });
 }
