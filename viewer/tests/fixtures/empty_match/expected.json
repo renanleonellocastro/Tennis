@@ -1,0 +1,128 @@
+{
+ "files": [
+  "empty.fit"
+ ],
+ "document": {
+  "format_version": 1,
+  "source": "empty.fit",
+  "source_files": [
+   {
+    "file": "empty.fit",
+    "start_time": "2026-11-17T10:00:00+00:00",
+    "elapsed_seconds": 30.0
+   }
+  ],
+  "activity": {
+   "start_time": "2026-11-17T10:00:00+00:00",
+   "sport": "tennis",
+   "elapsed_seconds": 30.0,
+   "timer_seconds": 30.0,
+   "calories": 300,
+   "heart_rate": {
+    "average": 100,
+    "max": 100,
+    "min": 100,
+    "samples": 1
+   },
+   "steps": null,
+   "distance_m": null,
+   "has_gps": false
+  },
+  "match": {
+   "config": {
+    "format": "one_set",
+    "no_advantage": false,
+    "detail_level": "detailed",
+    "first_server": "me"
+   },
+   "tags": {
+    "surface": null,
+    "kind": null
+   },
+   "finished": false,
+   "winner": null,
+   "score": {
+    "sets": [],
+    "current_games": [
+     0,
+     0
+    ],
+    "current_points": [
+     "0",
+     "0"
+    ],
+    "text": "0-0"
+   },
+   "sets": [],
+   "games": [],
+   "statistics": {
+    "me": {
+     "service_points": 0,
+     "first_serves_in": 0,
+     "first_serve_points_won": 0,
+     "second_serve_points_won": 0,
+     "double_faults": 0,
+     "service_games_played": 0,
+     "service_games_won": 0,
+     "break_point_chances": 0,
+     "break_points_won": 0,
+     "points_won": 0,
+     "longest_run": 0,
+     "winners": 0,
+     "aces": 0,
+     "errors_net": 0,
+     "errors_out": 0,
+     "first_serve_percent": null,
+     "second_serve_points": 0,
+     "return_games_played": 0,
+     "return_games_won": 0,
+     "break_points_faced": 0,
+     "break_points_saved": 0
+    },
+    "opponent": {
+     "service_points": 0,
+     "first_serves_in": 0,
+     "first_serve_points_won": 0,
+     "second_serve_points_won": 0,
+     "double_faults": 0,
+     "service_games_played": 0,
+     "service_games_won": 0,
+     "break_point_chances": 0,
+     "break_points_won": 0,
+     "points_won": 0,
+     "longest_run": 0,
+     "winners": 0,
+     "aces": 0,
+     "errors_net": 0,
+     "errors_out": 0,
+     "first_serve_percent": null,
+     "second_serve_points": 0,
+     "return_games_played": 0,
+     "return_games_won": 0,
+     "break_points_faced": 0,
+     "break_points_saved": 0
+    },
+    "average_seconds_between_points": null,
+    "average_deciding_heart_rate": null
+   }
+  },
+  "point_log": {
+   "entries_expected": 0,
+   "entries_recovered": 0,
+   "entries_replayed": 0,
+   "missing_sequences": []
+  },
+  "integrity": {
+   "score_mismatches": [],
+   "statistics_match": null,
+   "set_scores_match": null
+  },
+  "watch_summary": {
+   "final_score": null,
+   "statistics": null,
+   "set_scores": []
+  },
+  "heat_map": null
+ },
+ "rows": []
+}

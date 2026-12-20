@@ -23,6 +23,7 @@ Italian.
 * [Pause and end](#pause-and-end)
 * [Resuming an interrupted match](#resuming-an-interrupted-match)
 * [The report](#the-report)
+* [The report in the browser](#the-report-in-the-browser)
 * [Exporting your data](#exporting-your-data)
 * [GPS and the heat map](#gps-and-the-heat-map)
 * [Practice mode](#practice-mode)
@@ -275,6 +276,25 @@ A saved match is a Tennis activity with:
 The set scores, the final score, the statistics, the tags and the point log
 are stored in the same activity file. Garmin Connect does not show them;
 the export below reads them.
+
+## The report in the browser
+
+The [web viewer](https://renanleonellocastro.github.io/Tennis/) shows the
+full report of a match from its activity file, in any browser, with nothing
+to install:
+
+1. In [Garmin Connect](https://connect.garmin.com), open the activity, click
+   the gear icon and choose **Export original**.
+2. Open the viewer and drop the `.zip` you got, or choose it with the
+   button. For a match saved in more than one activity, drop all the files
+   together.
+3. Type the names of the players, if you like, and use **Create the link**
+   to share the report with your opponent.
+
+The file is read in your browser and never sent anywhere. Whoever has a
+share link sees the match, your heart rate and your positions on the court
+(relative to the court, not GPS coordinates). More in
+[VIEWER.md](VIEWER.md).
 
 ## Exporting your data
 

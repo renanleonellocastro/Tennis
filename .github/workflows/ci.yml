@@ -29,6 +29,13 @@ jobs:
       - name: Tool tests at 100% coverage
         run: make test-tools
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Web viewer tests at 100% line coverage
+        run: make test-viewer
+
       - name: Function length gate, strict (docs/QUALITY.md)
         run: make function-length-gate
 
