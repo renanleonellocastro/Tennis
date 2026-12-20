@@ -124,7 +124,7 @@ test-tools:
 
 # The web viewer (viewer/, docs/VIEWER.md): its tests run on the Node built in test runner, no packages.
 test-viewer:
-	cd viewer && $(NODE) --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-include='js/**' tests/
+	cd viewer && $(NODE) --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-include='js/**' 'tests/**/*.test.js'
 
 # The FIT files and converter output the viewer parity tests compare against.
 viewer-fixtures:
