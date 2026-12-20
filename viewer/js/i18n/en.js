@@ -117,10 +117,26 @@ export default {
   keyDoubleFault: 'double fault',
   noneYet: 'none',
 
+  pointsTitle: 'Points won',
+  pointsShare: 'Of all points',
+  pointsRoles: { serve: 'On serve', return: 'On return' },
+  keyServeWon: 'won on serve',
+  keyReturnWon: 'won on return',
+  pointsCourtLabel: ({ me, myServe, myReturn, opponent, theirServe, theirReturn }) =>
+    `Court seen from above, a ball for each point won. ${me}: ${myServe} on serve and ${myReturn} on return. ${opponent}: ${theirServe} on serve and ${theirReturn} on return.`,
+  roleNames: { serve: 'Serving', return: 'Returning' },
+
   pressureTitle: 'Break points',
   pressure: { converted: 'Converted', saved: 'Saved' },
   pressureLabel: ({ label, part, whole }) => `${label}: ${part} of ${whole}`,
   noChance: 'none',
+
+  clutchTitle: 'Big points',
+  clutch: { thirtyAll: 'At 30-30', deuce: 'At deuce', decidingPoint: 'Deciding point', gamePoints: 'Game points', setPoints: 'Set points', tieBreaks: 'Tie breaks' },
+  turnsTitle: 'Turnarounds',
+  turns: { comebacks: 'Won from 0-30 or worse', leadsLost: 'Lost from 40-15 or better' },
+  loveTitle: 'Love games',
+  love: { holds: 'Held at love', breaks: 'Broke at love' },
 
   endingsTitle: 'How the points ended',
   endingsHint: 'Each ball is a point decided by the racket of the player.',
@@ -129,6 +145,12 @@ export default {
     `Balls of ${name}: ${winners} winners in the corners, ${aces} aces, ${errorsNet} errors in the net and ${errorsOut} balls out.`,
   pointsWon: (total) => `${total} points won`,
   simpleLevel: 'Recorded at the simple level: no detail of how the points ended.',
+
+  errorsRoleTitle: 'Errors serving and returning',
+  errorsRoleHint: 'Points lost to an own error: net, out or double fault.',
+  errorsBySetTitle: 'Errors by set',
+  errorsSetLabel: ({ number, points }) => `Set ${number}, ${points} points`,
+  errorsSetAria: ({ number, net, out, doubleFault }) => `Set ${number}: ${net} in the net, ${out} out, ${doubleFault} double faults`,
 
   gamesTitle: 'Game by game',
   keyServer: 'served',
@@ -153,6 +175,18 @@ export default {
   endingWords: { winner: 'winner', ace: 'ace', error_net: 'error in the net', error_out: 'ball out', double_fault: 'double fault' },
   setMark: (number) => `Set ${number}`,
 
+  aheadShareOf: (name) => `of the points ahead, ${name}`,
+  runsTitle: 'Runs',
+  runsHint: 'Biggest recovery: points of difference won back while behind.',
+  runs: { points: 'Points in a row', games: 'Games in a row', recovery: 'Biggest recovery' },
+  runsRecoveryUnit: 'points',
+  rhythmTitle: 'Pace',
+  rhythmHint: 'Games leave out the rest between sets.',
+  rhythmSet: (number) => `min in set ${number}`,
+  rhythmAverageGame: 'average game',
+  rhythmLongestGame: ({ set, game }) => `longest game, set ${set} game ${game}`,
+  rhythmBetweenPoints: 's between points',
+
   heartTitle: 'Heart rate',
   heartAverage: 'average, bpm',
   heartMax: 'max, bpm',
@@ -174,6 +208,24 @@ export default {
     otherHalf: 'on the other side',
   },
   courtLabel: (name) => `Whole court seen from above, with the heat map of where ${name} stood on both ends`,
+
+  rolesTitle: 'Position serving and returning',
+  rolesHint: 'GPS is off by 3 to 5 meters.',
+  rolesLabel: ({ role, behindBaseline, backCourt, nearNet }) => `${role}: ${behindBaseline} behind the baseline, ${backCourt} in the back court, ${nearNet} near the net`,
+  zoneShort: { nearNet: 'near the net', backCourt: 'back court', behindBaseline: 'behind' },
+  otherHalfShare: (value) => `${value} on the other half`,
+  movementTitle: 'Movement by set',
+  movementSteps: 'steps',
+  movementMeters: 'meters',
+  movementPerGame: 'steps per game',
+  heartPointsTitle: 'Heart rate on the points',
+  heartPointsHint: 'Pressure: break points and set points.',
+  heartPeak: (where) => (where ? `peak bpm, set ${where.set} game ${where.game}` : 'peak bpm'),
+  heartSplits: {
+    result: { title: 'Won or lost', sides: ['points won', 'points lost'] },
+    role: { title: 'Serving or returning', sides: ['serving', 'returning'] },
+    pressure: { title: 'Pressure', sides: ['pressure points', 'other points'] },
+  },
 
   practiceLead: ({ blocks, shots }) => `success over ${shots} shots, ${blocks} ${blocks === 1 ? 'block' : 'blocks'}`,
   practiceBlocksTitle: 'Block by block',
