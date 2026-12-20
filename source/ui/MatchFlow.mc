@@ -275,15 +275,17 @@ module MatchFlow {
 
     // Detailed mode: how the point ended.
 
-    function endingMenu(winner as Number, server as Number) as WatchUi.Menu2 {
-        var endings = EndingChoices.endings(winner, server);
-        var menu = new WatchUi.Menu2({:title => Strings.t(Str.EndingTitle)});
-        for (var i = 0; i < endings.size(); i++) {
-            menu.addItem(new WatchUi.MenuItem(Strings.t(EndingChoices.labelKey(endings[i])),
-                                              Strings.t(EndingChoices.authorKey(endings[i], winner)),
-                                              endings[i], null));
+    // The rows of a step of the ending screen, each with who hit the last
+    // ball.
+    function stepMenu(step as EndingChoices.Step) as WatchUi.Menu2 {
+        var rows = step.list;
+        var menu = new WatchUi.Menu2({:title => Strings.t(step.title)});
+        for (var i = 0; i < rows.size(); i++) {
+            menu.addItem(new WatchUi.MenuItem(Strings.t(EndingChoices.labelKey(rows[i])),
+                                              Strings.t(EndingChoices.authorKey(rows[i], step.winner)),
+                                              rows[i], null));
         }
-        menu.setFocus(EndingChoices.preselected(endings));
+        menu.setFocus(step.focus);
         return menu;
     }
 

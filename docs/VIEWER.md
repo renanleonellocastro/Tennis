@@ -20,7 +20,8 @@ badge "Watch of" and the owner's name.
 7. Big points: the points won at 30-30, at deuce (or the deciding point of a
    match without advantage), with a game point, with a set point, and the
    tie breaks. Only the situations of the match are shown.
-8. How the points ended, drawn on a court for each player.
+8. How the points ended, drawn on a court for each player, with each ball
+   out past the baseline, past a side line or on the own half of its hitter.
 9. Errors serving and returning: the share of the points served or
    returned that the player lost to an own error (net, out, double fault).
 10. Every game, with its server and breaks.

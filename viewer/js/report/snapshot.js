@@ -1,6 +1,7 @@
 // The snapshot of a report: the few numbers the page needs, small enough to travel inside a share link.
 // It holds the packed point log entries (the report replays them), the activity totals, the heart rate series and
-// the court positions in meters relative to the court, never GPS coordinates.
+// the court positions in meters relative to the court, never GPS coordinates. A link made before the side of a ball
+// out was kept has no `outs`: its balls out read as unknown.
 import { positionedRecords } from '../export/document.js';
 import { entryTimes } from '../export/entry_times.js';
 import { FIELD } from '../export/layout.js';
@@ -52,6 +53,7 @@ function matchPart(result, origin) {
   return {
     setup: activity.session.developer[FIELD.matchSetup],
     entries: match.replay.rows.map((row) => row.slot.word),
+    outs: match.replay.rows.map((row) => row.slot.outSide),
     times: entrySeconds(match.replay.rows, activity.records, origin),
     sets: document.match.sets.map((set) => [set.steps, set.distance_m]),
     log: [log.entries_expected, log.entries_recovered, log.missing_sequences.length],

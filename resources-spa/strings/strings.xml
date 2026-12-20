@@ -61,6 +61,16 @@
     <string id="EndingErrorNet">Red</string>
     <string id="EndingErrorOut">Fuera</string>
 
+    <!-- Where a ball out went, seen by the player who hit it (detailed mode) -->
+    <string id="OutLong">Larga</string>
+    <string id="OutWideLeft">Lado izq.</string>
+    <string id="OutWideRight">Lado der.</string>
+    <string id="OutOwnSide">Mismo lado</string>
+    <string id="OutHold">Mantén UP</string>
+    <!-- The same sides, short enough for the labels next to the keys -->
+    <string id="OutKeyLeft">Izq.</string>
+    <string id="OutKeyRight">Der.</string>
+
     <!-- Final score -->
     <string id="FinalYouWon">Ganaste</string>
     <string id="FinalYouLost">Perdiste</string>

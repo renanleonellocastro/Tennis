@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from tennis_export.layout import ENDING_NAMES, name_at
 from tennis_export.match_state import Outcome
+from tennis_export.out_sides import out_side_name
 from tennis_export.rules import ME, OPPONENT, PLAYER_NAMES
 
 if TYPE_CHECKING:
@@ -45,6 +46,7 @@ COLUMNS: tuple[tuple[str, Callable[[Row], object]], ...] = (
     ("kind", kind_of),
     ("winner", winner_of),
     ("ending", lambda row: name_at(ENDING_NAMES, row.entry.ending)),
+    ("out_side", out_side_name),
     ("tie_break", lambda row: int(row.situation.is_tie_break)),
     ("break_point", lambda row: int(row.situation.is_break_point)),
     ("set_point", lambda row: int(row.situation.is_set_point)),

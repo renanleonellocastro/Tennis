@@ -8,6 +8,19 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+* Watch: after **Out**, a second screen asks where the ball went: long
+  (past the baseline), wide left, wide right, or own side (it never crossed
+  and did not reach the net), seen by the player who hit it. UP, DOWN and
+  START pick the first three, holding UP picks own side, BACK returns to
+  the ending. The side travels in free header bits of the point log field;
+  files from before read as "not said". The match clock of an entry now
+  counts up to about 9 hours.
+* Converter and web viewer: the side of each ball out in `points.csv`
+  (`out_side`) and `match.json` (`out_sides`, per player), and on the court
+  of how the points ended, where each ball out lands past the baseline,
+  past a side line or on the hitter's own half, with the count of each side
+  under it. Links made before show their balls out past the baseline.
+
 * Web viewer: the second serve and the return, right after the serve. For
   each player, the second serves hit, the share that went in, the points
   won on them and the double faults as a share of them, then the points

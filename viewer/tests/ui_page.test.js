@@ -104,6 +104,21 @@ test('how points ended puts each kind of ending where it lands, one court per pl
   assert.match(html, /59 points won/);
 });
 
+test('balls out land where they went and each court counts them by side; an older link says no side', () => {
+  const ctx = context(fixtureReport('detailed_match'));
+  const html = endingsSection(ctx);
+  assert.match(html, /<p class="out-sides">Out: 5 long, 2 wide left, 5 wide right, 2 own side<\/p>/);
+  assert.match(html, /<p class="out-sides">Out: 4 long, 3 wide left, 4 wide right, 3 own side<\/p>/);
+  const portuguese = endingsSection(context(fixtureReport('detailed_match'), { language: 'pt' }));
+  assert.match(portuguese, /Fora: 5 no fundo, 2 pela esquerda, 5 pela direita, 2 no mesmo lado/);
+  const { outs, ...older } = fixtureSnapshot('detailed_match');
+  assert.equal(outs.length, 149);
+  const report = buildReport(older);
+  assert.deepEqual(report.outSides.me, { long: 0, wide_left: 0, wide_right: 0, own_side: 0, unknown: 16 });
+  assert.doesNotMatch(endingsSection(context(report)), /out-sides/);
+  assert.equal([...endingsSection(context(report)).matchAll(/class="ball out"/g)].length, 32);
+});
+
 test('a match that stopped in the middle shows the open set, the missing entries and the tie break tiles', () => {
   const html = reportHtml(context(fixtureReport('detailed_match')));
   assert.match(html, /Match stopped at 7-6\(7-5\) 2-1/);

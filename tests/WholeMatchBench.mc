@@ -236,12 +236,17 @@ module WholeMatchTests {
     class Play {
         const STEP_MS = 20000;
         // [winner, ending] of a point letter: capital for me, small for the
-        // opponent. M and O are plain points, for simple mode.
+        // opponent. M and O are plain points, for simple mode. L, J, K and S
+        // are a ball out long, wide left, wide right and on its own side.
         const POINTS = {
             'M' => [0, Ending.NONE], 'W' => [0, Ending.WINNER], 'A' => [0, Ending.ACE],
             'N' => [0, Ending.ERROR_NET], 'X' => [0, Ending.ERROR_OUT],
             'O' => [1, Ending.NONE], 'w' => [1, Ending.WINNER], 'a' => [1, Ending.ACE],
-            'n' => [1, Ending.ERROR_NET], 'x' => [1, Ending.ERROR_OUT]
+            'n' => [1, Ending.ERROR_NET], 'x' => [1, Ending.ERROR_OUT],
+            'L' => [0, Ending.OUT_LONG], 'J' => [0, Ending.OUT_WIDE_LEFT], 'K' => [0, Ending.OUT_WIDE_RIGHT],
+            'S' => [0, Ending.OUT_OWN_SIDE],
+            'l' => [1, Ending.OUT_LONG], 'j' => [1, Ending.OUT_WIDE_LEFT], 'k' => [1, Ending.OUT_WIDE_RIGHT],
+            's' => [1, Ending.OUT_OWN_SIDE]
         };
         const OTHERS = {'F' => :fault, 'U' => :undo, 'G' => :undoGame, '+' => :gameForMe, '-' => :gameForOpponent,
                         'P' => :pause, 'R' => :reopen, 'Z' => :pausedPresses, 'C' => :cancelledEnding};
@@ -320,11 +325,43 @@ module WholeMatchTests {
             if (isDetailed) {
                 Test.assertEqualMessage(reaction, Reaction.ASK_ENDING, where());
                 Test.assertEqualMessage(controller.pendingWinner(), pointOf[0], where());
-                Test.assertMessage(EndingChoices.endings(pointOf[0], umpire.server()).indexOf(pointOf[1]) >= 0,
-                                   "ending not on the list " + where());
+                checkOffered(pointOf);
                 reaction = controller.chooseEnding(pointOf[1]);
             }
             moved(pointOf[0] == Player.ME ? "M" : "O", reaction);
+            if (isDetailed) {
+                Test.assertEqualMessage(newestSide(), pointOf[1] / Ending.OUT_SIDE_STEP, "out side " + where());
+            }
+        }
+
+        // The ending is on the first step, and a side of a ball out on the
+        // second one.
+        function checkOffered(pointOf as Array<Number>) as Void {
+            var ending = pointOf[1] % Ending.OUT_SIDE_STEP;
+            Test.assertMessage(EndingChoices.endings(pointOf[0], umpire.server()).indexOf(ending) >= 0,
+                               "ending not on the list " + where());
+            Test.assertMessage(ending == pointOf[1] || EndingChoices.Out.LIST.indexOf(pointOf[1]) >= 0,
+                               "side not on the list " + where());
+        }
+
+        // The side of a ball out in the header of the newest entry of the
+        // point log field.
+        function newestSide() as Number {
+            return ((session.fields[RecordingFields.POINT_LOG] as Array<Number>)[0] >> PointSlot.OUT_SIDE_SHIFT) & 0x7;
+        }
+
+        // How many balls out the stored log has of each side, LONG to
+        // OWN_SIDE, first for the points I won and then for the others.
+        function outSides() as String {
+            var counts = [0, 0, 0, 0, 0, 0, 0, 0] as Array<Number>;
+            var entries = (new MatchStore(memory).load() as Array)[1] as Array<Number>;
+            for (var i = 0; i < entries.size(); i++) {
+                var side = PointEntry.outSide(entries[i]);
+                if (side != Ending.Side.UNKNOWN) {
+                    counts[PointEntry.winner(entries[i]) * 4 + side - 1] += 1;
+                }
+            }
+            return joinedNumbers(counts);
         }
 
         function fault() as Void {

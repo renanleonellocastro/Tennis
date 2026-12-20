@@ -148,6 +148,8 @@ export default {
   endingsTitle: 'How the points ended',
   endingsHint: 'Each ball is a point decided by the racket of the player.',
   endings: { winners: 'winners', aces: 'aces', errorsNet: 'in the net', errorsOut: 'out' },
+  outSidesLead: 'Out:',
+  outSides: { long: (count) => `${count} long`, wide_left: (count) => `${count} wide left`, wide_right: (count) => `${count} wide right`, own_side: (count) => `${count} own side` },
   endingsCourtLabel: ({ name, winners, aces, errorsNet, errorsOut }) =>
     `Balls of ${name}: ${winners} winners in the corners, ${aces} aces, ${errorsNet} errors in the net and ${errorsOut} balls out.`,
   pointsWon: (total) => `${total} points won`,

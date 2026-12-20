@@ -61,6 +61,16 @@
     <string id="EndingErrorNet">Rede</string>
     <string id="EndingErrorOut">Fora</string>
 
+    <!-- Where a ball out went, seen by the player who hit it (detailed mode) -->
+    <string id="OutLong">Fundo</string>
+    <string id="OutWideLeft">Lado esq.</string>
+    <string id="OutWideRight">Lado dir.</string>
+    <string id="OutOwnSide">Mesmo lado</string>
+    <string id="OutHold">Segure UP</string>
+    <!-- The same sides, short enough for the labels next to the keys -->
+    <string id="OutKeyLeft">Esq.</string>
+    <string id="OutKeyRight">Dir.</string>
+
     <!-- Final score -->
     <string id="FinalYouWon">Você venceu</string>
     <string id="FinalYouLost">Você perdeu</string>

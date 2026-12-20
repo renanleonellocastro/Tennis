@@ -50,13 +50,15 @@ LANGUAGES = {
 # The slots of KeySlot in MatchLayout.mc.
 UP, START, DOWN, BACK = range(4)
 # The string ids of the labels each screen shows together, in the order of
-# the slots: the match, the practice and the two forms of the ending screen.
+# the slots: the match, the practice, the two forms of the ending screen and
+# the screen of where a ball out went.
 # The order is the one of the sheets on the watch (MatchDraw.SHEET_STARTS).
 SCREENS = (
     ("LabelMe", "ControlFault", "LabelOpponent", "KeyUndo"),
     ("PracticeHit", "PracticeNext", "PracticeMiss", "KeyUndo"),
     ("EndingErrorOut", "EndingWinner", "EndingErrorNet", "KeyBack"),
     ("EndingErrorOut", "KeyMore", "EndingErrorNet", "KeyBack"),
+    ("OutLong", "OutKeyRight", "OutKeyLeft", "KeyBack"),
 )
 # String id of each label and the key it sits next to.
 LABELS = {label: slot for screen in SCREENS for slot, label in enumerate(screen)}
@@ -85,7 +87,7 @@ DEVICE_SIZES = {
 }
 # The letters are strokes on a grid four units wide and GRID units tall.
 # Each letter is its strokes, each stroke its points as the two digits x and
-# y, y going up.
+# y, y going up. A space has no strokes and only the tracking around it.
 GLYPHS = {
     "A": "00 26 40|12 32",
     "B": "00 06 36 45 44 33 03|33 42 41 30 00",
@@ -115,6 +117,7 @@ GLYPHS = {
     "Z": "06 46 00 40",
     ".": "00 01",
     "+": "03 43|21 25",
+    " ": "",
 }
 GRID = 6
 # A unit across is this much narrower than a unit up, so the bold letters
@@ -238,12 +241,14 @@ def is_clockwise(slot: int) -> bool:
 
 def strokes(letter: str) -> list[list[tuple[int, int]]]:
     """The lines of a letter, as points on the grid."""
-    return [[(int(point[0]), int(point[1])) for point in stroke.split()] for stroke in GLYPHS[letter].split("|")]
+    return [
+        [(int(point[0]), int(point[1])) for point in stroke.split()] for stroke in GLYPHS[letter].split("|") if stroke
+    ]
 
 
 def advance(letter: str) -> int:
     """The width of a letter, in units of the grid across."""
-    return max(x for stroke in strokes(letter) for x, _ in stroke)
+    return max((x for stroke in strokes(letter) for x, _ in stroke), default=0)
 
 
 def length(text: str) -> int:

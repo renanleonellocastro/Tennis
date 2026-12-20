@@ -9,6 +9,7 @@
  ],
  "condensed": 0.7,
  "glyphs": {
+  " ": "",
   "+": "03 43|21 25",
   ".": "00 01",
   "A": "00 26 40|12 32",
@@ -87,6 +88,9 @@
    "KeyUndo": "ZURUCK",
    "LabelMe": "ICH",
    "LabelOpponent": "GEG",
+   "OutKeyLeft": "LINKS",
+   "OutKeyRight": "RECHTS",
+   "OutLong": "LANG",
    "PracticeHit": "GUT",
    "PracticeMiss": "FEHLER",
    "PracticeNext": "WEITER"
@@ -101,6 +105,9 @@
    "KeyUndo": "UNDO",
    "LabelMe": "ME",
    "LabelOpponent": "OPP",
+   "OutKeyLeft": "LEFT",
+   "OutKeyRight": "RIGHT",
+   "OutLong": "LONG",
    "PracticeHit": "HIT",
    "PracticeMiss": "MISS",
    "PracticeNext": "NEXT"
@@ -115,6 +122,9 @@
    "KeyUndo": "ANNUL.",
    "LabelMe": "MOI",
    "LabelOpponent": "ADV",
+   "OutKeyLeft": "COTE G.",
+   "OutKeyRight": "COTE D.",
+   "OutLong": "LONG",
    "PracticeHit": "REUSSI",
    "PracticeMiss": "RATE",
    "PracticeNext": "SUIV."
@@ -129,6 +139,9 @@
    "KeyUndo": "ANNUL.",
    "LabelMe": "IO",
    "LabelOpponent": "AVV",
+   "OutKeyLeft": "LATO SX",
+   "OutKeyRight": "LATO DX",
+   "OutLong": "LUNGA",
    "PracticeHit": "BUONA",
    "PracticeMiss": "ERRORE",
    "PracticeNext": "AVANTI"
@@ -143,6 +156,9 @@
    "KeyUndo": "DESF.",
    "LabelMe": "EU",
    "LabelOpponent": "ADV",
+   "OutKeyLeft": "ESQ.",
+   "OutKeyRight": "DIR.",
+   "OutLong": "FUNDO",
    "PracticeHit": "ACERTO",
    "PracticeMiss": "ERRO",
    "PracticeNext": "PROX."
@@ -157,6 +173,9 @@
    "KeyUndo": "DESH.",
    "LabelMe": "YO",
    "LabelOpponent": "RIV",
+   "OutKeyLeft": "IZQ.",
+   "OutKeyRight": "DER.",
+   "OutLong": "LARGA",
    "PracticeHit": "BUENA",
    "PracticeMiss": "FALLO",
    "PracticeNext": "SIG."

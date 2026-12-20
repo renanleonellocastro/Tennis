@@ -7,10 +7,15 @@ module PointSlot {
     const SLOTS = 3;
     const WORDS = 3;
     const SEQUENCE_MASK = 0xFFFF;
-    // Header bits: who served, a second serve, a tie break.
+    // Header bits: who served, a second serve, a tie break, where a ball out
+    // went. The side rides in the header so the entry word keeps the layout
+    // that readers older than the side know.
     const SERVER_SHIFT = 16;
     const SECOND_SERVE_BIT = 0x20000;
     const TIE_BREAK_BIT = 0x40000;
+    const OUT_SIDE_SHIFT = 19;
+    // The entry without its side.
+    const ENTRY_WORD_MASK = 0x0FFFFFFF;
     // Score bits: seven for the points of each player, four for the games,
     // two for the sets.
     const MAX_POINTS = 127;
@@ -36,9 +41,15 @@ module PointSlot {
 
     // Built from the state right before the entry. The sequence number is
     // the place of the entry in the log, counted from 1.
-    function header(sequence as Number, state as MatchState) as Number {
+    function header(sequence as Number, state as MatchState, entry as Number) as Number {
         return (sequence & SEQUENCE_MASK) | (state.server() << SERVER_SHIFT)
-            | (state.isSecondServe() ? SECOND_SERVE_BIT : 0) | (state.isTieBreak() ? TIE_BREAK_BIT : 0);
+            | (state.isSecondServe() ? SECOND_SERVE_BIT : 0) | (state.isTieBreak() ? TIE_BREAK_BIT : 0)
+            | (PointEntry.outSide(entry) << OUT_SIDE_SHIFT);
+    }
+
+    // The entry as the field carries it: the side is in the header.
+    function entryWord(entry as Number) as Number {
+        return entry & ENTRY_WORD_MASK;
     }
 
     // Built from the state right after the entry.

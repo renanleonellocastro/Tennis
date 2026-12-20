@@ -1,7 +1,36 @@
 import Toybox.Lang;
 
-// The quick list shown in detailed mode after the point winner is known.
+// The ending screen of detailed mode, shown after the point winner is
+// known: what a step offers, and the first step, how the point ended. The
+// second step, where a ball out went, is in OutChoices.mc.
 module EndingChoices {
+    // What one step of the ending screen offers. keys holds the choice of UP,
+    // START, DOWN and BACK, in the order of KeySlot; taps the choices of the
+    // tap areas; list the rows of the plain list, which opens on the row focus;
+    // hold the choice of a hold of UP. The header shows the title and, in the
+    // color of the player, the name of named. hint holds the keys of the
+    // quiet lines below it on a watch that scores with the keys, or is null.
+    class Step {
+        var winner as Number;
+        var keys as Array<Number>;
+        var taps as Array<Number>;
+        var list as Array<Number>;
+        var focus as Number = 0;
+        var hold as Number = EndingChoices.NOTHING;
+        var title as Number = Str.EndingTitle;
+        var named as Number;
+        var hint as Array<Number>? = null;
+
+        // choices holds keys, taps and list.
+        function initialize(pointWinner as Number, choices as Array< Array<Number> >) {
+            winner = pointWinner;
+            named = pointWinner;
+            keys = choices[0];
+            taps = choices[1];
+            list = choices[2];
+        }
+    }
+
     // In list order. An ace is offered only when the point winner served.
     function endings(winner as Number, server as Number) as Array<Number> {
         if (winner == server) {
@@ -16,15 +45,30 @@ module EndingChoices {
         return endings.size() - 1;
     }
 
+    function firstStep(winner as Number, server as Number) as Step {
+        var endingList = endings(winner, server);
+        var step = new Step(winner, [keyChoices(winner, server), tapChoices(winner, server), endingList]);
+        step.focus = preselected(endingList);
+        return step;
+    }
+
+    const ENDING_KEYS = ["", Str.EndingWinner, Str.EndingAce, Str.EndingErrorNet, Str.EndingErrorOut];
+    // Indexed by Ending.Side.
+    const OUT_KEYS = ["", Str.OutLong, Str.OutWideLeft, Str.OutWideRight, Str.OutOwnSide];
+
+    // The text of an ending, or of where a ball out went.
     function labelKey(ending as Number) as Number {
-        var keys = ["", Str.EndingWinner, Str.EndingAce, Str.EndingErrorNet, Str.EndingErrorOut] as Array<Number>;
-        return keys[ending];
+        if (ending >= Ending.OUT_SIDE_STEP) {
+            return OUT_KEYS[ending / Ending.OUT_SIDE_STEP] as Number;
+        }
+        return ENDING_KEYS[ending] as Number;
     }
 
     // The player who hit the last ball: the point winner for a winner or an
     // ace, the other player for an error.
     function author(ending as Number, winner as Number) as Number {
-        var isError = ending == Ending.ERROR_NET || ending == Ending.ERROR_OUT;
+        var plain = ending % Ending.OUT_SIDE_STEP;
+        var isError = plain == Ending.ERROR_NET || plain == Ending.ERROR_OUT;
         return isError ? Player.opponentOf(winner) : winner;
     }
 
@@ -33,10 +77,14 @@ module EndingChoices {
     }
 
     // What a key or a tap may ask for besides an ending: the full list,
-    // back to the match without a point, or nothing at all.
+    // back to the match without a point, nothing at all, or back from the
+    // second step to the first.
     const MORE = -1;
     const CANCEL = -2;
     const NOTHING = -3;
+    const RETURN = -4;
+    // The choices that open another step or list instead of logging.
+    const OPENERS = [MORE, Ending.ERROR_OUT, RETURN];
     // The slot of the key of each MatchAction, or -1.
     const ACTION_SLOTS = [-1, KeySlot.UP, KeySlot.DOWN, KeySlot.START, KeySlot.BACK, -1];
     // The tap areas, in percent of the screen: the left edges of the two
@@ -58,16 +106,20 @@ module EndingChoices {
         return [Ending.ERROR_OUT, winner == server ? MORE : Ending.WINNER, Ending.ERROR_NET, CANCEL] as Array<Number>;
     }
 
+    // The texts of the keys that differ from the label of their choice: the
+    // sides of a ball out take short forms to fit next to their keys.
+    const KEY_TEXTS = {
+        MORE => Str.KeyMore, CANCEL => Str.KeyBack, RETURN => Str.KeyBack,
+        Ending.OUT_WIDE_LEFT => Str.OutKeyLeft, Ending.OUT_WIDE_RIGHT => Str.OutKeyRight
+    };
+
     function choiceKey(choice as Number) as Number {
-        if (choice == MORE) {
-            return Str.KeyMore;
-        }
-        return choice == CANCEL ? Str.KeyBack : labelKey(choice);
+        var key = KEY_TEXTS.get(choice);
+        return key == null ? labelKey(choice) : key as Number;
     }
 
     // The texts next to the keys, in the order of KeySlot.
-    function keyTexts(winner as Number, server as Number) as Array<Number> {
-        var choices = keyChoices(winner, server);
+    function keyTexts(choices as Array<Number>) as Array<Number> {
         var keys = [] as Array<Number>;
         for (var slot = 0; slot < choices.size(); slot++) {
             keys.add(choiceKey(choices[slot]));
@@ -77,17 +129,16 @@ module EndingChoices {
 
     // What the key of a match action picks. The key that leaves works on
     // every watch; the others only where their labels are on screen.
-    function keyChoice(action as Number, hasKeyLabels as Boolean, winner as Number, server as Number) as Number {
+    function keyChoice(action as Number, hasKeyLabels as Boolean, choices as Array<Number>) as Number {
         var slot = ACTION_SLOTS[action] as Number;
         if (slot < 0 || (slot != KeySlot.BACK && !hasKeyLabels)) {
             return NOTHING;
         }
-        return keyChoices(winner, server)[slot];
+        return choices[slot];
     }
 
     // The endings of the tap areas, most common first: a touch screen has
     // room for every one of them, so it needs no full list.
-    (:keyArc)
     function tapChoices(winner as Number, server as Number) as Array<Number> {
         var choices = [Ending.ERROR_OUT, Ending.ERROR_NET, Ending.WINNER] as Array<Number>;
         if (winner == server) {
@@ -119,9 +170,8 @@ module EndingChoices {
     // The ending of the area under a tap at [x, y] on a screen of [width,
     // height], or NOTHING between the areas.
     (:keyArc)
-    function tapChoice(at as Array<Number>, screen as Array<Number>, isRound as Boolean, winner as Number,
-                       server as Number) as Number {
-        var choices = tapChoices(winner, server);
+    function tapChoice(at as Array<Number>, screen as Array<Number>, isRound as Boolean,
+                       choices as Array<Number>) as Number {
         for (var i = 0; i < choices.size(); i++) {
             var box = tapRect(i, choices.size(), screen, isRound);
             if (at[0] >= box[0] && at[0] < box[0] + box[2] && at[1] >= box[1] && at[1] < box[1] + box[3]) {
@@ -131,10 +181,10 @@ module EndingChoices {
         return NOTHING;
     }
 
-    // Carries out the choice of a key or a tap: the reaction of the match,
-    // or null when the full list must open.
+    // Carries out the choice of a key, a tap or a row: the reaction of the
+    // match, or null when another step or the full list must open.
     function settle(controller as MatchController, choice as Number) as Number? {
-        if (choice == MORE) {
+        if (OPENERS.indexOf(choice) >= 0) {
             return null;
         }
         if (choice == CANCEL) {

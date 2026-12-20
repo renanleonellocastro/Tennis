@@ -243,7 +243,10 @@ script itself included (about 1.7 kB). Before and after: home screen 103.5
 to 79.1 kB, start of the match 111.9 to 87.4 kB, after 300 entries 116.3 to
 91.9 kB, report 115.3 to 90.9 kB, save menu 115.8 to 91.5 kB, highest 116.4
 to 92.0 kB, of the 123.8 kB the simulator gives the app. Every screen gives
-back 24.4 kB.
+back 24.4 kB. The step that asks where a ball out went came next; the
+same run, choosing a side for every ball out, reads: home screen 81.6 kB,
+start of the match 89.9 kB, after 300 entries 95.4 kB, report 94.2 kB,
+save menu 94.7 kB, highest 95.6 kB, about 3.6 kB above the run before it.
 
 The readings are taken between the steps, so memory that a screen takes
 and gives back while it draws is not in them, and nothing was measured on

@@ -70,10 +70,10 @@ class MatchEngine {
     // slot of the activity file when asked to.
     hidden function apply(index as Number, isSlot as Boolean) as Void {
         var entry = _log.at(index);
-        var header = isSlot ? PointSlot.header(index + 1, _state) : 0;
+        var header = isSlot ? PointSlot.header(index + 1, _state, entry) : 0;
         var outcome = _collector.record(_state, entry);
         if (isSlot) {
-            _slots = PointSlot.pushed(_slots, [header, entry, PointSlot.score(_state)]);
+            _slots = PointSlot.pushed(_slots, [header, PointSlot.entryWord(entry), PointSlot.score(_state)]);
         }
         if ((outcome & Outcome.GAME) != 0) {
             closeGame(index + 1);

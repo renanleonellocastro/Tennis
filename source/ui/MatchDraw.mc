@@ -150,11 +150,11 @@ module MatchDraw {
                                   : Graphics.RADIAL_TEXT_DIRECTION_COUNTER_CLOCKWISE);
     }
 
-    // The label of START tells the screens apart: the match, the practice
-    // and the two forms of the ending screen, in the order of the sheets of
-    // tools/key_labels.py.
+    // The label of START tells the screens apart: the match, the practice,
+    // the two forms of the ending screen and the step of a ball out, in the
+    // order of the sheets of tools/key_labels.py.
     (:keyImages)
-    const SHEET_STARTS = [Str.ControlFault, Str.PracticeNext, Str.EndingWinner, Str.KeyMore];
+    const SHEET_STARTS = [Str.ControlFault, Str.PracticeNext, Str.EndingWinner, Str.KeyMore, Str.OutKeyRight];
 
     // The sheet of the four labels of a screen in the language of the
     // texts, or null for a screen without one.
@@ -179,16 +179,16 @@ module MatchDraw {
     }
 
     // The compiler makes only strings language specific, so each language
-    // has sheets of its own: four per language, in the order of I18n.CODES.
+    // has sheets of its own: one per screen, in the order of I18n.CODES.
     (:keyImages)
     function keySheets() as Array<ResourceId> {
         return [
-            Rez.Drawables.KeysEng0, Rez.Drawables.KeysEng1, Rez.Drawables.KeysEng2, Rez.Drawables.KeysEng3,
-            Rez.Drawables.KeysPor0, Rez.Drawables.KeysPor1, Rez.Drawables.KeysPor2, Rez.Drawables.KeysPor3,
-            Rez.Drawables.KeysSpa0, Rez.Drawables.KeysSpa1, Rez.Drawables.KeysSpa2, Rez.Drawables.KeysSpa3,
-            Rez.Drawables.KeysFre0, Rez.Drawables.KeysFre1, Rez.Drawables.KeysFre2, Rez.Drawables.KeysFre3,
-            Rez.Drawables.KeysDeu0, Rez.Drawables.KeysDeu1, Rez.Drawables.KeysDeu2, Rez.Drawables.KeysDeu3,
-            Rez.Drawables.KeysIta0, Rez.Drawables.KeysIta1, Rez.Drawables.KeysIta2, Rez.Drawables.KeysIta3
+            Rez.Drawables.KeysEng0, Rez.Drawables.KeysEng1, Rez.Drawables.KeysEng2, Rez.Drawables.KeysEng3, Rez.Drawables.KeysEng4,
+            Rez.Drawables.KeysPor0, Rez.Drawables.KeysPor1, Rez.Drawables.KeysPor2, Rez.Drawables.KeysPor3, Rez.Drawables.KeysPor4,
+            Rez.Drawables.KeysSpa0, Rez.Drawables.KeysSpa1, Rez.Drawables.KeysSpa2, Rez.Drawables.KeysSpa3, Rez.Drawables.KeysSpa4,
+            Rez.Drawables.KeysFre0, Rez.Drawables.KeysFre1, Rez.Drawables.KeysFre2, Rez.Drawables.KeysFre3, Rez.Drawables.KeysFre4,
+            Rez.Drawables.KeysDeu0, Rez.Drawables.KeysDeu1, Rez.Drawables.KeysDeu2, Rez.Drawables.KeysDeu3, Rez.Drawables.KeysDeu4,
+            Rez.Drawables.KeysIta0, Rez.Drawables.KeysIta1, Rez.Drawables.KeysIta2, Rez.Drawables.KeysIta3, Rez.Drawables.KeysIta4
         ] as Array<ResourceId>;
     }
 

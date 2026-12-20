@@ -163,6 +163,7 @@ button,.button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;bor
 .tally li{display:grid;justify-items:center;text-align:center;gap:2px}
 .tally .num{font-size:26px}
 .tally span{font-size:11px;color:var(--mute)}
+.out-sides{margin:6px 0 0;font-size:12px;color:var(--mute);text-align:center}
 .tally .good .num{color:var(--good)}.tally .net .num{color:var(--warn)}.tally .out .num{color:var(--bad)}
 
 /* Game by game */

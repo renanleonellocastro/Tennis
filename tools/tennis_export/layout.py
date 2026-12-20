@@ -26,6 +26,11 @@ BLOCK_MISSES_FIELD = "block_misses"
 
 RESULT_FAULT = 0
 ENDING_NAMES = ("none", "winner", "ace", "error_net", "error_out")
+ENDING_ERROR_OUT = 4
+# Where a ball out went, seen by the player who hit it. Code zero is an
+# ending that is not a ball out, or a ball out from a version that did not
+# ask where it went.
+OUT_SIDE_NAMES = ("unknown", "long", "wide_left", "wide_right", "own_side")
 # Code zero of a tag means the player did not set it.
 SURFACE_NAMES = (None, "clay", "hard", "grass")
 KIND_NAMES = (None, "match", "friendly")
@@ -55,6 +60,7 @@ SLOT_SEQUENCE = BitField(0, 16)
 SLOT_SERVER = BitField(16, 1)
 SLOT_SECOND_SERVE = BitField(17, 1)
 SLOT_TIE_BREAK = BitField(18, 1)
+SLOT_OUT_SIDE = BitField(19, 3)
 
 SCORE_POINTS = (BitField(0, 7), BitField(7, 7))
 SCORE_GAMES = (BitField(14, 4), BitField(18, 4))
@@ -105,6 +111,7 @@ class Slot:
     is_tie_break: bool
     entry: Entry
     score: StoredScore
+    out_side: int = 0
 
 
 @dataclass(frozen=True)
@@ -153,6 +160,7 @@ def decode_slot(header: int, entry: int, score: int) -> Slot:
         is_tie_break=bool(SLOT_TIE_BREAK.read(header)),
         entry=decode_entry(entry),
         score=decode_score(score),
+        out_side=SLOT_OUT_SIDE.read(header),
     )
 
 

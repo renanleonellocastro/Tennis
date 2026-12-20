@@ -148,6 +148,8 @@ export default {
   endingsTitle: 'Como os pontos acabaram',
   endingsHint: 'Cada bola é um ponto decidido pela raquete do jogador.',
   endings: { winners: 'winners', aces: 'aces', errorsNet: 'na rede', errorsOut: 'fora' },
+  outSidesLead: 'Fora:',
+  outSides: { long: (count) => `${count} no fundo`, wide_left: (count) => `${count} pela esquerda`, wide_right: (count) => `${count} pela direita`, own_side: (count) => `${count} no mesmo lado` },
   endingsCourtLabel: ({ name, winners, aces, errorsNet, errorsOut }) =>
     `Bolas de ${name}: ${winners} winners nos cantos, ${aces} aces, ${errorsNet} erros na rede e ${errorsOut} bolas fora.`,
   pointsWon: (total) => `${total} pontos ganhos`,

@@ -22,6 +22,12 @@ ACE = 2
 ERROR_NET = 3
 ERROR_OUT = 4
 
+UNKNOWN_SIDE = 0
+LONG = 1
+WIDE_LEFT = 2
+WIDE_RIGHT = 3
+OWN_SIDE = 4
+
 SECONDS_BETWEEN_ENTRIES = 20
 SLOTS_PER_RECORD = 3
 EMPTY_SLOT = [0, 0, 0]
@@ -40,8 +46,11 @@ def pack_entry(result: int, *, ending: int = NONE, heart_rate: int = 0, time: in
     return packed | put(layout.ENTRY_HEART_RATE, heart_rate) | put(layout.ENTRY_TIME, time)
 
 
-def pack_header(sequence: int, server: int, *, is_second_serve: bool = False, is_tie_break: bool = False) -> int:
+def pack_header(
+    sequence: int, server: int, *, is_second_serve: bool = False, is_tie_break: bool = False, out_side: int = 0
+) -> int:
     packed = put(layout.SLOT_SEQUENCE, sequence) | put(layout.SLOT_SERVER, server)
+    packed |= put(layout.SLOT_OUT_SIDE, out_side)
     return packed | put(layout.SLOT_SECOND_SERVE, is_second_serve) | put(layout.SLOT_TIE_BREAK, is_tie_break)
 
 
@@ -77,11 +86,15 @@ class WatchLog:
     def __init__(self, match_config: MatchConfig | None = None) -> None:
         self.config = match_config or config()
         self.entries: list[int] = []
+        self.out_sides: list[int] = []
 
-    def add(self, result: int, *, ending: int = NONE, heart_rate: int = 0, time: int | None = None) -> WatchLog:
+    def add(
+        self, result: int, *, ending: int = NONE, heart_rate: int = 0, time: int | None = None, out_side: int = 0
+    ) -> WatchLog:
         """Without a time the entries are twenty seconds apart, the first one twenty seconds in."""
         clock = SECONDS_BETWEEN_ENTRIES * (len(self.entries) + 1) if time is None else time
         self.entries.append(pack_entry(result, ending=ending, heart_rate=heart_rate, time=clock))
+        self.out_sides.append(out_side)
         return self
 
     def play(self, script: str) -> WatchLog:
@@ -91,6 +104,7 @@ class WatchLog:
 
     def undo(self) -> WatchLog:
         self.entries.pop()
+        self.out_sides.pop()
         return self
 
     def triples(self) -> list[list[int]]:
@@ -99,7 +113,7 @@ class WatchLog:
         triples = []
         for index, word in enumerate(self.entries):
             flags = {"is_second_serve": state.is_second_serve, "is_tie_break": state.is_tie_break}
-            header = pack_header(index + 1, state.server, **flags)
+            header = pack_header(index + 1, state.server, out_side=self.out_sides[index], **flags)
             state.apply(layout.decode_entry(word))
             triples.append([header, word, pack_score(state.points, state.games, state.sets)])
         return triples

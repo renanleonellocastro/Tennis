@@ -15,7 +15,23 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from fit_builder import FitBuilder, track_from_meters
-from match_script import ACE, ERROR_NET, ERROR_OUT, FAULT, ME_WINS, OPPONENT_WINS, WINNER, WatchLog, config, pack_setup
+from match_script import (
+    ACE,
+    ERROR_NET,
+    ERROR_OUT,
+    FAULT,
+    LONG,
+    ME_WINS,
+    OPPONENT_WINS,
+    OWN_SIDE,
+    UNKNOWN_SIDE,
+    WIDE_LEFT,
+    WIDE_RIGHT,
+    WINNER,
+    WatchLog,
+    config,
+    pack_setup,
+)
 from tennis_export.cli import export
 from tennis_export.errors import ExportError
 from tennis_export.replay import replay
@@ -67,6 +83,7 @@ def resumed_match(directory: Path) -> list[Path]:
     return [second.write(directory / "second.fit"), first.write(directory / "first.fit")]
 
 
+# Result and ending of each entry, in turn; a ball out takes the next side of OUT_SIDES.
 DETAILED_SCRIPT = (
     (ME_WINS, ACE),
     (FAULT, 0),
@@ -78,14 +95,19 @@ DETAILED_SCRIPT = (
     (ME_WINS, ERROR_OUT),
     (OPPONENT_WINS, WINNER),
 )
+# Every side, and a ball out of a version that did not ask where it went.
+OUT_SIDES = (LONG, WIDE_LEFT, WIDE_RIGHT, OWN_SIDE, UNKNOWN_SIDE, LONG, WIDE_RIGHT)
 
 
 def detailed_log() -> WatchLog:
     """A match tie break format, no advantage, the opponent serving first, with every way a point can end."""
     log = WatchLog(config(MATCH_TIE_BREAK, no_advantage=True, first_server=OPPONENT))
+    outs = 0
     for index in range(150):
         result, ending = DETAILED_SCRIPT[index % len(DETAILED_SCRIPT)]
-        log.add(result, ending=ending, heart_rate=110 + index % 40, time=15 * (index + 1))
+        side = OUT_SIDES[outs % len(OUT_SIDES)] if ending == ERROR_OUT else UNKNOWN_SIDE
+        outs += ending == ERROR_OUT
+        log.add(result, ending=ending, heart_rate=110 + index % 40, time=15 * (index + 1), out_side=side)
     return log
 
 

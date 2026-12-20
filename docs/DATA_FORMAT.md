@@ -95,17 +95,23 @@ Word 0 of a slot, the header:
 | 16 | Server of this point: 0 me, 1 opponent |
 | 17 | 1 when the point was played on a second serve |
 | 18 | 1 when the point was part of a tie break |
-| 19 to 31 | Zero |
+| 19 to 21 | Where a ball out went, for an entry that ended with 4 (error out): 0 not said, 1 long (past the baseline), 2 wide left, 3 wide right, 4 own side (the ball never crossed and did not reach the net). Left and right are seen by the player who hit the ball |
+| 22 to 31 | Zero |
+
+Files written before the watch asked where a ball out went have zero in
+bits 19 to 21, so their balls out read as "not said". A reader that does
+not know these bits still reads every other value the same.
 
 Word 1 of a slot, the entry itself. It is the packed point entry of the
-watch engine, copied as is:
+watch engine without the side of a ball out, which the watch keeps in bits
+28 to 30 of its own entry and moves to the header here:
 
 | Bits | Meaning |
 |------|---------|
 | 0 to 1 | Result: 0 first serve fault, 1 point for me, 2 point for the opponent |
 | 2 to 4 | How it ended: 0 not marked, 1 winner, 2 ace, 3 error into the net, 4 error out |
 | 5 to 12 | Heart rate in beats per minute when the entry was marked. Zero means no reading |
-| 13 to 30 | Match clock in seconds when the entry was marked |
+| 13 to 30 | Match clock in seconds when the entry was marked. The watch counts up to 32767 seconds (about 9 hours), so bits 28 to 30 are zero in files of this version; older versions could count further |
 | 31 | Zero |
 
 A fault (result 0) marked on a second serve is a double fault and gives the
@@ -582,6 +588,7 @@ known"; a cell is never filled with 0 to stand for a missing value.
 | `kind` | `point`, `fault` (first serve fault, no point played) or `double_fault` |
 | `winner` | `me` or `opponent`, empty for a fault |
 | `ending` | `none`, `winner`, `ace`, `error_net` or `error_out` |
+| `out_side` | For an `error_out` point: `long`, `wide_left`, `wide_right`, `own_side`, or `unknown` when the file does not say. Empty for any other entry |
 | `tie_break` | `1` when the entry is part of a tie break, else `0` |
 | `break_point` | `1` when the receiver could win the game with this point |
 | `set_point` | `1` when a player could win the set with this point |
@@ -654,6 +661,7 @@ all files, see [Several files of one match](#several-files-of-one-match)):
 | `sets` | list | One object for each closed set, see below |
 | `games` | list | One object for each closed game, see below |
 | `statistics` | object | See below |
+| `out_sides` | object | For `me` and `opponent`, how many balls out the player hit went `long`, `wide_left`, `wide_right`, `own_side`, and how many do not say (`unknown`). They add up to the `errors_out` of the player |
 
 Each object of `sets`: `set` (number from 1), `games` (pair),
 `tie_break_points` (pair or null), `winner`, `duration_seconds` (from the
