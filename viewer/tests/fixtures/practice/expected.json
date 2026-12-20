@@ -1,0 +1,96 @@
+{
+ "files": [
+  "practice.fit"
+ ],
+ "document": {
+  "format_version": 1,
+  "source": "practice.fit",
+  "source_files": [
+   {
+    "file": "practice.fit",
+    "start_time": "2026-11-17T10:00:00+00:00",
+    "elapsed_seconds": 130.0
+   }
+  ],
+  "activity": {
+   "start_time": "2026-11-17T10:00:00+00:00",
+   "sport": "tennis",
+   "elapsed_seconds": 130.0,
+   "timer_seconds": 130.0,
+   "calories": 300,
+   "heart_rate": {
+    "average": 136,
+    "max": 141,
+    "min": 130,
+    "samples": 2
+   },
+   "steps": 50,
+   "distance_m": 35,
+   "has_gps": false
+  },
+  "practice": {
+   "blocks": [
+    {
+     "block": 1,
+     "hits": 8,
+     "misses": 2,
+     "shots": 10,
+     "success_percent": 80,
+     "duration_seconds": 60.0,
+     "steps": 40,
+     "distance_m": 30
+    },
+    {
+     "block": 2,
+     "hits": 1,
+     "misses": 2,
+     "shots": 3,
+     "success_percent": 33,
+     "duration_seconds": 40.0,
+     "steps": 10,
+     "distance_m": 5
+    }
+   ],
+   "totals": {
+    "blocks": 2,
+    "hits": 9,
+    "misses": 4,
+    "shots": 13,
+    "success_percent": 69
+   }
+  },
+  "heat_map": null
+ },
+ "rows": [
+  [
+   "1",
+   "8",
+   "2",
+   "10",
+   "80",
+   "60.0",
+   "40",
+   "30"
+  ],
+  [
+   "2",
+   "1",
+   "2",
+   "3",
+   "33",
+   "40.0",
+   "10",
+   "5"
+  ],
+  [
+   "total",
+   "9",
+   "4",
+   "13",
+   "69",
+   "",
+   "",
+   ""
+  ]
+ ]
+}

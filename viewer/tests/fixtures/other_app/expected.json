@@ -1,0 +1,38 @@
+{
+ "files": [
+  "run.fit"
+ ],
+ "document": {
+  "format_version": 1,
+  "source": "run.fit",
+  "source_files": [
+   {
+    "file": "run.fit",
+    "start_time": "2026-11-17T10:00:00+00:00",
+    "elapsed_seconds": 30.0
+   }
+  ],
+  "activity": {
+   "start_time": "2026-11-17T10:00:00+00:00",
+   "sport": "tennis",
+   "elapsed_seconds": 30.0,
+   "timer_seconds": 30.0,
+   "calories": 300,
+   "heart_rate": {
+    "average": 102,
+    "max": 104,
+    "min": 100,
+    "samples": 2
+   },
+   "steps": null,
+   "distance_m": 12.5,
+   "has_gps": false
+  },
+  "match": null,
+  "point_log": null,
+  "integrity": null,
+  "watch_summary": null,
+  "heat_map": null
+ },
+ "rows": []
+}
