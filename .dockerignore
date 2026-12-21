@@ -1,0 +1,8 @@
+# Only what the stats service image copies matters; keep the build context small.
+*
+!viewer/js
+!viewer/css
+!viewer/fonts
+!service/package.json
+!service/src
+!service/public

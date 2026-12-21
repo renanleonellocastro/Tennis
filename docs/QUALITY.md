@@ -34,7 +34,10 @@ Tests keep covering everything testable (see [TESTING.md](TESTING.md)); the tool
 3. `make build-shapes`: a build at type check level 2 with warnings on, for one device per screen shape (fr55, venu2, venusq2).
 4. `make lint-tools`: `ruff` and `mypy --strict` on the tools.
 5. `make test-tools`: the tool tests at 100% coverage.
-6. `make function-length-gate`: fails when any production function passes 12 lines. There is no baseline and no exception list.
+6. `make test-viewer`: the web viewer tests at 100% line coverage.
+7. `make test-service`: the stats service unit and integration tests at 100% line, branch and function coverage.
+8. `make test-service-e2e`: the stats service in headless Chromium, with an axe check of each page (needs `make service-setup` once).
+9. `make function-length-gate`: fails when any production function passes 12 lines. There is no baseline and no exception list.
 
 The simulator suite needs a running simulator, so it stays a separate step: `make sim`, then `make test`. CI runs the same gates.
 

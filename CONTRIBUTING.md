@@ -45,6 +45,7 @@ fixing the developer experience is a contribution too.
 | `scripts/` | String table and icon generators, resources check, device API audit, all devices build |
 | `tools/` | Function length checker and its tests |
 | `viewer/` | Static web viewer of the match report (`js/` code, `tests/` Node tests and parity fixtures); see `docs/VIEWER.md` |
+| `service/` | Tennis Stats, the web service with accounts, history and comparisons, reusing the viewer's code; see `docs/STATS_SERVICE.md` |
 
 ## Changing text
 
@@ -91,6 +92,9 @@ Every PR must pass:
   screen shape (`make build-shapes`)
 * Lint, type check and tests of the tools (`make lint-tools`,
   `make test-tools`)
+* The stats service tests at 100% coverage and in a headless browser with
+  accessibility checks (`make test-service`, `make test-service-e2e`; run
+  `make service-setup` once first)
 * The strict function length gate (`make function-length-gate`)
 * All unit tests green on the simulator (`make test`)
 

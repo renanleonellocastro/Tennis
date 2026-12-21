@@ -18,13 +18,15 @@ function details(ctx, game) {
   return t.gameDetails({ set: game.set, game: game.game, server: names[game.server], winner: names[game.winner], isBreak, me: names.me, mine, opponent: names.opponent, theirs, duration });
 }
 
+/** The name of a tile is the whole sentence, read out instead of the letter and marks that show it. */
 function tile(ctx, game) {
   const { t, names, raw } = ctx;
   const isBreak = game.winner !== game.server && !game.isTieBreak;
   const label = t.gameLabel({ set: game.set, game: game.game, server: names[game.server], winner: names[game.winner], isBreak });
   const mark = game.isTieBreak ? `<em>${t.tieBreakMark}</em>` : isBreak ? `<em>${t.breakMark}</em>` : '';
   const initial = escapeHtml(Array.from(raw[game.winner])[0] ?? '');
-  return `<button type="button" class="tile ${CLASS_OF[game.winner]}${isBreak ? ' brk' : ''}" aria-label="${label}" data-tip="${escapeHtml(details(ctx, game))}">${initial}<span class="srv ${CLASS_OF[game.server]}"></span>${mark}</button>`;
+  const visible = `<span aria-hidden="true">${initial}<span class="srv ${CLASS_OF[game.server]}"></span>${mark}</span>`;
+  return `<button type="button" class="tile ${CLASS_OF[game.winner]}${isBreak ? ' brk' : ''}" data-tip="${escapeHtml(details(ctx, game))}"><span class="visually-hidden">${label}</span>${visible}</button>`;
 }
 
 /** The games of each set, including the set that was still open when the match stopped. */

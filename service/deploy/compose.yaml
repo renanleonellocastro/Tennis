@@ -1,0 +1,22 @@
+# The stats service on its VM (docs/STATS_SERVICE.md, "Deploy"). Listens on 127.0.0.1:8080 only; Tailscale Funnel
+# publishes that port. Secrets come from the .env file beside this one, which is never committed.
+name: tennis-stats
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: service/Dockerfile
+    image: tennis-stats:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TENNIS_STATS_TRUST_PROXY: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - data:/data
+    mem_limit: 768m
+
+volumes:
+  data:

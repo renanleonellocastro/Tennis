@@ -1,0 +1,91 @@
+/* The pages of the stats service around the report. The colors, fonts and cards come from the web viewer (viewer.css). */
+.tabs{display:flex;background:var(--band);border-top:1px solid rgba(255,255,255,.12);padding:0 max(4vw,8px)}
+.tabs a{flex:1;text-align:center;color:#d5e2ee;text-decoration:none;font-weight:600;padding:10px 6px;min-height:44px;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:#fff;border-bottom-color:var(--ball)}
+.tools .button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);min-width:44px;text-decoration:none;font-size:14px}
+
+.hero a:not(.button){color:#fff}
+.hero.narrow .in,.band.narrow .in{max-width:640px}
+.band.tight{padding-block:12px 0}
+.column{display:grid;gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.primary-ball{background:var(--ball);color:var(--board);border-color:var(--ball);font-weight:600;text-decoration:none}
+.ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);text-decoration:none}
+a.button{text-decoration:none}
+.danger{background:var(--bad);color:light-dark(#fff,#0a1118);border-color:var(--bad);font-weight:600}
+button:disabled{opacity:.6;cursor:progress}
+.hero .privacy{color:#d5e2ee}
+
+/* Forms */
+.field select{font:500 16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.hero .field{color:#c3d2df}
+fieldset.card{margin:0;display:grid;gap:4px}
+legend{font:600 20px "Barlow Condensed",sans-serif;padding:0 4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);cursor:pointer;padding:6px 0}
+.check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--me)}
+.inline-form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.inline-form .field{flex:1 1 14em}
+.notice{border-radius:12px;padding:10px 14px;margin:0;background:color-mix(in srgb,var(--good) 14%,var(--card));border:1px solid var(--good);max-width:none}
+.notice.error{background:color-mix(in srgb,var(--bad) 14%,var(--card));border-color:var(--bad)}
+.hero .notice{color:var(--ink)}
+
+/* Upload */
+.drop{display:grid;justify-items:center;gap:8px;padding:28px 16px;border:2px dashed var(--mute);border-radius:16px;background:var(--card);text-align:center;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--me)}
+.drop:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.drop .button{background:var(--ball);color:var(--board);border-color:var(--ball);font-weight:600}
+.plain{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
+
+/* Home */
+.features{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.features h2{margin-bottom:6px}
+
+/* History */
+.filters summary{font:600 20px "Barlow Condensed",sans-serif;cursor:pointer;min-height:32px}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px;align-items:end}
+.filter-grid .actions{margin:0}
+.trend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.trend h3{margin:0}
+.trend .small{margin:0 0 4px}
+.trend .chart{min-height:0}
+.trend-line{fill:none;stroke:var(--me);stroke-width:2}
+.matches{list-style:none;padding:0;margin:0 0 14px}
+.match-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pick{display:grid;place-items:center;min-height:44px;cursor:pointer}
+.pick input{width:22px;height:22px;accent-color:var(--me)}
+.facts-col{display:grid;gap:2px}
+.facts-col .title{font-weight:600;text-decoration:none;font-size:16px}
+.facts-col .title:hover{text-decoration:underline}
+.score{font-size:22px}
+.result{font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;white-space:nowrap;background:var(--track);color:var(--mute)}
+.result.won{background:color-mix(in srgb,var(--good) 16%,transparent);color:light-dark(#0b6438,#3fd086)}
+.result.lost{background:color-mix(in srgb,var(--bad) 14%,transparent);color:light-dark(#a02020,#ff7171)}
+.list>button{width:100%}
+
+/* Comparison */
+.table-scroll{overflow-x:auto;max-width:100%}
+.compare{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}
+.compare th,.compare td{padding:10px 8px;border-top:1px solid var(--line);text-align:center;vertical-align:top}
+.compare thead th{border-top:0;font-weight:600;min-width:7.5em}
+.compare thead th>*{display:block;margin-top:3px}
+.compare th[scope=row]{text-align:left;font-weight:500;color:var(--mute);position:sticky;left:0;background:var(--card);min-width:9em}
+.compare td{font:600 20px "Barlow Condensed",sans-serif;white-space:nowrap}
+.compare td.best{color:var(--good)}
+.best-mark{display:block;font:600 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+
+/* Account and legal */
+.danger-zone{max-width:1180px;margin:14px auto 0;border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
+.danger-zone summary{font:600 20px "Barlow Condensed",sans-serif;cursor:pointer;color:var(--bad)}
+.legal section+section{margin-top:18px}
+.legal h2{margin-bottom:8px}
+
+/* Ads and the ad choice */
+.ad .in{min-height:100px;display:grid;place-items:center}
+.consent{position:sticky;bottom:0;z-index:10;background:var(--card);border-top:2px solid var(--ball);padding:12px max(4vw,14px);box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+.consent p{margin:0 auto 8px;max-width:1180px}
+.consent .actions{margin:0 auto;max-width:1180px}
+.consent form{flex:1 1 9em}
+.consent button{width:100%}
+
+/* Footer */
+#footer .links{display:flex;flex-wrap:wrap;gap:6px 16px}

@@ -123,7 +123,8 @@ The page is static: `viewer/index.html`, `viewer/css`, `viewer/js` and
   (`tools/tennis_export/`). The same point log gives the same score,
   statistics, sets, games, heat map fit and CSV rows.
 * `js/files/`: opens `.fit` files and the `.zip` of Garmin Connect (the
-  browser unzips with `DecompressionStream`).
+  browser unzips with `DecompressionStream`). An entry that inflates past
+  64 MB is refused as unreadable, so a zip bomb cannot exhaust memory.
 * `js/report/`: the snapshot (the small set of numbers a report needs), the
   share link (the snapshot, names and language, compressed with `deflate`
   and written in base64url after `#r=`), and the facts of each section.

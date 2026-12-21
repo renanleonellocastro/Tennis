@@ -11,6 +11,9 @@ const CENTRAL_HEADER_SIZE = 46;
 const LOCAL_HEADER_SIZE = 30;
 const STORED = 0;
 const DEFLATED = 8;
+// An activity file of a watch is a few megabytes at most; an entry that inflates past this is a zip bomb, refused
+// before it fills the memory of the browser or of a server that reads uploads.
+export const MAX_ENTRY_BYTES = 64 * 1024 * 1024;
 
 function view(bytes) {
   return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -60,9 +63,33 @@ function storedBytes(data, bytes, entry) {
   return bytes.subarray(start, start + entry.compressedSize);
 }
 
+function joined(chunks, size) {
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
+async function collect(reader) {
+  const chunks = [];
+  let size = 0;
+  for (let read = await reader.read(); !read.done; read = await reader.read()) {
+    size += read.value.byteLength;
+    if (size > MAX_ENTRY_BYTES) {
+      await reader.cancel();
+      throw new RangeError('entry too large');
+    }
+    chunks.push(read.value);
+  }
+  return joined(chunks, size);
+}
+
 async function inflate(bytes) {
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  return collect(stream.getReader());
 }
 
 const UNPACK = { [STORED]: async (bytes) => bytes.slice(), [DEFLATED]: inflate };
