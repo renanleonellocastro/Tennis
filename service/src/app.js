@@ -20,6 +20,7 @@ import { CsrfGuard } from './http/csrf_guard.js';
 import { RateLimiter } from './http/rate_limiter.js';
 import { Router } from './http/router.js';
 import { StaticFiles } from './http/static_files.js';
+import { signInEmail } from './web/email/sign_in_email.js';
 import { TEXTS } from './web/i18n/languages.js';
 import { viewContextFactory } from './web/view_context.js';
 import { errorPage } from './web/views/error_view.js';
@@ -43,15 +44,15 @@ function stores(database) {
   return { users: new UserStore(database), loginTokens: new LoginTokenStore(database), sessions: new SessionStore(database), matches: new MatchStore(database) };
 }
 
-export function composeEmail({ to, language, link }) {
-  const email = TEXTS[language].email;
-  return { to, subject: email.subject, text: email.body(link) };
+/** The sign in email in the language of the person, with the images and links of the site at `baseUrl`. */
+export function emailComposer(baseUrl) {
+  return ({ to, language, link }) => ({ to, ...signInEmail(TEXTS[language].email, { link, baseUrl, language }) });
 }
 
 function services({ config, database, clock, mailer, reader }) {
   const store = stores(database);
   const linkTo = (token) => `${config.baseUrl}/login/verify?token=${encodeURIComponent(token)}`;
-  const login = new LoginService({ ...store, mailer, clock, tokens: new TokenFactory(), composeEmail, linkTo });
+  const login = new LoginService({ ...store, mailer, clock, tokens: new TokenFactory(), composeEmail: emailComposer(config.baseUrl), linkTo });
   const library = new MatchLibrary({ matches: store.matches, reader, clock });
   const account = new AccountService({ ...store, library, clock, inTransaction: (work) => inTransaction(database, work) });
   return { login, library, account };

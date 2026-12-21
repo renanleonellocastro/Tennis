@@ -66,6 +66,9 @@ test('the Brevo mailer posts the message with the key, and fails when Brevo refu
   assert.equal(calls[0].init.headers['api-key'], 'key');
   assert.deepEqual([body.sender.email, body.to[0].email, body.subject, body.textContent], ['no-reply@x.io', MESSAGE.to, MESSAGE.subject, MESSAGE.text]);
   await assert.rejects(new BrevoMailer({ apiKey: 'key', from: 'a@x.io', fetch: fetchOf(false) }).send(MESSAGE), MailError);
+  await new BrevoMailer({ apiKey: 'key', from: 'no-reply@x.io', fetch: fetchOf(true) }).send({ ...MESSAGE, html: '<p>Sign in</p>' });
+  const both = JSON.parse(calls.at(-1).init.body);
+  assert.deepEqual([body.htmlContent, both.textContent, both.htmlContent], [undefined, MESSAGE.text, '<p>Sign in</p>']);
 });
 
 test('the mailer factory builds the named sender and refuses an unknown or incomplete one', () => {

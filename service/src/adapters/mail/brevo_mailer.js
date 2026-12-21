@@ -23,6 +23,7 @@ export class BrevoMailer {
   }
 
   payloadOf(message) {
-    return { sender: { email: this.from, name: 'Tennis Stats' }, to: [{ email: message.to }], subject: message.subject, textContent: message.text };
+    const html = message.html === undefined ? {} : { htmlContent: message.html };
+    return { sender: { email: this.from, name: 'Tennis Stats' }, to: [{ email: message.to }], subject: message.subject, textContent: message.text, ...html };
   }
 }
