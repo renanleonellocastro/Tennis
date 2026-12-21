@@ -136,6 +136,17 @@ export default {
   email: {
     subject: 'Seu link de entrada no Tennis Stats',
     body: (link) => `Olá,\n\nAbra este link para entrar no Tennis Stats. Ele funciona uma vez, por 15 minutos:\n\n${link}\n\nSe você não pediu, ignore esta mensagem: ninguém entra sem abrir o link.\n`,
+    preheader: 'Seu link para entrar. Ele funciona uma vez, por 15 minutos.',
+    title: 'Entre no Tennis Stats',
+    lead: 'Toque no botão abaixo para entrar. Na primeira vez, ele também cria sua conta.',
+    button: 'Entrar',
+    validity: 'O link funciona uma vez, por 15 minutos.',
+    fallback: 'O botão não funciona? Copie este link no navegador:',
+    ignore: 'Não pediu? Ignore esta mensagem: ninguém entra sem abrir o link.',
+    tagline: 'Placar e estatísticas das partidas do seu dispositivo Garmin, salvos e comparados.',
+    site: 'Abrir o Tennis Stats',
+    privacy: 'Privacidade',
+    source: 'Código aberto no GitHub',
   },
 
   welcome: {

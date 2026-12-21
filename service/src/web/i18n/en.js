@@ -139,6 +139,17 @@ export default {
   email: {
     subject: 'Your sign in link for Tennis Stats',
     body: (link) => `Hello,\n\nOpen this link to sign in to Tennis Stats. It works once, for 15 minutes:\n\n${link}\n\nIf you did not ask for it, ignore this message: nobody can sign in without opening the link.\n`,
+    preheader: 'Your link to sign in. It works once, for 15 minutes.',
+    title: 'Sign in to Tennis Stats',
+    lead: 'Tap the button below to sign in. The first time, it also creates your account.',
+    button: 'Sign in',
+    validity: 'The link works once, for 15 minutes.',
+    fallback: 'Button not working? Copy this link into your browser:',
+    ignore: 'Did not ask for it? Ignore this message: nobody can sign in without opening the link.',
+    tagline: 'Score and match stats from your Garmin device, saved and compared.',
+    site: 'Open Tennis Stats',
+    privacy: 'Privacy',
+    source: 'Open source on GitHub',
   },
 
   welcome: {

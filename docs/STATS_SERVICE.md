@@ -4,7 +4,7 @@ Tennis Stats keeps the reports of the matches recorded with the Tennis app. A pe
 
 ## What it does
 
-* **Sign in without a password.** The login page sends a link that works once, for 15 minutes. Opening it shows a button that signs in (so an email scanner that opens links never uses one up). A session lasts 30 days. Unknown addresses get a link too, so the page never tells who has an account.
+* **Sign in without a password.** The login page sends a link that works once, for 15 minutes. Opening it shows a button that signs in (so an email scanner that opens links never uses one up). A session lasts 30 days. Unknown addresses get a link too, so the page never tells who has an account. The email has an HTML version in the colors of the site (`service/src/web/email/sign_in_email.js`) beside a plain text one; its banner images, one per language, are served from `service/public/email/` and made by `uv run --frozen --with pillow python scripts/generate_email_banner.py`. The email loads nothing else and has no tracking.
 * **First visit.** A name (shown on the reports), the terms and privacy policy (required), and, apart from them, the consent to keep heart rate and GPS (optional, unticked).
 * **Upload.** Up to 10 files of up to 5 MB each, `.fit` or the `.zip` of "Export original". Files sent together are read first as the parts of one resumed match; when they are not, each one is read on its own. A file already saved is found again instead of saved twice.
 * **History.** Newest first, with filters by date, type, result and opponent, and four trend charts (points won, first serve in, points won on first serve, break points converted).
