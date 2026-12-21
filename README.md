@@ -14,11 +14,14 @@ match in your browser and share it with your opponent.
 [![Release](https://img.shields.io/github/v/release/renanleonellocastro/Tennis?include_prereleases&color=ff5500)](../../releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffaa00.svg)](LICENSE)
 [![Connect IQ](https://img.shields.io/badge/Connect%20IQ-%E2%89%A53.2-ff8800)](https://developer.garmin.com/connect-iq/)
+[![Connect IQ Store](https://img.shields.io/badge/Connect%20IQ%20Store-get%20it-007cc3)](https://apps.garmin.com/apps/ecf5c416-2c1e-49a4-9061-9f7decd8a20e)
 [![Devices](https://img.shields.io/badge/devices-80-ffaa00)](#-supported-devices)
 [![Languages](https://img.shields.io/badge/languages-6-ff5500)](#-languages)
 [![Web report](https://img.shields.io/badge/web%20report-open-aaff00)](https://renanleonellocastro.github.io/Tennis/)
 
 <img src="docs/images/store-hero.png" alt="Tennis: score and match stats on Garmin devices" width="820"/>
+
+**[⌚ Get Tennis on the Connect IQ Store](https://apps.garmin.com/apps/ecf5c416-2c1e-49a4-9061-9f7decd8a20e)**
 
 [Screenshots](#-screenshots) •
 [Features](#-features) •
