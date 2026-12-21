@@ -6,6 +6,15 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+* Tennis Stats, a web service (`service/`, docs/STATS_SERVICE.md): sign in
+  by email link, save matches from Garmin Connect files, history with
+  filters and trends, side by side comparison, export and deletion of all
+  data, heart rate and GPS kept only with a separate consent, optional
+  ads after consent.
+* Web report: the zip reader refuses entries that inflate past 64 MB, the
+  game tiles read their full description to screen readers, and a few
+  labels have more contrast.
+
 ## [1.0.0] - 2026-12-20
 
 The first public release: a tennis scorekeeper and match statistics app

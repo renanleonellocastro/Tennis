@@ -104,8 +104,8 @@ button,.button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;bor
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:99px;padding:5px 11px 5px 5px;line-height:1.2}
 .chip i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:var(--card);flex:none}
-.chip.good{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}.chip.good i{background:var(--good)}
-.chip.bad{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}.chip.bad i{background:var(--warn)}
+.chip.good{background:color-mix(in srgb,var(--good) 14%,transparent);color:light-dark(#0b6438,#3fd086)}.chip.good i{background:var(--good)}
+.chip.bad{background:color-mix(in srgb,var(--warn) 16%,transparent);color:light-dark(#7d3f00,#ffb547)}.chip.bad i{background:var(--warn)}
 .chip.even{background:var(--track);color:var(--mute)}.chip.even i{background:var(--mute)}
 .watchstrip{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start}
 .kpis{display:flex;flex-wrap:wrap;gap:8px 18px}
@@ -137,6 +137,7 @@ button,.button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;bor
 .stat .lab{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .stat .num{font-size:30px;opacity:.75}
 .stat.best .num{opacity:1}
+.stat .num small{color:var(--ink)}
 .pips{display:flex;flex-wrap:wrap;gap:3px}
 .pips i{width:10px;height:10px;border-radius:50%;background:var(--track);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mute) 35%,transparent)}
 .pips i.me{background:var(--me);box-shadow:none}.pips i.opp{background:var(--opp);box-shadow:none}
@@ -228,7 +229,7 @@ button,.button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;bor
 .block .lab small{display:block;font:400 11px Inter,sans-serif;color:var(--mute)}
 .block .rate{font-size:24px;text-align:right}
 .stack{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--track)}
-.stack span{display:flex;align-items:center;justify-content:center;font:600 14px "Barlow Condensed",sans-serif;color:#fff;overflow:hidden;white-space:nowrap}
+.stack span{display:flex;align-items:center;justify-content:center;font:600 14px "Barlow Condensed",sans-serif;color:light-dark(#fff,#0a1118);overflow:hidden;white-space:nowrap}
 .e-winner{background:var(--good)}.e-net{background:var(--bad)}
 
 /* Statistic cards: balls in the color of each player, errors by kind, and pairs of numbers */

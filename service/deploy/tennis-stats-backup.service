@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up the Tennis Stats database to Cloudflare R2
+After=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/tennis-stats/backup.env
+ExecStart=/opt/tennis/service/deploy/backup.sh

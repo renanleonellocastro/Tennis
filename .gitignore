@@ -32,3 +32,9 @@ Thumbs.db
 # Local notes and tool settings, kept out of git
 CLAUDE.md
 .claude/
+
+# The stats service: its packages and local data
+service/node_modules/
+service/data/
+service/test-results/
+service/screens/

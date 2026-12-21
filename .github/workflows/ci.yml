@@ -36,6 +36,16 @@ jobs:
       - name: Web viewer tests at 100% line coverage
         run: make test-viewer
 
+      - name: Stats service unit and integration tests at 100% coverage
+        run: make test-service
+
+      - name: Stats service test packages and headless browser
+        working-directory: service
+        run: npm ci && npx playwright install --with-deps chromium-headless-shell
+
+      - name: Stats service tests in a headless browser, with accessibility checks
+        run: make test-service-e2e
+
       - name: Function length gate, strict (docs/QUALITY.md)
         run: make function-length-gate
 

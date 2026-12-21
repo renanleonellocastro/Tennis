@@ -1,7 +1,7 @@
 // Reading the files inside a zip archive, as Garmin Connect "Export original" makes it.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readZip } from '../js/files/zip.js';
+import { MAX_ENTRY_BYTES, readZip } from '../js/files/zip.js';
 import { exportErrorWithCode } from './helpers/export_errors.js';
 import { deflatedEntry, storedEntry, zipArchive } from './helpers/zip_writer.js';
 
@@ -54,4 +54,9 @@ test('an entry whose local header is missing is refused as unreadable', async ()
   const archive = zipArchive([storedEntry('a.fit', CONTENT)]);
   archive[LOCAL_SIGNATURE_OFFSET] = 0;
   await assert.rejects(readZip('a.zip', archive, everyName), exportErrorWithCode('unreadable'));
+});
+
+test('an entry that inflates past the largest activity file is refused as unreadable, a zip bomb', async () => {
+  const bomb = await deflatedEntry('a.fit', new Uint8Array(MAX_ENTRY_BYTES + 1));
+  await assert.rejects(readZip('a.zip', zipArchive([bomb]), everyName), exportErrorWithCode('unreadable'));
 });

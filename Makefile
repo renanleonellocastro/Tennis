@@ -26,7 +26,8 @@ TOOLS_COVERAGE = --cov=tools --cov-branch --cov-report=term-missing --cov-fail-u
 NODE ?= node
 
 .PHONY: help key build build-shapes build-all test-build test sim package strings icon key-labels clean \
-	resources-check audit lint-tools test-tools test-viewer viewer-fixtures viewer-serve function-length function-length-gate check
+	resources-check audit lint-tools test-tools test-viewer viewer-fixtures viewer-serve function-length function-length-gate check \
+	service-setup test-service test-service-e2e service-fixtures service-serve service-screens
 
 help:
 	@echo "Targets:"
@@ -45,6 +46,12 @@ help:
 	@echo "  test-viewer    Run the web viewer tests at 100% line coverage (Node 22 or later)"
 	@echo "  viewer-fixtures  Regenerate the viewer parity fixtures from the Python converter"
 	@echo "  viewer-serve   Serve the web viewer on http://localhost:8000"
+	@echo "  service-setup  Install the test packages of the stats service and its headless browser (once)"
+	@echo "  test-service   Run the stats service unit and integration tests at 100% coverage (Node 24 or later)"
+	@echo "  test-service-e2e  Run the stats service tests in a headless browser, with accessibility checks"
+	@echo "  service-fixtures  Regenerate the synthetic FIT files of the stats service tests"
+	@echo "  service-serve  Run the stats service on http://localhost:8080 with emails written to service/data/mail"
+	@echo "  service-screens  Screenshot the main pages at 390 px, light and dark, into SCREENS_DIR"
 	@echo "  function-length  List functions over 12 lines, longest first"
 	@echo "  clean          Remove build output"
 
@@ -135,6 +142,31 @@ viewer-fixtures:
 viewer-serve:
 	cd viewer && python3 -m http.server 8000
 
+# The stats service (service/, docs/STATS_SERVICE.md): Node built ins at run time; Playwright and axe only to test.
+SERVICE_COVERAGE = --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 \
+	--test-coverage-functions=100 --test-coverage-include='src/**' --test-coverage-include='public/js/**'
+SCREENS_DIR ?= service/screens
+SERVICE_DEV_ENV = TENNIS_STATS_SECRET=local-development-secret-not-for-production \
+	TENNIS_STATS_MAILER=file TENNIS_STATS_MAIL_DIRECTORY=data/mail
+
+service-setup:
+	cd service && npm ci && npx playwright install chromium-headless-shell
+
+test-service:
+	cd service && $(NODE) --test $(SERVICE_COVERAGE) 'tests/unit/*.test.js' 'tests/integration/*.test.js'
+
+test-service-e2e:
+	cd service && $(NODE) --test --test-concurrency=1 'tests/e2e/*.test.js'
+
+service-fixtures:
+	PYTHONPATH=tools:tools/tests $(RUN) python tools/tests/service_fixtures.py
+
+service-serve:
+	cd service && $(SERVICE_DEV_ENV) $(NODE) src/main.js
+
+service-screens:
+	cd service && $(NODE) tests/e2e/screens.js $(abspath $(SCREENS_DIR))
+
 # Functions whose body passes 12 lines (rule 1 of docs/QUALITY.md), longest first.
 function-length:
 	$(RUN) python tools/check_function_length.py
@@ -144,4 +176,4 @@ function-length-gate:
 	$(RUN) python tools/check_function_length.py --strict
 
 # The simulator suite needs a running simulator, so it stays a separate step: make sim, then make test.
-check: resources-check audit build-shapes lint-tools test-tools test-viewer function-length-gate
+check: resources-check audit build-shapes lint-tools test-tools test-viewer test-service test-service-e2e function-length-gate

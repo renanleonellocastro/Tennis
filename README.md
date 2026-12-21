@@ -208,6 +208,8 @@ Brazilian Portuguese.
   [release checklist](docs/RELEASE_CHECKLIST.md): the store texts and the
   publishing steps.
 * [Plan](docs/PLAN.md): the agreed requirements, decisions and milestones.
+* [Tennis Stats](docs/STATS_SERVICE.md): the web service that keeps your
+  match history, trends and comparisons (sign in by email link).
 
 ## 🛠 Build from source
 
