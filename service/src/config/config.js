@@ -28,12 +28,23 @@ function networkOf(env) {
   };
 }
 
+/** Gmail over implicit TLS unless told otherwise. App passwords are shown in groups of four, so spaces are dropped. */
+function smtpOf(env) {
+  return Object.freeze({
+    host: setting(env, 'SMTP_HOST', 'smtp.gmail.com'),
+    port: Number(setting(env, 'SMTP_PORT', '465')),
+    user: setting(env, 'SMTP_USER'),
+    password: setting(env, 'SMTP_PASSWORD').replace(/\s+/g, ''),
+  });
+}
+
 function mailOf(env) {
   return Object.freeze({
     kind: setting(env, 'TENNIS_STATS_MAILER', 'console'),
     directory: setting(env, 'TENNIS_STATS_MAIL_DIRECTORY', 'data/mail'),
     from: setting(env, 'TENNIS_STATS_MAIL_FROM'),
     brevoApiKey: setting(env, 'BREVO_API_KEY'),
+    smtp: smtpOf(env),
   });
 }
 

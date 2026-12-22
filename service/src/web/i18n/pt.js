@@ -29,7 +29,7 @@ const privacy = (operator) => [
   {
     title: 'Quem mais trata seus dados',
     paragraphs: [
-      'Seus dados nunca são vendidos, alugados ou compartilhados para marketing. Estes fornecedores os tratam só para o serviço funcionar: Oracle Cloud (o servidor, no Brasil), Tailscale (a conexão cifrada até o servidor), Cloudflare R2 (backups cifrados) e um provedor de email (Brevo) que entrega os links de entrada.',
+      'Seus dados nunca são vendidos, alugados ou compartilhados para marketing. Estes fornecedores os tratam só para o serviço funcionar: Oracle Cloud (o servidor, no Brasil), Tailscale (a conexão cifrada até o servidor), Cloudflare R2 (backups cifrados) e o Google (Gmail), que entrega os emails de entrada.',
       'Se os anúncios forem ligados e você os aceitar, o Google AdSense os exibe e pode usar cookies conforme a política dele (policies.google.com/technologies/ads). Os dados podem então ser tratados fora do Brasil.',
     ],
   },

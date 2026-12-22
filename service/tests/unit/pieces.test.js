@@ -9,6 +9,7 @@ import { BrevoMailer } from '../../src/adapters/mail/brevo_mailer.js';
 import { ConsoleMailer } from '../../src/adapters/mail/console_mailer.js';
 import { FileMailer } from '../../src/adapters/mail/file_mailer.js';
 import { MailError } from '../../src/adapters/mail/mail_error.js';
+import { SmtpMailer } from '../../src/adapters/mail/smtp_mailer.js';
 import { createMailer } from '../../src/adapters/mail/mailer_factory.js';
 import { TokenFactory } from '../../src/adapters/security/token_factory.js';
 import { SystemClock } from '../../src/adapters/system_clock.js';
@@ -80,6 +81,19 @@ test('the mailer factory builds the named sender and refuses an unknown or incom
   assert.throws(() => createMailer({ ...mail, kind: 'brevo' }, edges), ConfigError);
   assert.throws(() => createMailer({ ...mail, kind: 'brevo', brevoApiKey: 'k' }, edges), ConfigError);
   assert.throws(() => createMailer({ ...mail, kind: 'pigeon' }, edges), ConfigError);
+  const smtp = { host: 'smtp.gmail.com', port: 465, user: 'me@gmail.com', password: 'p' };
+  assert.ok(createMailer({ ...mail, kind: 'gmail', from: 'me@gmail.com', smtp }, edges) instanceof SmtpMailer);
+  assert.ok(createMailer({ ...mail, kind: 'smtp', from: 'me@gmail.com', smtp }, edges) instanceof SmtpMailer);
+  assert.throws(() => createMailer({ ...mail, kind: 'gmail', smtp }, edges), ConfigError);
+  assert.throws(() => createMailer({ ...mail, kind: 'gmail', from: 'me@gmail.com', smtp: { ...smtp, password: '' } }, edges), ConfigError);
+  assert.throws(() => createMailer({ ...mail, kind: 'gmail', from: 'me@gmail.com', smtp: { ...smtp, user: '' } }, edges), ConfigError);
+});
+
+test('the SMTP settings default to Gmail over TLS and drop the spaces Google shows in an app password', () => {
+  const defaults = loadConfig({ TENNIS_STATS_SECRET: TEST_SECRET }).mail.smtp;
+  assert.deepEqual({ ...defaults }, { host: 'smtp.gmail.com', port: 465, user: '', password: '' });
+  const env = { TENNIS_STATS_SECRET: TEST_SECRET, SMTP_HOST: 'smtp.x.io', SMTP_PORT: '2465', SMTP_USER: 'me@x.io', SMTP_PASSWORD: 'abcd efgh ijkl mnop' };
+  assert.deepEqual({ ...loadConfig(env).mail.smtp }, { host: 'smtp.x.io', port: 2465, user: 'me@x.io', password: 'abcdefghijklmnop' });
 });
 
 test('tokens are random and kept as a stable hash', () => {

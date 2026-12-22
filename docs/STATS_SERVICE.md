@@ -15,7 +15,7 @@ Tennis Stats keeps the reports of the matches recorded with the Tennis app. A pe
 
 ## Stack and why
 
-* **Node 24 with built ins only at run time:** `node:http`, `node:sqlite`, `node:crypto` and `worker_threads`. No framework and no npm package in production, so there is nothing to patch but Node itself, and the image is the official `node:24-alpine` plus the code.
+* **Node 24 with built ins only at run time:** `node:http`, `node:sqlite`, `node:crypto`, `node:tls` (a short SMTP client for the emails) and `worker_threads`. No framework and no npm package in production, so there is nothing to patch but Node itself, and the image is the official `node:24-alpine` plus the code.
 * **The viewer's own modules on both sides.** The server imports `viewer/js` to read FIT and zip files (`fitInputs`, `exportFiles`, `makeSnapshot`) and to render the report cards (`buildReport`, `makeContext`, `reportHtml`); the browser imports the same files for the charts and tips. The report looks the same as the free viewer because it is the same code.
 * **SQLite in one file** (WAL mode). One small server with few writers needs nothing more, and a backup is one consistent copy (`VACUUM INTO`).
 * **Server rendered HTML** with a few small scripts (theme, drop zone, charts, tips). Every page works without JavaScript except the charts.
@@ -42,7 +42,7 @@ All of it fits easily in the 1 OCPU, 6 GB VM: the process uses well under 200 MB
 * **Matches:** the snapshot of each activity (the small set of numbers a report needs, not the FIT file), its summary, the opponent's name the person typed, the start time and where it came from (`source` `upload` and `source_ref` the start time).
 * **Sign in links and sessions:** only SHA 256 hashes of their tokens, and their expiry.
 
-Without the health consent, heart rate, GPS track and the heart rate of each point are removed before anything is stored. Nothing is ever sold; the only third parties are the email provider (Brevo) and, only when the owner turns ads on and the person accepts them, Google AdSense.
+Without the health consent, heart rate, GPS track and the heart rate of each point are removed before anything is stored. Nothing is ever sold; the only third parties are the email provider (Google, through Gmail) and, only when the owner turns ads on and the person accepts them, Google AdSense.
 
 ## Security
 
@@ -76,7 +76,8 @@ The sign in link is in the newest JSON file of `service/data/mail`. Settings, al
 | `TENNIS_STATS_HOST`, `TENNIS_STATS_PORT` | `127.0.0.1`, `8080` | Where the server listens |
 | `TENNIS_STATS_DATABASE` | `data/tennis-stats.sqlite` | The database file |
 | `TENNIS_STATS_TRUST_PROXY` | off | `true` behind Tailscale Funnel, to read the client address from `X-Forwarded-For` |
-| `TENNIS_STATS_MAILER` | `console` | `console`, `file` (with `TENNIS_STATS_MAIL_DIRECTORY`) or `brevo` (with `BREVO_API_KEY` and `TENNIS_STATS_MAIL_FROM`) |
+| `TENNIS_STATS_MAILER` | `console` | `console`, `file` (with `TENNIS_STATS_MAIL_DIRECTORY`), `gmail` or `smtp` (with `SMTP_USER`, `SMTP_PASSWORD` and `TENNIS_STATS_MAIL_FROM`) or `brevo` (with `BREVO_API_KEY` and `TENNIS_STATS_MAIL_FROM`) |
+| `SMTP_HOST`, `SMTP_PORT` | `smtp.gmail.com`, `465` | The SMTP server, always over implicit TLS; `gmail` and `smtp` only differ in name |
 | `TENNIS_STATS_OPERATOR_NAME`, `TENNIS_STATS_CONTACT_EMAIL` | empty | Named in the privacy policy and terms |
 | `TENNIS_STATS_ADSENSE_CLIENT`, `TENNIS_STATS_ADSENSE_SLOT` | empty | Ads, see above |
 
@@ -93,7 +94,7 @@ The service runs on its own VM in the owner's Oracle account, described in `infr
 
 1. **Tailscale:** apply the tailnet policy with `tag:tennis` (`scripts/aplicar_politica_tailscale.sh` in `infra_pessoal`).
 2. **VM:** `scripts/tf.sh contas/renan/tennis init`, then `apply`. Cloud init installs Docker, Compose and restic, joins the tailnet and starts Funnel on port 8080 with a placeholder page.
-3. **Brevo:** create a free account for Tennis Stats, verify a sender address, create an API key.
+3. **Email:** in the Google account that sends the links, turn on 2 Step Verification and create an app password (Security, App passwords). The service signs in to `smtp.gmail.com:465` with it and sends from that address, and the log shows the reply of Gmail for each email (`Email accepted by smtp.gmail.com: 250 ...`). Brevo stays available (`TENNIS_STATS_MAILER=brevo`), but its new free accounts took 17 to 42 minutes to deliver, longer than the 15 minutes a link lasts.
 4. **Code and settings,** over Tailscale (`ssh ubuntu@tennis`):
 
    ```bash
