@@ -84,7 +84,7 @@ selected, so the next match with the same setup is one press away.
 | **2 sets + tie break** | The same, but a tie break to 10 points replaces the third set |
 | **1 set** | One set to 6 games, with a tie break to 7 points at 6 games all |
 | **Pro set to 8** | One set to 8 games, with a tie break to 7 points at 8 games all |
-| **Tie break only** | One tie break to 10 points |
+| **Tie break only** | One tie break to 7 points |
 
 Every set and every tie break is won by two clear games or points. The app
 handles the serve rotation, including inside a tie break, and the changes

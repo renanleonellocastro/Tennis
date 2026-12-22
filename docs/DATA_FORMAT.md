@@ -257,7 +257,7 @@ Match formats:
 | 1 | `best_of_3_match_tie_break` | As above, but a third set is replaced by a tie break to 10 |
 | 2 | `one_set` | One set to 6 games, tie break to 7 at 6 games all |
 | 3 | `pro_set` | One set to 8 games, tie break to 7 at 8 games all |
-| 4 | `tie_break_only` | One tie break to 10 |
+| 4 | `tie_break_only` | One tie break to 7 |
 
 Every set and tie break is won by a margin of two. The codes are the ones
 the watch engine already uses for its formats.
