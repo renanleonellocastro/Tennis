@@ -30,7 +30,7 @@ const privacy = (operator) => [
   {
     title: 'Who else handles your data',
     paragraphs: [
-      'Your data is never sold, rented or shared for marketing. These providers process it only to run the service: Oracle Cloud (the server, in Brazil), Tailscale (the encrypted connection to the server), Cloudflare R2 (encrypted backups), and an email provider (Brevo) that delivers the sign in links.',
+      'Your data is never sold, rented or shared for marketing. These providers process it only to run the service: Oracle Cloud (the server, in Brazil), Tailscale (the encrypted connection to the server), Cloudflare R2 (encrypted backups), and Google (Gmail), which delivers the sign in emails.',
       'If ads are turned on and you accept them, Google AdSense shows them and may use cookies under its own policy (policies.google.com/technologies/ads). Data may then be processed outside Brazil.',
     ],
   },

@@ -14,6 +14,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 * Tennis Stats: the sign in email has an HTML version with a banner, a
   large sign in button and links to the site, the privacy policy and the
   source code, in light and dark colors, beside the plain text one.
+* Tennis Stats: sign in emails go through Gmail with an app password
+  (`TENNIS_STATS_MAILER=gmail`, or `smtp` for another server), so a link
+  arrives in seconds; Brevo stays available.
 * Web report: the zip reader refuses entries that inflate past 64 MB, the
   game tiles read their full description to screen readers, and a few
   labels have more contrast.
